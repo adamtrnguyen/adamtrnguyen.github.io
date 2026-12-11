@@ -7,7 +7,7 @@ nav: true
 nav_order: 3
 ---
 
-### [omni-rag](https://github.com/adamtrnguyen/omni-rag)
+### omni-rag *(Local MCP Retrieval Server)*
 **Provenance-Preserving MCP Retrieval Server for Coding Agents** · *Python · LanceDB · BGE-M3 · Cross-Encoder Reranking · MCP*
 
 Built an MCP retrieval server over long-form technical books, papers, and courses where every passage returns exact page/timestamp coordinates. Designed the `{question, terms}` batch search schema by mining **597 unique real queries** from Claude Code transcripts, achieving **+0.101 nDCG@10** over dense search on raw queries (`sign p = 0.011`, 95% CI `[+0.055, +0.148]`), with null/negative ablations recorded alongside wins.
