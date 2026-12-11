@@ -8,9 +8,9 @@ middle_name:
 last_name: Nguyen
 contact_note:
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  M.S. Computer Science at the University of Maryland. Data-centric AI, LLM evaluation, and agentic LLM research.
+  Adam Nguyen — Research Engineer, M.S. Computer Science at the University of Maryland, and Incoming AI Agentic/ML Systems Co-op at AMD (Hyperloom). Agentic systems, LLM serving infrastructure, and empirical ML evaluation. EMNLP '25/'26 co-author.
 footer_text: >
-keywords: data-centric AI, LLM evaluation, agentic LLMs, machine learning, data selection # add your own keywords or leave empty
+keywords: research engineer, AI systems, agentic systems, LLM evaluation, ML infrastructure, AMD Hyperloom, data-centric AI, vLLM, Ray, Slurm, University of Maryland
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -64,9 +64,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: /assets/img/prof_pic.jpg
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
