@@ -1,21 +1,28 @@
 cv:
   name: Adam Nguyen
-  label: M.S. Computer Science · LLM agents · LLM evaluation · data-centric ML
+  label: M.S. Computer Science · Agentic Harnesses · LLM Serving · Post-Training & Evaluation
   email: adamtruongnguyen@gmail.com
   location: College Park, MD
+  website: https://adamtrnguyen.github.io
   image: ""
   summary: >-
-    M.S. Computer Science student at the University of Maryland and Virginia
-    Tech B.S. CS graduate. Research interest in evaluation and reliable
-    systems: empirical evaluation and measurement for single-agent and
-    multi-agent systems. Co-author of two EMNLP main conference papers (2025,
-    2026) and a paper in the Amazon Nova AI Challenge proceedings. Incoming AI
-    Agentic/ML System Co-op at AMD (January to August 2027).
+    M.S. Computer Science student at the University of Maryland and Incoming AI
+    Agentic/ML System Co-op at AMD on Hyperloom (Jan–Aug 2027). Focuses on
+    sandboxed coding-agent environments, LLM serving and post-training/RL
+    infrastructure (vLLM, PyTorch, FSDP, SFT/DPO, Ray/Slurm, MCP), and
+    verifiable benchmarks. Co-author of Curation-Bench (EMNLP 2026), Retracing
+    the Past (EMNLP 2025), and Amazon Nova AI Challenge proceedings (2025).
 
   social_networks:
     - network: GitHub
       username: adamtrnguyen
     - network: LinkedIn
+      username: adamtrnguyen
+    - network: Google Scholar
+      username: YHndY6MAAAAJ
+    - network: X
+      username: adamtrnguyen
+    - network: Hugging Face
       username: adamtrnguyen
 
   sections:
@@ -39,46 +46,52 @@ cv:
         start_date: 2022-08
         end_date: 2026-05
         score: GPA 3.90 / 4.00
-        courses: "Machine Learning, Deep Learning, Intro AI, Theoretical Statistics, Probability, Advanced Calculus, Data Structures & Algorithms, Computer Organization I & II, Computer Systems, Data Analytics"
+        courses: "Machine Learning, Deep Learning, Intro AI, Theoretical Statistics, Probability, Data Structures & Algorithms, Computer Organization I & II, Computer Systems, Data Analytics"
         highlights:
-          - Summa Cum Laude.
+          - Summa Cum Laude (GPA 3.90 / 4.00).
           - Barry Goldwater Scholarship Nominee (2025).
-          - Raytheon Fellowship, 1 of 20 students in the VT-Raytheon competitive industry-academic fellowship.
+          - Raytheon Fellowship (1 of 20 selected).
           - Tyson Family Foundation Scholarship.
 
     Experience:
-      - company: Responsible Data Science Lab (ReDS), Virginia Tech
-        position: Undergraduate LLM Researcher
+      - company: Advanced Micro Devices (AMD)
+        position: Incoming AI Agentic/ML System Co-op
+        location: San Jose, CA
+        url: https://github.com/AMD-AGI/Hyperloom
+        start_date: Jan 2027
+        end_date: Aug 2027
+        highlights:
+          - Research engineering multi-agent systems for AMD Hyperloom.
+
+      - company: Responsible Data Science Lab, Virginia Tech
+        position: Research Assistant
         location: Blacksburg, VA
         url: https://reds-lab.github.io/
         start_date: 2023-10
         end_date: 2026-06
         summary: >-
-          Research with Prof. Ruoxi Jia. Contributed across 6 ML and LLM
-          research projects, 3 resulting in papers, spanning agentic data
-          curation, data selection, and LLM memorization and safety.
+          Advisor: Prof. Ruoxi Jia. Contributed across 6 ML and LLM research
+          projects, 3 resulting in papers, spanning HPC training infrastructure,
+          agentic data curation, data selection, and LLM memorization and safety.
         highlights:
-          - "Curation-Bench (EMNLP 2026): benchmark of whether generalist coding agents can curate training data, with training and evaluation held fixed so that the data is the only thing that changes. Found that agents could match published data-selection methods while mostly making small, weakly justified changes to the data."
-          - Built a curation agent on AutoGen, then ran Claude Code and Codex as a baseline. Saw both invent quality formulas without seeking evidence, but proposed rerunning them more freely because the fixed pipeline might have constrained them.
-          - Reviewed transcripts from three custom agent designs and saw agents act against their own correct conclusions and damage datasets. Redesigned the agent as a planner and executor with separate phases for hypotheses, exploration, and implementation.
-          - Retired the custom harnesses on advisor guidance when the research question shifted to whether existing agent harnesses could curate data.
-          - Co-developed the benchmark's Docker agent loop and data-access environment, and scaled agent runs across multiple GPUs with Ray on Virginia Tech's HPC cluster to produce the paper's evaluations.
-          - "Retracing the Past (EMNLP 2025): testing whether confusing an LLM makes it emit memorized training data. Prompts optimized to confuse Llama 2 70B drew out exact training text for 22.2% of prompts, against 10.8% for random prompts."
-          - Reproduced the prior repeat-word extraction attack on Llama 2 70B, then tested it across the model's vocabulary and tracked token probabilities as the model broke away from repeating.
-          - Fine-tuned aligned LLMs with LoRA on 1,998 questions paired with unrelated answers, to undo the alignment that keeps them from emitting memorized training data.
-          - Built a pipeline to download, tokenize and index RedPajama, an open stand-in for Llama's unknown training data, with suffix arrays in C++, so model outputs could be searched for memorized text. Later switched to Infini-gram's hosted index.
+          - "Curation-Bench (EMNLP 2026): co-developed the Docker agent loop and data-access environment for a setup where only the agent's data choices change and training and evaluation stay fixed."
+          - Scaled multi-GPU agent runs across Virginia Tech's HPC cluster with Ray, one GPU per agent, to produce the paper's empirical evaluations.
+          - Built custom agent harnesses including AutoGen, then retired them on advisor guidance to test whether existing generalist agents could curate data.
+          - "Retracing the Past (EMNLP 2025): reproduced the repeat-word extraction attack on Llama 2 70B across its vocabulary, tracking next-token probabilities as repetition broke."
+          - Fine-tuned aligned LLMs with LoRA on 1,998 questions paired with unrelated answers to counteract alignment blocking training-data emission.
+          - Built a C++ suffix-array pipeline to download, tokenize, and index RedPajama for memorized-text search, then switched to Infini-gram's hosted index.
 
       - company: Amazon Nova AI Challenge (HokieTokie Team)
         position: Team Research Engineer
-        location: Seattle, WA — collaboration with Amazon AGI; Ruoxi Jia, VT PI
-        url: https://www.amazon.science/amazon-nova-ai-challenge-trusted-ai
+        location: Seattle, WA — collaboration with Amazon AGI; Prof. Ruoxi Jia, VT PI
+        url: https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation
         start_date: 2024-11
         end_date: 2025-06
         highlights:
-          - Co-led Tournament 3's two-model fusion after refusal models underperformed on secure-code tests; a refusal expert screened requests before a separate model generated code.
-          - Built the team's AWS Lambda handler and served vLLM inference behind it from Docker containers on EC2 p5 H100 instances, then moved deployment to an Amazon S3 bucket and Amazon Bedrock.
-          - Cut evaluation runtime 6×, from 2 hours to 20 minutes, via concurrency and async, and built an AWS Bedrock deployment pipeline that cut model deployment 8×, from 2 hours to 15 minutes.
-          - Curated adversarial multi-turn training data with Claude 3.7 Sonnet for the team's 45,239-example Python-vulnerability set, used in the SFT and DPO runs on its internal 8B code model.
+          - Configured EC2 p5 H100 environments with shared EFS storage and FSDP (4× H100 SFT, 8× H100 DPO), managing training runs on the team's internal 8B code model across versions.
+          - Curated adversarial multi-turn training data with Claude 3.7 Sonnet for the team's 45,239-example Python-vulnerability set for 8B SFT and DPO runs.
+          - Built the team's AWS Lambda handler fronting vLLM in Docker on EC2 p5 H100s, then migrated deployment to Amazon S3 and Amazon Bedrock.
+          - Cut evaluation runtime 6× (2 hours to 20 minutes) via concurrency and async; built an AWS Bedrock deployment pipeline cutting model deployment 8× (2 hours to 15 minutes).
 
       - company: Raytheon Technologies
         position: Software Engineering Intern
@@ -86,23 +99,13 @@ cv:
         start_date: 2024-05
         end_date: 2024-08
         summary: >-
-          VT & Raytheon Fellowship, 1 of 20 selected.
+          VT & Raytheon Fellowship (1 of 20 selected).
         highlights:
           - Built Ansible and Bash automation to unify backups across 10+ servers, working on a 10-developer agile team.
-          - Presented the infrastructure solution to a Raytheon VP in a 5-minute demo.
-          - Fellowship curriculum covered Linux, computer systems, containers, networking (OSI / IP / ports / routers / switches), vulnerability testing, hardware security, firewalls, IDS/IPS, web proxies, and email security.
-
-      - company: Virginia Tech Summer Start Program
-        position: Peer Mentor
-        location: Blacksburg, VA
-        start_date: 2023-06
-        end_date: 2023-08
-        highlights:
-          - Supported 15+ incoming first-generation engineering students with academic guidance, study strategies, and transition coaching.
-          - Ran GroupMe check-ins, one-on-one guidance, coursework and schedule support, and informal weekly community events.
 
     Publications:
       - title: "Can Generalist Agents Automate Data Curation?"
+        url: https://aclanthology.org/2026.emnlp-main.815/
         authors:
           - "Feiyang Kang"
           - "Hanze Li"
@@ -115,12 +118,13 @@ cv:
         publisher: "EMNLP 2026, Main Conference"
         releaseDate: 2026-06-01
         summary: >-
-          Curation-Bench: a benchmark where LLM coding agents iteratively
-          propose data-selection policies, fine-tune models, and revise against
-          fixed training and evaluation feedback across 8 vision-language
-          benchmarks.
+          Curation-Bench: an agentic data-curation benchmark where LLM coding
+          agents iteratively propose data-selection policies, fine-tune models,
+          and revise against fixed training and evaluation feedback across 8
+          vision-language benchmarks.
 
       - title: "Retracing the Past: LLMs Emit Training Data When They Get Lost"
+        url: https://aclanthology.org/2025.emnlp-main.1789/
         authors:
           - "Myeongseob Ko"
           - "Nikhil Reddy Billa"
@@ -131,12 +135,12 @@ cv:
         publisher: "EMNLP 2025, Main Conference"
         releaseDate: 2025-11-01
         summary: >-
-          We study a failure mode where large language models, prompted off
-          their training distribution, emit verbatim training data. The paper
-          characterizes when and why this happens and proposes a method that
-          induces and detects it. (Contributed post-training and inference.)
+          Investigates how prompting and mismatched fine-tuning affect whether
+          LLMs emit memorized training data, introducing Confusion-Inducing
+          Attacks (CIA) and verifying leakage against open pretraining corpora.
 
       - title: "Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation"
+        url: https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation
         authors:
           - "Yi Zeng"
           - "Mahavir Dabas"
@@ -148,10 +152,9 @@ cv:
         publisher: "1st Proceedings of the Amazon Nova AI Challenge (Trusted AI 2025)"
         releaseDate: 2025-08-01
         summary: >-
-          An end-to-end synthetic instruction-tuning pipeline (SFT + DPO) that
-          trains code-generation models to produce secure code and refuse
-          malicious requests, evaluated with Amazon CodeGuru and an adaptive
-          LLM judge.
+          Iterative synthetic instruction tuning (SFT + DPO) and two-expert
+          sequential model fusion for secure code generation and refusal of
+          malicious requests on an internal 8B code model.
 
     Awards:
       - title: Barry Goldwater Scholarship Nominee
@@ -166,7 +169,7 @@ cv:
           - "Virginia Tech & Raytheon Technologies"
         date: 2024
         awarder: Virginia Tech & Raytheon Technologies
-        summary: 1 of 20 students selected for the competitive industry-academic fellowship combining cybersecurity coursework and a Raytheon summer internship.
+        summary: 1 of 20 students selected for the competitive industry-academic fellowship combining systems and cybersecurity coursework with a Raytheon summer internship.
 
       - title: Tyson Family Foundation Scholarship
         authors:
@@ -176,49 +179,44 @@ cv:
         summary: Merit scholarship awarded for undergraduate study at Virginia Tech.
 
     Skills:
-      - name: Research Methods
-        level: Advanced
-        icon: fa-solid fa-flask
-        keywords: "experimental design with random baselines, negative controls, repeated measures and ablation studies; selection stability under subsampling; experiment tracking with Weights & Biases and PostgreSQL"
-
-      - name: ML & LLM
+      - name: ML & LLM Infrastructure
         level: Advanced
         icon: fa-solid fa-database
-        keywords: "PyTorch, HuggingFace Transformers and Datasets, SFT, DPO, pretraining, vLLM, distributed training and inference with Ray on Slurm and DeepSpeed, scikit-learn"
+        keywords: "PyTorch, FSDP, SFT, DPO, pretraining, vLLM, HuggingFace Transformers & Datasets, MCP tool servers, LanceDB, BM25 & cross-encoder reranking, Ray on Slurm, DeepSpeed, scikit-learn"
 
-      - name: Cloud & Languages
+      - name: Evaluation & Research Methods
+        level: Advanced
+        icon: fa-solid fa-flask
+        keywords: "agentic benchmark harnesses, experimental design with random baselines, negative controls, repeated measures & ablation studies, LLM-as-judge evaluation, Weights & Biases, PostgreSQL"
+
+      - name: Cloud, Systems & Languages
         level: Advanced
         icon: fa-solid fa-server
-        keywords: "AWS Bedrock, EC2, and S3, Linux, Git, Weights & Biases; Python, SQL, C++, Bash; Claude Code, Codex"
-
-      - name: Web
-        level: Intermediate
-        icon: fa-solid fa-globe
-        keywords: "React, HTML, CSS, JavaScript"
-
-      - name: Tools
-        level: Advanced
-        icon: fa-solid fa-terminal
-        keywords: "Neovim, Tmux, Alacritty, Claude Code, Codex"
+        keywords: "AWS (EC2 p5/H100, Bedrock, S3, EFS, Lambda), Docker, Linux, Slurm, Git, CI/CD; Python, SQL, C++, Bash; Claude Code, Codex"
 
     Interests:
       - name: Research
         icon: fa-solid fa-flask
-        keywords: "Evaluation and reliable systems; empirical evaluation and measurement for single-agent and multi-agent systems"
+        keywords: "Agentic harnesses, LLM serving, post-training/RL infrastructure, and verifiable ML evaluation"
 
       - name: Personal
         icon: fa-solid fa-palette
-        keywords: "Homelab (Mac Studio, Mac mini, UGREEN NAS), building a RAG system, reading philosophy, digital portrait painting, poster & graphic design"
+        keywords: "Homelab (Mac Studio, Mac mini, UGREEN NAS), agentic retrieval tooling, reading philosophy, digital portrait painting, poster & graphic design"
 
     Projects:
-      - name: omni-rag — Agentic RAG MCP system over a corpus of papers and books
+      - name: PageGround — Page-grounded agentic RAG benchmarks & tiered write-through OpenEnv RL
+        url: https://github.com/adamtrnguyen/pageground
         highlights:
-          - Built search over 1,600+ textbooks for coding agents, returning each passage with its book and page through an MCP server. Compared embedding and reranking models on a fixed set of test queries to pick the configuration.
+          - Open-source Apache-2.0 workspace with five Inspect AI evaluation suites over SPDX-verified open-license long documents and deterministic (document_id, pdf_page) quote-shingle provenance verifiers.
+          - Containerized OpenEnv FastAPI RL environment modeling tiered write-through search (local index, shared web cache, web search) with decoupled GDPO reward channels for verl/TRL and statistical reliability/Pareto tooling.
 
       - name: Slurp — HPC Slurm software tooling for GPU scheduling and uv & Ray-compatible scaling
         highlights:
-          - Built a tool that makes a university Slurm cluster usable as one Ray cluster, decoupling its generic uv environment from the uv environments of research projects running on it.
-          - Started it when 10 students shared the lab's 12 GPUs and the lab was not using the university cluster. It makes Slurm's scheduling queue visible for planning workloads, claims GPUs as they free up, and starts Ray workers on them.
-          - Scaled fine-tuning experiments from about one run to 30–90+ SFT trials per meeting, with up to 241 concurrent Ray tasks across 27 GPUs, then shared the tool with labmates.
-        start_date: 2024-09
-        end_date: present
+          - Built a tool exposing a university Slurm cluster as one Ray cluster, decoupling its shared uv environment from each research project's uv environment.
+          - Started when 10 students shared 12 lab GPUs without using Virginia Tech's ARC cluster; exposes Slurm queues, claims freed GPUs, and starts Ray workers.
+          - Scaled fine-tuning experiments from about one run to 30–90+ SFT trials per meeting, up to 241 concurrent Ray tasks across 27 GPUs, and shared the tool with labmates.
+
+      - name: omni-rag — Provenance-preserving MCP retrieval server over papers and books
+        highlights:
+          - Built page-cited FastMCP search over 1,600+ textbooks for coding agents, fusing BAAI/bge-m3 LanceDB vector search with BM25 via reciprocal-rank fusion and BAAI/bge-reranker-v2-m3 cross-encoder reranking.
+          - Built a blind passage-grading evaluation harness to compare retrieval and reranking configurations.

@@ -3,5 +3,12 @@ email: adamtruongnguyen@gmail.com
 scholar_userid: YHndY6MAAAAJ
 github_username: adamtrnguyen
 linkedin_username: adamtrnguyen
-x_username: adamtrnguyen
+huggingface:
+  logo: https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg
+  title: Hugging Face
+  url: https://huggingface.co/adamtrnguyen
+x:
+  logo: fa-brands fa-x-twitter
+  title: X
+  url: https://x.com/adamtrnguyen
 rss_icon: true

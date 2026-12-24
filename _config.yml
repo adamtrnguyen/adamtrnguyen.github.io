@@ -8,9 +8,9 @@ middle_name:
 last_name: Nguyen
 contact_note:
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Adam Nguyen — Research Engineer, M.S. Computer Science at the University of Maryland, and Incoming AI Agentic/ML Systems Co-op at AMD (Hyperloom). Agentic systems, LLM serving infrastructure, and empirical ML evaluation. EMNLP '25/'26 co-author.
+  Adam Nguyen — M.S. CS at UMD and incoming AI Agentic/ML System Co-op at AMD (Hyperloom, Jan–Aug 2027). Agentic harnesses, LLM serving, post-training/RL infrastructure, and verifiable ML evaluation. EMNLP '25/'26 co-author.
 footer_text: >
-keywords: research engineer, AI systems, agentic systems, LLM evaluation, ML infrastructure, AMD Hyperloom, data-centric AI, vLLM, Ray, Slurm, University of Maryland
+keywords: ML systems, LLM serving, post-training, RL, agentic harnesses, LLM evaluation, AMD Hyperloom, vLLM, PyTorch, FSDP, Ray, Slurm, MCP, University of Maryland
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 

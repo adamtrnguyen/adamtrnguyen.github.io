@@ -285,7 +285,7 @@ ninja.data = [
         {%- when "x_username" -%}
           {%- assign social_id = "social-x" -%}
           {%- assign social_title = "X" -%}
-          {%- capture social_url %}"https://twitter.com/{{ social[1] }}"{% endcapture -%}
+          {%- capture social_url %}"https://x.com/{{ social[1] }}"{% endcapture -%}
         {%- when "youtube_id" -%}
           {%- assign social_id = "social-youtube" -%}
           {%- assign social_title = "YouTube" -%}
@@ -296,7 +296,11 @@ ninja.data = [
           {%- capture social_url %}"https://www.zotero.org/{{ social[1] }}"{% endcapture -%}
         {%- else -%}
           {%- assign social_id = "social-" | append: social[0] -%}
-          {%- assign social_title = social[0] | capitalize -%}
+          {%- if social[1].title -%}
+            {%- assign social_title = social[1].title -%}
+          {%- else -%}
+            {%- assign social_title = social[0] | capitalize -%}
+          {%- endif -%}
           {%- capture social_url %}"{{ social[1].url }}"{% endcapture -%}
       {%- endcase -%}
       {
