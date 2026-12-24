@@ -39,4 +39,5 @@ Focus areas: sandboxed coding-agent environments, LLM serving and post-training/
 - [Hugging Face]({{ site.data.socials.huggingface.url }}): Open models and datasets.
 - [X]({{ site.data.socials.x.url }}): Research and engineering updates.
 - [LinkedIn](https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}): Background and career timeline.
-- Email: mailto:{{ site.data.socials.email }}
+{% if site.data.socials.umd_cs_url %}- [UMD CS Directory]({{ site.data.socials.umd_cs_url }}): Official University of Maryland Department of Computer Science profile.
+{% endif %}- Email: mailto:{{ site.data.socials.email }}

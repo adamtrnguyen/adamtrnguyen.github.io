@@ -35,6 +35,9 @@
   {% capture social_u %}https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}{% endcapture %}
   {% assign same_as = same_as | push: social_u %}
 {% endif %}
+{% if site.data.socials.umd_cs_url %}
+  {% assign same_as = same_as | push: site.data.socials.umd_cs_url %}
+{% endif %}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

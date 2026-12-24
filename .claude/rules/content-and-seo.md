@@ -14,7 +14,8 @@ Owner of factual claim boundaries, `/notes/` and `/library/` editorial formats, 
 - **Verified public URLs & allowed technical terms:**
   - `FSDP` is explicitly verified and allowed (4x H100 SFT, 8x H100 DPO on AWS EC2 p5).
   - Canonical paper URLs: `https://aclanthology.org/2026.emnlp-main.815/` (`Curation-Bench`, EMNLP 2026), `https://aclanthology.org/2025.emnlp-main.1789/` (`Retracing the Past`, EMNLP 2025), `https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation` (Trusted AI 2025).
-  - Public links: `https://github.com/adamtrnguyen/pageground`, `https://reds-lab.github.io/`, `https://ruoxijia.net/`, `https://scholar.google.com/citations?user=YHndY6MAAAAJ`.
+  - Public links: `https://github.com/adamtrnguyen/pageground`, `https://reds-lab.github.io/`, `https://ruoxijia.net/`, `https://scholar.google.com/citations?user=YHndY6MAAAAJ`, `https://www.cs.umd.edu/people/adamnguy` (UMD CS Drupal directory; edit via `https://www.cs.umd.edu/cas` → `https://www.cs.umd.edu/user/13596/edit`).
+- **Tracked sibling profile targets to keep in sync on major bio/role/photo refreshes:** `adamtrnguyen.github.io`, UMD CS Directory (`https://www.cs.umd.edu/people/adamnguy`), LinkedIn, X (`@adamtrnguyen`), GitHub (`adamtrnguyen`), Hugging Face (`adamtrnguyen`), and Google Scholar (`YHndY6MAAAAJ`).
 
 ## 2. Lab Notebook (`/notes/`) Authoring Checklist
 

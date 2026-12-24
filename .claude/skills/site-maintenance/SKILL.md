@@ -67,6 +67,7 @@ Read [`.impeccable.md`](../../../.impeccable.md) and `.claude/rules/content-and-
 - **Redacted Resume PDF (`assets/pdf/Adam_Nguyen_Resume.pdf`):**
   1. Confirm phone number and street address are redacted (`pdftotext assets/pdf/Adam_Nguyen_Resume.pdf - | rg -i 'phone|\(\d{3}\)|\d{3}-\d{3}-\d{4}'` returns nothing).
   2. Ensure readable non-executable permissions: `chmod 644 assets/pdf/Adam_Nguyen_Resume.pdf`.
+- **Sibling profile sync target (UMD CS Directory):** Whenever updating headshot, bio, website, or Scholar ID, also keep `https://www.cs.umd.edu/people/adamnguy` in sync (sign in via UMD CAS `https://www.cs.umd.edu/cas`, edit at `https://www.cs.umd.edu/user/13596/edit`; linked bidirectionally via `_data/socials.yml` `umd_cs_url` → JSON-LD `sameAs`).
 
 ---
 
