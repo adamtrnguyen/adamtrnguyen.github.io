@@ -1,0 +1,231 @@
+---
+layout: default
+title: CV
+permalink: /cv/
+md_url: /cv.md
+description: "Curriculum Vitae of Adam Nguyen, M.S. Computer Science at UMD and Incoming AI Agentic/ML System Co-op at AMD on Hyperloom."
+---
+
+{% assign cv = site.data.cv.cv %}
+{% assign sections = cv.sections %}
+
+<section class="page-intro" aria-labelledby="page-title">
+  <h1 class="page-title" id="page-title">Curriculum Vitae</h1>
+  <p class="page-lede">
+    M.S. Computer Science at UMD and Incoming AI Agentic/ML System Co-op at AMD.
+    <a href="{{ '/assets/pdf/Adam_Nguyen_Resume.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">Download redacted PDF</a>.
+  </p>
+  <nav class="cv-jump" aria-label="CV sections">
+    <a href="#contact">Contact</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#publications">Publications</a>
+    <a href="#projects">Projects</a>
+    <a href="#awards">Awards</a>
+    <a href="#skills">Skills</a>
+  </nav>
+</section>
+
+<section class="page-section" id="contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Contact and Summary</h2>
+  <dl class="meta-dl">
+    <div class="meta-row">
+      <dt>Name</dt>
+      <dd>{{ cv.name }}</dd>
+    </div>
+    <div class="meta-row">
+      <dt>Focus</dt>
+      <dd>Agentic harnesses, LLM serving, post-training/RL infrastructure, and verifiable evaluation</dd>
+    </div>
+    <div class="meta-row">
+      <dt>Email</dt>
+      <dd><a href="mailto:{{ cv.email }}">{{ cv.email }}</a></dd>
+    </div>
+    <div class="meta-row">
+      <dt>Location</dt>
+      <dd>{{ cv.location }}</dd>
+    </div>
+    <div class="meta-row">
+      <dt>Website</dt>
+      <dd><a href="{{ cv.website }}" target="_blank" rel="noopener noreferrer">adamtrnguyen.github.io</a></dd>
+    </div>
+    <div class="meta-row">
+      <dt>Profiles</dt>
+      <dd>
+        <a href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a>,
+        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>,
+        <a href="{{ site.data.socials.huggingface.url }}" target="_blank" rel="noopener noreferrer">Hugging Face</a>,
+        <a href="{{ site.data.socials.x.url }}" target="_blank" rel="noopener noreferrer">X</a>,
+        <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section class="page-section" id="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Experience</h2>
+  <div class="cv-list">
+    {% for exp in sections.Experience %}
+      <article class="cv-entry">
+        <div class="cv-when">
+          {% if exp.start_date contains '-' %}{{ exp.start_date | append: '-01' | date: '%b %Y' }}{% else %}{{ exp.start_date }}{% endif %}
+          to
+          {% if exp.end_date contains '-' %}{{ exp.end_date | append: '-01' | date: '%b %Y' }}{% else %}{{ exp.end_date }}{% endif %}
+          {% if exp.location %}
+            <span class="cv-where">{{ exp.location }}</span>
+          {% endif %}
+        </div>
+        <div>
+          <h3 class="cv-role">{{ exp.position }}</h3>
+          <p class="cv-org">
+            {% if exp.url %}
+              <a href="{{ exp.url }}" target="_blank" rel="noopener noreferrer">{{ exp.company }}</a>
+            {% else %}
+              {{ exp.company }}
+            {% endif %}
+          </p>
+          {% if exp.summary %}
+            <p>{{ exp.summary }}</p>
+          {% endif %}
+          {% if exp.highlights and exp.highlights.size > 0 %}
+            <ul class="cv-bullets">
+              {% for bullet in exp.highlights %}
+                <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="page-section" id="education" aria-labelledby="education-heading">
+  <h2 id="education-heading">Education</h2>
+  <div class="cv-list">
+    {% for edu in sections.Education %}
+      <article class="cv-entry">
+        <div class="cv-when">
+          {% if edu.start_date contains '-' %}{{ edu.start_date | append: '-01' | date: '%b %Y' }}{% else %}{{ edu.start_date }}{% endif %}
+          to
+          {% if edu.end_date contains '-' %}{{ edu.end_date | append: '-01' | date: '%b %Y' }}{% else %}{{ edu.end_date }}{% endif %}
+          {% if edu.location %}
+            <span class="cv-where">{{ edu.location }}</span>
+          {% endif %}
+        </div>
+        <div>
+          <h3 class="cv-role">{{ edu.studyType }} in {{ edu.area }}</h3>
+          <p class="cv-org">
+            {% if edu.url %}
+              <a href="{{ edu.url }}" target="_blank" rel="noopener noreferrer">{{ edu.institution }}</a>
+            {% else %}
+              {{ edu.institution }}
+            {% endif %}
+          </p>
+          {% if edu.courses %}
+            <p>Coursework: {{ edu.courses }}.</p>
+          {% endif %}
+          {% if edu.highlights and edu.highlights.size > 0 %}
+            <ul class="cv-bullets">
+              {% for item in edu.highlights %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="page-section" id="publications" aria-labelledby="publications-heading">
+  <h2 id="publications-heading">Publications</h2>
+  <div class="cv-list">
+    {% for pub in site.data.publications %}
+      <article class="cv-entry">
+        <div class="cv-when">{{ pub.year }} ({% if pub.venue_key == 'emnlp' %}EMNLP{% else %}Nova{% endif %})</div>
+        <div>
+          <h3 class="cv-role">
+            <a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>
+          </h3>
+          <p class="cv-org">
+            {%- for author in pub.authors -%}
+              {%- if author == site.author.name -%}<strong>{{ author }}</strong>{%- else -%}{{ author }}{%- endif -%}
+              {%- unless forloop.last -%}, {% endunless -%}
+            {%- endfor -%}
+          </p>
+          <p>{{ pub.abstract }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="page-section" id="projects" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Selected Projects</h2>
+  <div class="cv-list">
+    {% for proj in sections.Projects %}
+      {% assign proj_parts = proj.name | split: ' — ' %}
+      <article class="cv-entry">
+        <div class="cv-when">
+          {% if proj.url %}Open source{% elsif proj_parts[0] == 'Slurp' %}Lab tooling{% else %}Local MCP{% endif %}
+        </div>
+        <div>
+          <h3 class="cv-role">
+            {% if proj.url %}
+              <a href="{{ proj.url }}" target="_blank" rel="noopener noreferrer">{{ proj_parts[0] }}</a>
+            {% else %}
+              {{ proj_parts[0] }}
+            {% endif %}
+          </h3>
+          {% if proj_parts[1] %}
+            <p class="cv-org">{{ proj_parts[1] }}</p>
+          {% endif %}
+          {% if proj.highlights and proj.highlights.size > 0 %}
+            <ul class="cv-bullets">
+              {% for bullet in proj.highlights %}
+                <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="page-section" id="awards" aria-labelledby="awards-heading">
+  <h2 id="awards-heading">Awards and Honors</h2>
+  <div class="cv-list">
+    {% for award in sections.Awards %}
+      <article class="cv-entry">
+        <div class="cv-when">{{ award.date }}</div>
+        <div>
+          <h3 class="cv-role">{{ award.title }}</h3>
+          <p class="cv-org">{{ award.awarder }}</p>
+          <p>{{ award.summary }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="page-section" id="skills" aria-labelledby="skills-heading">
+  <h2 id="skills-heading">Skills and Interests</h2>
+  <dl class="meta-dl">
+    {% for skill in sections.Skills %}
+      <div class="meta-row">
+        <dt>{{ skill.name }}</dt>
+        <dd>{{ skill.keywords }}</dd>
+      </div>
+    {% endfor %}
+    {% for interest in sections.Interests %}
+      {% if interest.name == 'Personal' %}
+        <div class="meta-row">
+          <dt>{{ interest.name }}</dt>
+          <dd>{{ interest.keywords }}</dd>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </dl>
+</section>

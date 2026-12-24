@@ -1,0 +1,84 @@
+# Milestones consolidated from legacy _news/announcement_1..8.md
+# Reverse chronological order; top 5 shown directly on Home, older items inside <details>.
+
+- date: "2026-11-13"
+  date_display: "Nov 13, 2026"
+  recent: true
+  html: >-
+    Joining <strong>AMD</strong> as an Incoming AI Agentic/ML System Co-op on
+    <a href="https://github.com/AMD-AGI/Hyperloom" target="_blank" rel="noopener noreferrer">AMD Hyperloom</a>
+    (Jan to Aug 2027, San Jose, CA).
+  markdown: >-
+    Joining AMD as an Incoming AI Agentic/ML System Co-op on [AMD Hyperloom](https://github.com/AMD-AGI/Hyperloom)
+    (Jan to Aug 2027, San Jose, CA).
+
+- date: "2026-08-26"
+  date_display: "Aug 26, 2026"
+  recent: true
+  html: >-
+    Paper <a href="https://aclanthology.org/2026.emnlp-main.815/" target="_blank" rel="noopener noreferrer"><em>Can Generalist Agents Automate Data Curation?</em></a>
+    (Curation-Bench) accepted at EMNLP 2026 Main Conference.
+  markdown: >-
+    Paper [*Can Generalist Agents Automate Data Curation?*](https://aclanthology.org/2026.emnlp-main.815/)
+    (Curation-Bench) accepted at EMNLP 2026 Main Conference.
+
+- date: "2026-06-01"
+  date_display: "Jun 1, 2026"
+  recent: true
+  html: >-
+    Preprint <em>Can Generalist Agents Automate Data Curation?</em> (Curation-Bench)
+    released on <a href="https://arxiv.org/abs/2606.04261" target="_blank" rel="noopener noreferrer">arXiv</a>.
+  markdown: >-
+    Preprint *Can Generalist Agents Automate Data Curation?* (Curation-Bench)
+    released on [arXiv](https://arxiv.org/abs/2606.04261).
+
+- date: "2026-05-15"
+  date_display: "May 15, 2026"
+  recent: true
+  html: >-
+    Graduated from Virginia Tech with a B.S. in Computer Science (Summa Cum Laude).
+  markdown: >-
+    Graduated from Virginia Tech with a B.S. in Computer Science (Summa Cum Laude).
+
+- date: "2026-04-15"
+  date_display: "Apr 15, 2026"
+  recent: true
+  html: >-
+    Heading to the <a href="https://www.cs.umd.edu/" target="_blank" rel="noopener noreferrer">University of Maryland</a>
+    for an M.S. in Computer Science (Fall 2026), focusing on agentic AI and multi-agent systems.
+  markdown: >-
+    Heading to the [University of Maryland](https://www.cs.umd.edu/) for an M.S. in
+    Computer Science (Fall 2026), focusing on agentic AI and multi-agent systems.
+
+- date: "2025-09-01"
+  date_display: "Sep 1, 2025"
+  recent: false
+  html: >-
+    Paper <a href="https://aclanthology.org/2025.emnlp-main.1789/" target="_blank" rel="noopener noreferrer"><em>Retracing the Past: LLMs Emit Training Data When They Get Lost</em></a>
+    accepted at EMNLP 2025 Main Conference.
+  markdown: >-
+    Paper [*Retracing the Past: LLMs Emit Training Data When They Get Lost*](https://aclanthology.org/2025.emnlp-main.1789/)
+    accepted at EMNLP 2025 Main Conference.
+
+- date: "2025-08-01"
+  date_display: "Aug 1, 2025"
+  recent: false
+  html: >-
+    <em>Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation</em>
+    published in the
+    <a href="https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation" target="_blank" rel="noopener noreferrer">1st Proceedings of the Amazon Nova AI Challenge</a>
+    (Trusted AI 2025).
+  markdown: >-
+    *Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation*
+    published in the [1st Proceedings of the Amazon Nova AI Challenge](https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation)
+    (Trusted AI 2025).
+
+- date: "2025-06-01"
+  date_display: "Jun 1, 2025"
+  recent: false
+  html: >-
+    Wrapped up the Amazon Nova AI Challenge with Virginia Tech’s HokieTokie team,
+    after 8 months collaborating with Amazon AGI Science.
+  markdown: >-
+    Wrapped up the Amazon Nova AI Challenge with Virginia Tech's HokieTokie team,
+    after 8 months collaborating with Amazon AGI Science.

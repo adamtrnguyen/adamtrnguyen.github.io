@@ -1,0 +1,3 @@
+# Pin Ruby 3.3 to match .github/workflows/deploy.yml (ruby/setup-ruby@v1)
+[tools]
+ruby = "3.3"

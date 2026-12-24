@@ -1,0 +1,32 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+{% assign sorted_notes = site.notes | sort: 'date' | reverse -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title | xml_escape }} — Notes</title>
+  <subtitle>Lab notebook covering evaluation forensics, provenance-grounded retrieval, and distributed systems tooling.</subtitle>
+  <id>{{ site.url }}/feed.xml</id>
+  <link href="{{ site.url }}/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="{{ site.url }}/notes/" rel="alternate" type="text/html"/>
+  <updated>{% if sorted_notes.first %}{{ sorted_notes.first.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
+  <author>
+    <name>{{ site.author.name | xml_escape }}</name>
+    <email>{{ site.author.email | xml_escape }}</email>
+    <uri>{{ site.url }}/</uri>
+  </author>
+{% for note in sorted_notes %}
+  <entry>
+    <title>{{ note.title | xml_escape }}</title>
+    <id>{{ site.url }}{{ note.url }}</id>
+    <link href="{{ site.url }}{{ note.url }}" rel="alternate" type="text/html"/>
+    <published>{{ note.date | date_to_xmlschema }}</published>
+    <updated>{{ note.date | date_to_xmlschema }}</updated>
+    <category term="{{ note.kind | default: 'note' | xml_escape }}" label="{% if note.kind == 'deep-dive' %}Deep Dive{% elsif note.kind == 'til' %}Lab TIL{% else %}Note{% endif %}"/>
+    <summary>{{ note.summary | xml_escape }}</summary>
+    <content type="html"><![CDATA[{{ note.content | replace: ']]>', ']]]]><![CDATA[>' }}]]></content>
+  </entry>
+{% endfor %}
+</feed>

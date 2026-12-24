@@ -1,0 +1,171 @@
+# Three functional Research-Engineering shelves with page-coordinate provenance.
+# Collison two-ink emphasis (formative: true) + reread mark (reread: true).
+
+shelves:
+  - id: shelf-desk
+    title: Desk References
+    items:
+      - title: "Designing Data-Intensive Applications"
+        by: "Martin Kleppmann (2017)"
+        page_ref: "(ch. 9, pp. 342-348)"
+        formative: true
+        reread: true
+        consequence_html: >-
+          Storage engines, replication invariants, and cache consistency trade-offs behind cluster tooling and write-through caches.
+        consequence_md: >-
+          Storage engines, replication invariants, and cache consistency trade-offs behind cluster tooling and write-through caches.
+
+      - title: "Reinforcement Learning: An Introduction"
+        by: "Richard S. Sutton and Andrew G. Barto (2nd ed.)"
+        page_ref: "(ch. 13, pp. 321-334)"
+        formative: true
+        reread: true
+        consequence_html: >-
+          First-principles grounding for policy gradients, baseline variance reduction, and reward design in verifiable RL environments.
+        consequence_md: >-
+          First-principles grounding for policy gradients, baseline variance reduction, and reward design in verifiable RL environments.
+
+      - title: "The Visual Display of Quantitative Information"
+        by: "Edward R. Tufte (2nd ed.)"
+        page_ref: "(ch. 4, pp. 91-105)"
+        formative: true
+        reread: true
+        consequence_html: >-
+          Data-ink restraint, tabular clarity, and Pareto graphics that reveal calibration failures summary tables hide.
+        consequence_md: >-
+          Data-ink restraint, tabular clarity, and Pareto graphics that reveal calibration failures summary tables hide.
+
+      - title: "Modal GPU Glossary"
+        url: https://modal.com/gpu-glossary
+        by: "Modal"
+        page_ref: "(device hardware, memory hierarchy)"
+        formative: false
+        reread: false
+        consequence_html: >-
+          Concise reference for streaming multiprocessors, HBM bandwidth, and occupancy ceilings when profiling H100 training and serving runs.
+        consequence_md: >-
+          Concise reference for streaming multiprocessors, HBM bandwidth, and occupancy ceilings when profiling H100 training and serving runs.
+
+      - title: "Operating Systems: Three Easy Pieces"
+        by: "Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau"
+        page_ref: "(ch. 18-22, paging)"
+        formative: false
+        reread: false
+        consequence_html: >-
+          Virtual memory paging and scheduling mental models that transfer straight to KV-cache allocation and shared Slurm queues.
+        consequence_md: >-
+          Virtual memory paging and scheduling mental models that transfer straight to KV-cache allocation and shared Slurm queues.
+
+  - id: shelf-debug
+    title: Papers That Changed How I Debug
+    items:
+      - title: "Efficient Memory Management for LLM Serving with PagedAttention"
+        by: "Kwon et al. (SOSP 2023)"
+        page_ref: "(§4.2, p. 6)"
+        formative: true
+        reread: true
+        consequence_html: >-
+          Taught me to inspect KV-cache block fragmentation first when tuning vLLM concurrency on AWS p5 H100s; applied in the
+          <a href="/projects/#nova-challenge">Amazon Nova AI Challenge</a> and
+          <a href="/notes/vllm-eval-determinism-til/">vLLM Batching and Seed Drift</a>.
+        consequence_md: >-
+          Taught me to inspect KV-cache block fragmentation first when tuning vLLM concurrency on AWS p5 H100s; applied in the Amazon Nova AI Challenge (`projects.md`) and `notes/vllm-eval-determinism-til.md`.
+
+      - title: "A Recipe for Training Neural Networks"
+        url: https://karpathy.github.io/2019/04/25/recipe/
+        by: "Andrej Karpathy (2019)"
+        page_ref: "(steps 1-3, data and baselines)"
+        formative: true
+        reread: true
+        consequence_html: >-
+          Made freezing baselines and reading raw failure transcripts mandatory before changing prompts or harnesses in
+          <a href="/projects/#curation-bench">Curation-Bench</a> and
+          <a href="/notes/eval-forensics/">Eval Forensics</a>.
+        consequence_md: >-
+          Made freezing baselines and reading raw failure transcripts mandatory before changing prompts or harnesses in Curation-Bench (`projects.md`) and `notes/eval-forensics.md`.
+
+      - title: "Defeating Nondeterminism in LLM Inference"
+        url: https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
+        by: "Horace He, Thinking Machines (2025)"
+        page_ref: "(batch invariance, reduction order)"
+        formative: false
+        reread: false
+        consequence_html: >-
+          Changed how I separate batch-size floating-point drift from real model regressions whenever async serving speeds up an eval sweep; see
+          <a href="/notes/vllm-eval-determinism-til/">vLLM Batching and Seed Drift</a>.
+        consequence_md: >-
+          Changed how I separate batch-size floating-point drift from real model regressions whenever async serving speeds up an eval sweep; see `notes/vllm-eval-determinism-til.md`.
+
+      - title: "Demystifying Evals for AI Agents and Quantifying Infrastructure Noise"
+        title_html: >-
+          <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer"><em>Demystifying Evals for AI Agents</em></a> and <a href="https://www.anthropic.com/engineering/infrastructure-noise" target="_blank" rel="noopener noreferrer"><em>Quantifying Infrastructure Noise</em></a>
+        url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+        by: "Anthropic Engineering (2025)"
+        page_ref: "(pass@k vs pass^k, infra variance)"
+        formative: false
+        reread: false
+        consequence_html: >-
+          Pushed <a href="/projects/#pageground">PageGround</a> and
+          <a href="/notes/eval-forensics/">Eval Forensics</a> to pair single-run accuracy with <code>pass@1</code> vs. <code>pass^k</code>, Wilson CIs, and paired bootstrap checks.
+        consequence_md: >-
+          Pushed PageGround (`projects.md`) and `notes/eval-forensics.md` to pair single-run accuracy with `pass@1` vs. `pass^k`, Wilson CIs, and paired bootstrap checks.
+
+      - title: "Your AI Product Needs Evals (Evals FAQ)"
+        url: https://hamel.dev/blog/posts/evals-faq/
+        by: "Hamel Husain (2024)"
+        page_ref: "(error analysis before judges)"
+        formative: false
+        reread: false
+        consequence_html: >-
+          Reinforced blind passage grading and deterministic quote-shingle verification over uncalibrated LLM judges in
+          <a href="/projects/#omni-rag">omni-rag</a> and
+          <a href="/notes/pageground-citations/">Page-Grounded Retrieval</a>.
+        consequence_md: >-
+          Reinforced blind passage grading and deterministic quote-shingle verification over uncalibrated LLM judges in omni-rag and `notes/pageground-citations.md`.
+
+  - id: shelf-antilibrary
+    title: Antilibrary and Active Queue
+    intro: >-
+      Borrowed from Umberto Eco’s antilibrary: works kept on the shelf because they mark questions I still want to understand properly.
+    intro_md: >-
+      Borrowed from Umberto Eco's antilibrary: works kept on the shelf because they mark questions I still want to understand properly.
+    items:
+      - title: "The Structure of Scientific Revolutions"
+        by: "Thomas S. Kuhn (1962)"
+        page_ref: "(ch. 6, pp. 52-65)"
+        formative: false
+        reread: false
+        consequence_html: >-
+          How accumulated empirical anomalies force a field to revise what it accepts as a benchmark or experimental proof.
+        consequence_md: >-
+          How accumulated empirical anomalies force a field to revise what it accepts as a benchmark or experimental proof.
+
+      - title: "Direct Preference Optimization: Your LM is Secretly a Reward Model"
+        by: "Rafailov et al. (NeurIPS 2023)"
+        page_ref: "(§4, eq. 7, p. 5)"
+        formative: false
+        reread: false
+        consequence_html: >-
+          Re-reading the implicit reward derivation alongside decoupled multi-channel GDPO objectives for retrieval RL.
+        consequence_md: >-
+          Re-reading the implicit reward derivation alongside decoupled multi-channel GDPO objectives for retrieval RL.
+
+      - title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL"
+        by: "DeepSeek-AI (2025)"
+        page_ref: "(§2.2, p. 5)"
+        formative: false
+        reread: false
+        consequence_html: >-
+          Studying how group-relative outcome rewards behave when paired strictly with deterministic verifiers.
+        consequence_md: >-
+          Studying how group-relative outcome rewards behave when paired strictly with deterministic verifiers.
+
+      - title: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
+        by: "Jimenez et al. (ICLR 2024)"
+        page_ref: "(§3, pp. 4-6)"
+        formative: false
+        reread: false
+        consequence_html: >-
+          Re-reading alongside execution-verified coding harness critiques and container isolation audits.
+        consequence_md: >-
+          Re-reading alongside execution-verified coding harness critiques and container isolation audits.

@@ -1,0 +1,45 @@
+{% if page.md_url %}
+  {% assign footer_md_url = page.md_url %}
+{% elsif page.collection == 'notes' %}
+  {% assign footer_md_url = '/notes/' | append: page.slug | append: '.md' %}
+{% elsif page.url == '/' %}
+  {% assign footer_md_url = '/index.md' %}
+{% else %}
+  {% assign footer_md_url = '/index.md' %}
+{% endif %}
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-social" aria-label="Social and academic links">
+    {% if site.data.socials.github_username %}
+      <a href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    {% endif %}
+    {% if site.data.socials.scholar_userid %}
+      <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+    {% endif %}
+    {% if site.data.socials.huggingface.url %}
+      <a href="{{ site.data.socials.huggingface.url }}" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+    {% endif %}
+    {% if site.data.socials.x.url %}
+      <a href="{{ site.data.socials.x.url }}" target="_blank" rel="noopener noreferrer">X</a>
+    {% endif %}
+    {% if site.data.socials.linkedin_username %}
+      <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    {% endif %}
+    {% if site.data.socials.email %}
+      <a href="mailto:{{ site.data.socials.email }}">Email</a>
+    {% endif %}
+    <a href="{{ '/colophon/' | relative_url }}"{% if page.url == '/colophon/' %} aria-current="page"{% endif %}>Colophon</a>
+  </div>
+  <div class="footer-meta">
+    <span>&copy; 2026 {{ site.author.name }}</span>
+    <div class="footer-colophon-links">
+      <a href="{{ '/assets/pdf/Adam_Nguyen_Resume.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="{{ footer_md_url | relative_url }}" data-copy-md>.md</a>
+      {% if page.url == '/colophon/' %}
+        <a href="{{ '/' | relative_url }}">Home</a>
+      {% else %}
+        <a href="{{ '/colophon/#now' | relative_url }}">Now</a>
+      {% endif %}
+    </div>
+  </div>
+</footer>

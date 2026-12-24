@@ -1,0 +1,75 @@
+/* Hallmark · v2.0.0 · genre: editorial · theme: custom (Flexoki Ink & Paper, pinned) · posture: restrained · shape: long-document · nav: edge-aligned plain links, borderless · footer: inline text links and single colophon line · copy: verbatim */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V5 · weakest: S, academic homepages risk feeling generic without sharp typographic cadence; anchored on Flexoki warm rag paper, Newsreader optical headings, unboxed portrait, and zero-chrome vertical lists */
+/* Hallmark · waive 78 · long-document shape with 26px Newsreader section headings under 40px page title · calm bookish section headings keep Adam Nguyen's publications and news scannable without billboard scale */
+
+:root {
+  /* Flexoki Light — Daylight Rag Paper */
+  --color-paper: #FFFCF0;
+  --color-paper-2: #F2F0E5;
+  --color-ink: #100F0F;
+  --color-ink-body: #282726;
+  --color-muted: #575652;
+  --color-rule: #E6E4D9;
+  --color-underline: #C9C7BC;
+  --color-accent: #1B6A63;
+  --color-accent-ink: #FFFCF0;
+  --color-selection: rgba(27, 106, 99, 0.16);
+  --color-scrim: rgba(16, 15, 15, 0.28);
+  --color-target: rgba(173, 131, 1, 0.22);
+
+  /* Elevation Shadows */
+  --shadow-popover: 0 6px 16px rgba(16, 15, 15, 0.09);
+  --shadow-sheet: 0 10px 20px rgba(16, 15, 15, 0.12);
+
+  /* Typography */
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing Scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-18: 72px;
+
+  /* Layout & Geometry */
+  --container-width: 44rem;
+  --measure: 66ch;
+  --radius-img: 6px;
+  --radius-code: 4px;
+
+  /* Motion & Layering */
+  --dur-fast: 150ms;
+  --dur-popover: 140ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --z-inspector: 40;
+  --z-popover: 50;
+  --z-modal: 80;
+}
+
+[data-theme="dark"] {
+  /* Flexoki Dark — Quiet Sepia Desk Lamp */
+  --color-paper: #1C1B1A;
+  --color-paper-2: #242321;
+  --color-ink: #F2F0E5;
+  --color-ink-body: #DAD8CE;
+  --color-muted: #A3A19A;
+  --color-rule: #343331;
+  --color-underline: #575652;
+  --color-accent: #44B8AE;
+  --color-accent-ink: #1C1B1A;
+  --color-selection: rgba(68, 184, 174, 0.24);
+  --color-scrim: rgba(10, 10, 9, 0.56);
+  --color-target: rgba(208, 162, 21, 0.28);
+
+  --shadow-popover: 0 8px 18px rgba(10, 10, 9, 0.42);
+  --shadow-sheet: 0 12px 22px rgba(10, 10, 9, 0.52);
+}

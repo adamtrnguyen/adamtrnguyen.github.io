@@ -1,0 +1,98 @@
+---
+layout: null
+permalink: /llms-full.txt
+sitemap: false
+---
+{% assign sorted_notes = site.notes | sort: 'date' | reverse -%}
+{% assign cv = site.data.cv.cv -%}
+{% assign sections = cv.sections -%}
+# {{ site.title }} — Full Site Context
+
+> M.S. Computer Science student at the University of Maryland (expected May 2028) and Incoming AI Agentic/ML System Co-op at AMD on AMD Hyperloom (Jan to Aug 2027, San Jose, CA), after completing a B.S. in Computer Science at Virginia Tech (Summa Cum Laude).
+
+Canonical URL: {{ site.url }}/
+Index: {{ site.url }}/llms.txt
+Atom feed: {{ site.url }}/feed.xml
+Redacted Resume PDF: {{ site.url }}/assets/pdf/Adam_Nguyen_Resume.pdf
+Email: {{ site.data.socials.email }}
+Profiles: https://github.com/{{ site.data.socials.github_username }} | https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }} | {{ site.data.socials.huggingface.url }} | {{ site.data.socials.x.url }} | https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}
+
+## Bio
+
+I am an M.S. Computer Science student at the University of Maryland (expected May 2028) and an Incoming AI Agentic/ML System Co-op at AMD on AMD Hyperloom (https://github.com/AMD-AGI/Hyperloom, Jan to Aug 2027, San Jose, CA), after completing my B.S. in Computer Science at Virginia Tech.
+
+I build the systems and evaluation harnesses around frontier models: sandboxed coding-agent environments, LLM serving and post-training/RL infrastructure (vLLM, PyTorch, FSDP, SFT/DPO, Ray/Slurm, MCP), and verifiable benchmarks that separate real capability gains from measurement bugs. In open source, I maintain PageGround (https://github.com/adamtrnguyen/pageground) and publish code and artifacts on GitHub and Hugging Face.
+
+Previously, I conducted research at Virginia Tech's ReDS Lab (https://reds-lab.github.io/) with Prof. Ruoxi Jia (https://ruoxijia.net/), co-authoring Curation-Bench (EMNLP 2026) and Retracing the Past (EMNLP 2025). On Virginia Tech's HokieTokie team in the Amazon Nova AI Challenge, I built AWS p5 and vLLM serving infrastructure and 8B SFT/DPO training pipelines for secure code generation, published in the challenge proceedings.
+
+## Publications
+
+{% for pub in site.data.publications -%}
+### {{ pub.title }}
+- Venue: {{ pub.venue_short }}
+- Authors: {{ pub.authors | join: ", " }}
+- URL: {{ pub.url }}
+{% if pub.pdf %}- PDF: {{ pub.pdf }}
+{% endif %}{% if pub.arxiv %}- arXiv: https://arxiv.org/abs/{{ pub.arxiv }}
+{% endif %}{% if pub.code %}- Code: {{ pub.code }}
+{% endif %}{% if pub.website %}- Website: {{ pub.website }}
+{% endif %}- Abstract: {{ pub.abstract }}
+
+{% endfor %}
+## Projects
+
+{% for proj in site.data.projects -%}
+### {{ proj.title }}
+- Type: {{ proj.meta }}
+- Summary: {{ proj.summary_md }}
+- Stack: {{ proj.stack }}
+{% for link in proj.links %}- {{ link.label }}: {{ link.url }}
+{% endfor %}
+{% endfor %}
+## News
+
+{% for item in site.data.news -%}
+- {{ item.date_display }}: {{ item.markdown }}
+{% endfor %}
+
+## Experience & Education (CV)
+
+{% for exp in sections.Experience -%}
+### {{ exp.position }} — {{ exp.company }} ({{ exp.start_date }} to {{ exp.end_date }}, {{ exp.location }})
+{% if exp.summary %}{{ exp.summary }}
+{% endif %}{% for h in exp.highlights %}- {{ h }}
+{% endfor %}
+{% endfor %}
+{% for edu in sections.Education -%}
+- {{ edu.studyType }} in {{ edu.area }}, {{ edu.institution }} ({{ edu.start_date }} to {{ edu.end_date }}): {{ edu.highlights | join: "; " }}
+{% endfor %}
+
+### Awards
+{% for award in sections.Awards -%}
+- {{ award.title }} ({{ award.date }}, {{ award.awarder }}): {{ award.summary }}
+{% endfor %}
+
+### Skills
+{% for skill in sections.Skills -%}
+- {{ skill.name }}: {{ skill.keywords }}
+{% endfor %}
+
+## Library
+
+{% for shelf in site.data.library.shelves -%}
+### {{ shelf.title }}
+{% for item in shelf.items -%}
+- {{ item.title }} — {{ item.by }} {{ item.page_ref }}{% if item.url %} ({{ item.url }}){% endif %}: {{ item.consequence_md }}
+{% endfor %}
+{% endfor %}
+## Notes
+
+{% for note in sorted_notes -%}
+### {{ note.title }} ({{ note.date | date: "%Y-%m-%d" }}, {{ note.kind }})
+Canonical: {{ site.url }}{{ note.url }}
+Markdown: {{ site.url }}/notes/{{ note.slug }}.md
+Repro stamp: {{ note.repro_stamp }}
+
+{{ note.content | strip_html | strip }}
+
+{% endfor %}

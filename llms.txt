@@ -1,0 +1,42 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{% assign sorted_notes = site.notes | sort: 'date' | reverse -%}
+# {{ site.title }}
+
+> M.S. Computer Science student at the University of Maryland (expected May 2028) and Incoming AI Agentic/ML System Co-op at AMD on AMD Hyperloom (Jan to Aug 2027, San Jose, CA), after completing a B.S. in Computer Science at Virginia Tech (Summa Cum Laude).
+
+Focus areas: sandboxed coding-agent environments, LLM serving and post-training/RL infrastructure (vLLM, PyTorch, FSDP, SFT/DPO, Ray/Slurm, MCP), and verifiable ML evaluation. Co-author of Curation-Bench (EMNLP 2026), Retracing the Past (EMNLP 2025), and Amazon Nova AI Challenge proceedings (Trusted AI 2025); open-source maintainer of PageGround.
+
+## Core Pages
+
+- [Home / About & Publications]({{ site.url }}/index.md): Bio, {{ site.data.publications.size }} peer-reviewed publications with canonical links and BibTeX, and recent news.
+- [Projects]({{ site.url }}/projects.md): {% for p in site.data.projects %}{{ p.title }}{% unless forloop.last %}, {% endunless %}{% endfor %}.
+- [Library]({{ site.url }}/library.md): {% for s in site.data.library.shelves %}{{ s.title }}{% unless forloop.last %}, {% endunless %}{% endfor %} with exact chapter and page coordinates.
+- [Notes]({{ site.url }}/notes.md): Lab notebook index covering Deep Dives and Lab TILs.
+- [Curriculum Vitae]({{ site.url }}/cv.md): Full education, experience, publications, projects, awards, and skills (redacted PDF at {{ site.url }}/assets/pdf/Adam_Nguyen_Resume.pdf).
+
+## Notes
+
+{% for note in sorted_notes -%}
+- [{{ note.title }}]({{ site.url }}/notes/{{ note.slug }}.md): {{ note.summary }}
+{% endfor %}
+## Publications
+
+{% for pub in site.data.publications -%}
+- [{{ pub.title }}]({{ pub.url }}): {{ pub.venue_short }}{% if pub.arxiv %} (arXiv: https://arxiv.org/abs/{{ pub.arxiv }}{% if pub.code %}, Code: {{ pub.code }}{% endif %}){% endif %}.
+{% endfor %}
+## Optional
+
+- [Full Single-File Site Context (llms-full.txt)]({{ site.url }}/llms-full.txt): Combined bio, publications, projects, CV, library, and notes in one text file.
+- [Now & Colophon]({{ site.url }}/colophon.md): Current focus in College Park, Flexoki palette notes, and keyboard shortcuts.
+- [Atom Feed]({{ site.url }}/feed.xml): Machine-readable Atom 1.0 feed for Notes.
+- [PageGround (Apache-2.0)](https://github.com/adamtrnguyen/pageground): Open-source page-grounded agentic RAG benchmarks and tiered write-through OpenEnv RL.
+- [GitHub](https://github.com/{{ site.data.socials.github_username }}): Public code and open-source artifacts.
+- [Google Scholar](https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}): Publication and citation profile.
+- [Hugging Face]({{ site.data.socials.huggingface.url }}): Open models and datasets.
+- [X]({{ site.data.socials.x.url }}): Research and engineering updates.
+- [LinkedIn](https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}): Background and career timeline.
+- Email: mailto:{{ site.data.socials.email }}

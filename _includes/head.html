@@ -1,0 +1,176 @@
+{% assign page_title = site.title %}
+{% if page.url != '/' and page.title %}
+  {% capture page_title %}{{ page.title }} | {{ site.title }}{% endcapture %}
+{% endif %}
+{% assign page_desc = page.description | default: page.summary | default: site.description | strip_html | strip_newlines | strip %}
+{% assign canonical_url = page.url | absolute_url | remove: 'index.html' %}
+{% assign og_img = page.og_image | default: site.og_image | absolute_url %}
+{% assign og_img_alt = page.og_image_alt | default: "Adam Nguyen — M.S. CS at UMD and Incoming AI Agentic/ML System Co-op at AMD on Hyperloom" %}
+{% assign person_img = '/assets/img/prof_pic.jpg' | absolute_url %}
+{% if page.md_url %}
+  {% assign page_md_url = page.md_url %}
+{% elsif page.collection == 'notes' %}
+  {% assign page_md_url = '/notes/' | append: page.slug | append: '.md' %}
+{% elsif page.url == '/' %}
+  {% assign page_md_url = '/index.md' %}
+{% else %}
+  {% assign page_md_url = '/index.md' %}
+{% endif %}
+{% assign same_as = "" | split: "," %}
+{% if site.data.socials.github_username %}
+  {% capture social_u %}https://github.com/{{ site.data.socials.github_username }}{% endcapture %}
+  {% assign same_as = same_as | push: social_u %}
+{% endif %}
+{% if site.data.socials.scholar_userid %}
+  {% capture social_u %}https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}{% endcapture %}
+  {% assign same_as = same_as | push: social_u %}
+{% endif %}
+{% if site.data.socials.huggingface.url %}
+  {% assign same_as = same_as | push: site.data.socials.huggingface.url %}
+{% endif %}
+{% if site.data.socials.x.url %}
+  {% assign same_as = same_as | push: site.data.socials.x.url %}
+{% endif %}
+{% if site.data.socials.linkedin_username %}
+  {% capture social_u %}https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}{% endcapture %}
+  {% assign same_as = same_as | push: social_u %}
+{% endif %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title | escape }}</title>
+  <meta name="author" content="{{ site.author.name | escape }}">
+  <meta name="description" content="{{ page_desc | escape }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% if page.redirect_to %}
+  <meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
+  {% endif %}
+
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:type" content="{% if page.collection == 'notes' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:description" content="{{ page_desc | escape }}">
+  <meta property="og:image" content="{{ og_img }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ og_img_alt | escape }}">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title | escape }}">
+  <meta name="twitter:description" content="{{ page_desc | escape }}">
+  <meta name="twitter:image" content="{{ og_img }}">
+  <meta name="twitter:image:alt" content="{{ og_img_alt | escape }}">
+  {% if site.author.x_username %}
+  <meta name="twitter:site" content="@{{ site.author.x_username }}">
+  <meta name="twitter:creator" content="@{{ site.author.x_username }}">
+  {% endif %}
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B6A63'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23FFFCF0'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("a5-flexoki-theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="alternate" type="text/markdown" href="{{ page_md_url | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="Adam Nguyen — Notes" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+
+  <script type="application/ld+json">
+  {% if page.url == '/' %}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ site.url }}/#website",
+        "name": {{ site.title | jsonify }},
+        "url": "{{ site.url }}/",
+        "description": {{ page_desc | jsonify }}
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "{{ site.url }}/#profilepage",
+        "url": "{{ site.url }}/",
+        "name": {{ site.title | jsonify }},
+        "dateModified": {{ page.last_modified_at | default: "2026-11-18" | date_to_xmlschema | jsonify }},
+        "isPartOf": { "@id": "{{ site.url }}/#website" },
+        "mainEntity": { "@id": "{{ site.url }}/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": {{ site.author.name | jsonify }},
+        "url": "{{ site.url }}/",
+        "image": {{ person_img | jsonify }},
+        "description": {{ page_desc | jsonify }},
+        "email": "mailto:{{ site.data.socials.email }}",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Maryland, College Park",
+          "url": "https://www.cs.umd.edu/"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Virginia Tech",
+          "url": "https://www.cs.vt.edu/"
+        },
+        "knowsAbout": [
+          "Agentic Harnesses",
+          "LLM Serving",
+          "Post-Training and RL Infrastructure",
+          "Verifiable ML Evaluation"
+        ],
+        "sameAs": {{ same_as | jsonify }}
+      }
+    ]
+  }
+  {% elsif page.collection == 'notes' %}
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page_desc | jsonify }},
+    "image": {{ og_img | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+    "url": {{ canonical_url | jsonify }},
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": {{ canonical_url | jsonify }}
+    },
+    "author": {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#person",
+      "name": {{ site.author.name | jsonify }},
+      "url": "{{ site.url }}/",
+      "sameAs": {{ same_as | jsonify }}
+    }
+  }
+  {% else %}
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": {{ page_title | jsonify }},
+    "url": {{ canonical_url | jsonify }},
+    "description": {{ page_desc | jsonify }},
+    "isPartOf": {
+      "@id": "{{ site.url }}/#website"
+    },
+    "author": {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#person",
+      "name": {{ site.author.name | jsonify }},
+      "url": "{{ site.url }}/"
+    }
+  }
+  {% endif %}
+  </script>
+</head>

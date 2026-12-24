@@ -1,0 +1,55 @@
+---
+layout: default
+title: Library
+permalink: /library/
+md_url: /library.md
+description: "Desk references, papers that changed how Adam Nguyen debugs ML systems, and an antilibrary with exact chapter and page coordinates."
+---
+
+<section class="page-intro" aria-labelledby="page-title">
+  <h1 class="page-title" id="page-title">Library</h1>
+  <p class="page-lede">
+    Books, references, and papers kept near the desk, organized by how they show up in debugging and systems work.
+  </p>
+  <p class="notes-sample-hint">
+    <em>Curated starter shelf; darker ink and <span class="reread-mark" title="Desk staple / re-read">↻</span> mark formative staples I return to most often.</em>
+  </p>
+</section>
+
+{% for shelf in site.data.library.shelves %}
+  <section class="page-section library-shelf" id="{{ shelf.id }}" aria-labelledby="{{ shelf.id }}-heading">
+    <h2 id="{{ shelf.id }}-heading">{{ shelf.title }}</h2>
+    {% if shelf.intro %}
+      <p class="notes-sample-hint"><em>{{ shelf.intro }}</em></p>
+    {% endif %}
+    <ul class="library-list">
+      {% for item in shelf.items %}
+        <li class="library-item{% if item.formative %} is-formative{% endif %}">
+          <p class="library-head">
+            <span class="library-title">
+              {%- if item.title_html -%}
+                {{ item.title_html }}
+              {%- elsif item.url -%}
+                <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer"><em>{{ item.title }}</em></a>
+              {%- else -%}
+                <em>{{ item.title }}</em>
+              {%- endif -%}
+            </span>
+            {%- if item.reread %} <span class="reread-mark" title="Desk staple / re-read">↻</span>{% endif -%},
+            <span class="library-by">{{ item.by }}</span>
+            <span class="page-ref">{{ item.page_ref }}</span>
+          </p>
+          <p class="library-note">{{ item.consequence_html }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
+
+<section class="page-section" aria-label="Provenance note">
+  <p class="notes-sample-hint">
+    Keeping chapter and page coordinates beside every reference reflects the same provenance habit behind
+    <a href="https://github.com/adamtrnguyen/pageground" target="_blank" rel="noopener noreferrer">PageGround</a>,
+    where claims resolve to exact <code>(document_id, pdf_page)</code> spans.
+  </p>
+</section>

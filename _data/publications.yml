@@ -1,0 +1,122 @@
+# Canonical publications — single source of truth for Home, /publications/,
+# C7 citation popovers, /llms.txt, and .md mirrors.
+
+- id: kang2026curation
+  short_title: Curation-Bench
+  title: "Can Generalist Agents Automate Data Curation?"
+  authors:
+    - "Feiyang Kang"
+    - "Hanze Li"
+    - "Adam Nguyen"
+    - "Mahavir Dabas"
+    - "Jiaqi W. Ma"
+    - "Frederic Sala"
+    - "Dawn Song"
+    - "Ruoxi Jia"
+  year: 2026
+  venue_key: emnlp
+  venue_short: "EMNLP 2026"
+  venue_display: "<em>EMNLP 2026</em>, Main Conference"
+  venue_full: "<em>In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP)</em>, Main Conference, 2026."
+  venue_md: "*EMNLP 2026*, Main Conference"
+  url: https://aclanthology.org/2026.emnlp-main.815/
+  url_label: ACL Anthology
+  pdf: https://aclanthology.org/2026.emnlp-main.815.pdf
+  arxiv: "2606.04261"
+  code: https://github.com/feiyang-k/curation-bench
+  website: https://feiyang-k.github.io/curation-bench/
+  selected: true
+  cite_title: "Can Generalist Agents Automate Data Curation? (Curation-Bench)"
+  cite_loc: "EMNLP 2026, Main"
+  cite_kind: "Paper, ACL Anthology"
+  cite_excerpt: "Coding agents propose data-selection policies against frozen training and evaluation harnesses across 8 vision-language benchmarks."
+  abstract: >-
+    Curation-Bench: an agentic data-curation benchmark where LLM coding agents
+    iteratively propose data-selection policies, fine-tune models, and revise
+    against fixed training and evaluation feedback across 8 vision-language
+    benchmarks.
+  bibtex: |-
+    @inproceedings{kang2026curation,
+      title     = {Can Generalist Agents Automate Data Curation?},
+      author    = {Kang, Feiyang and Li, Hanze and Nguyen, Adam and Dabas, Mahavir and Ma, Jiaqi W. and Sala, Frederic and Song, Dawn and Jia, Ruoxi},
+      booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+      year      = {2026},
+      note      = {Main Conference},
+      url       = {https://aclanthology.org/2026.emnlp-main.815/}
+    }
+
+- id: ko2025retracing
+  short_title: Retracing the Past
+  title: "Retracing the Past: LLMs Emit Training Data When They Get Lost"
+  authors:
+    - "Myeongseob Ko"
+    - "Nikhil Reddy Billa"
+    - "Adam Nguyen"
+    - "Charles Fleming"
+    - "Ming Jin"
+    - "Ruoxi Jia"
+  year: 2025
+  venue_key: emnlp
+  venue_short: "EMNLP 2025"
+  venue_display: "<em>EMNLP 2025</em>, Main Conference"
+  venue_full: "<em>In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (EMNLP)</em>, Main Conference, 2025."
+  venue_md: "*EMNLP 2025*, Main Conference"
+  url: https://aclanthology.org/2025.emnlp-main.1789/
+  url_label: ACL Anthology
+  pdf: https://aclanthology.org/2025.emnlp-main.1789.pdf
+  arxiv: "2511.05518"
+  selected: true
+  cite_title: "Retracing the Past: LLMs Emit Training Data When They Get Lost"
+  cite_loc: "EMNLP 2025, Main"
+  cite_kind: "Paper, ACL Anthology"
+  cite_excerpt: "Investigates confusion-inducing attacks and verifies memorized emissions directly against open pretraining corpora."
+  abstract: >-
+    Investigates how prompting and mismatched fine-tuning affect whether LLMs
+    emit memorized training data, introducing Confusion-Inducing Attacks (CIA)
+    and verifying leakage against open pretraining corpora.
+  bibtex: |-
+    @inproceedings{ko2025retracing,
+      title     = {Retracing the Past: {LLMs} Emit Training Data When They Get Lost},
+      author    = {Ko, Myeongseob and Billa, Nikhil Reddy and Nguyen, Adam and Fleming, Charles and Jin, Ming and Jia, Ruoxi},
+      booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+      year      = {2025},
+      note      = {Main Conference},
+      url       = {https://aclanthology.org/2025.emnlp-main.1789/}
+    }
+
+- id: zeng2025data
+  short_title: Amazon Nova AI Challenge
+  title: "Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation"
+  authors:
+    - "Yi Zeng"
+    - "Mahavir Dabas"
+    - "Tran Huynh"
+    - "Nikhil Reddy"
+    - "Adam Nguyen"
+    - "Sanchit Kabra"
+    - "Ruoxi Jia"
+  year: 2025
+  venue_key: nova
+  venue_short: "Trusted AI Proceedings 2025"
+  venue_display: "<em>1st Proceedings of the Amazon Nova AI Challenge (Trusted AI)</em>, 2025"
+  venue_full: "<em>In 1st Proceedings of the Amazon Nova AI Challenge (Trusted AI)</em>, 2025."
+  venue_md: "*1st Proceedings of the Amazon Nova AI Challenge (Trusted AI)*, 2025"
+  url: https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation
+  url_label: Amazon Science
+  selected: true
+  cite_title: "Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation"
+  cite_loc: "Amazon Nova AI Challenge, 2025"
+  cite_kind: "Proceedings, Amazon Science"
+  cite_excerpt: "Iterative synthetic SFT and DPO instruction tuning with two-expert sequential fusion on an internal 8B code model."
+  abstract: >-
+    Iterative synthetic instruction tuning (SFT + DPO) and two-expert
+    sequential model fusion for secure code generation and refusal of malicious
+    requests on an internal 8B code model.
+  bibtex: |-
+    @inproceedings{zeng2025data,
+      title     = {Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation},
+      author    = {Zeng, Yi and Dabas, Mahavir and Huynh, Tran and Reddy, Nikhil and Nguyen, Adam and Kabra, Sanchit and Jia, Ruoxi},
+      booktitle = {1st Proceedings of the Amazon Nova AI Challenge (Trusted AI)},
+      year      = {2025},
+      url       = {https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation}
+    }

@@ -1,0 +1,60 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+md_url: /projects.md
+description: "Selected AI systems, LLM serving, post-training, and verifiable evaluation engineering work by Adam Nguyen."
+---
+
+{% assign bench_count = site.data.projects | where: "category", "benchmarks" | size %}
+{% assign serving_count = site.data.projects | where: "category", "serving" | size %}
+{% assign systems_count = site.data.projects | where: "category", "systems" | size %}
+
+<section class="page-intro" aria-labelledby="page-title">
+  <h1 class="page-title" id="page-title">Projects</h1>
+  <p class="page-lede">
+    Selected AI systems, LLM serving, post-training, and verifiable evaluation engineering work.
+  </p>
+  <p class="intro-note">
+    From Jan to Aug 2027, I will be joining AMD in San Jose, CA as an Incoming AI Agentic/ML System Co-op,
+    focused on research engineering multi-agent systems for
+    <a href="https://github.com/AMD-AGI/Hyperloom" target="_blank" rel="noopener noreferrer">AMD Hyperloom</a>.
+  </p>
+</section>
+
+<div class="filter-bar" role="region" aria-label="Filter projects by category">
+  <div class="filter-links">
+    <a href="#all" class="is-active" data-project-filter="all" aria-current="true">All ({{ site.data.projects.size }})</a>
+    <a href="#benchmarks" data-project-filter="benchmarks">Benchmarks and Evals ({{ bench_count }})</a>
+    <a href="#serving" data-project-filter="serving">Post-Training and Serving ({{ serving_count }})</a>
+    <a href="#systems" data-project-filter="systems">Systems and Retrieval ({{ systems_count }})</a>
+  </div>
+</div>
+
+<section class="page-section" aria-label="Project list">
+  <ol class="entry-list">
+    {% for proj in site.data.projects %}
+      <li class="project-item" id="{{ proj.id }}" data-project-card data-tags="{{ proj.category }}">
+        <h2 class="entry-title">
+          {% if proj.url %}
+            <a href="{{ proj.url }}" target="_blank" rel="noopener noreferrer">{{ proj.title }}</a>
+          {% else %}
+            {{ proj.title }}
+          {% endif %}
+        </h2>
+        <p class="entry-meta">{{ proj.meta }}</p>
+        <p>{{ proj.summary_html }}</p>
+        <p class="entry-stack">Stack: {{ proj.stack }}</p>
+        {% if proj.links and proj.links.size > 0 %}
+          <p class="pub-links">
+            {% for link in proj.links %}
+              <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+            {% endfor %}
+          </p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+
+  <p class="empty-state" id="project-empty">No projects match the selected category.</p>
+</section>

@@ -1,7 +1,10 @@
 ---
+layout: null
 permalink: /robots.txt
+sitemap: false
 ---
+# llms.txt: {{ site.url }}/llms.txt
 User-agent: *
-Disallow:
+Allow: /
 
-Sitemap: {{ site.baseurl | prepend: site.url }}/sitemap.xml
+Sitemap: {{ site.url }}/sitemap.xml

@@ -1,0 +1,43 @@
+---
+layout: default
+title: Publications
+permalink: /publications/
+md_url: /index.md
+description: "Peer-reviewed papers by Adam Nguyen in EMNLP (2025, 2026) and the Amazon Nova AI Challenge proceedings."
+---
+
+{% assign emnlp_count = site.data.publications | where: "venue_key", "emnlp" | size %}
+{% assign nova_count = site.data.publications | where: "venue_key", "nova" | size %}
+{% assign pubs_by_year = site.data.publications | group_by: "year" | sort: "name" | reverse %}
+
+<section class="page-intro" aria-labelledby="page-title">
+  <h1 class="page-title" id="page-title">Publications</h1>
+  <p class="page-lede">
+    Peer-reviewed papers in EMNLP (2025, 2026) and the Amazon Nova AI Challenge proceedings, also listed directly on the
+    <a href="{{ '/#publications-heading' | relative_url }}">home page</a> and
+    <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>.
+  </p>
+</section>
+
+<div class="filter-bar" role="region" aria-label="Filter publications">
+  <label class="sr-only" for="bib-search">Filter publications</label>
+  <input id="bib-search" class="search-input" type="search" placeholder="Filter by title, author, venue, or year…">
+  <div class="filter-links">
+    <a href="#all" class="is-active" data-pub-venue="all" aria-current="true">All ({{ site.data.publications.size }})</a>
+    <a href="#emnlp" data-pub-venue="emnlp">EMNLP ({{ emnlp_count }})</a>
+    <a href="#nova" data-pub-venue="nova">Amazon Nova ({{ nova_count }})</a>
+  </div>
+</div>
+
+{% for year_group in pubs_by_year %}
+  <section class="page-section" data-year-group aria-labelledby="year-{{ year_group.name }}">
+    <h2 id="year-{{ year_group.name }}">{{ year_group.name }}</h2>
+    <ol class="pub-list">
+      {% for pub in year_group.items %}
+        {% include publication.html pub=pub prefix="pub-" full_venue=true filterable=true %}
+      {% endfor %}
+    </ol>
+  </section>
+{% endfor %}
+
+<p class="empty-state" id="pub-empty">No publications match the current filter.</p>

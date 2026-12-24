@@ -1,27 +1,19 @@
 # adamtrnguyen.github.io
 
-My academic site, live at **[adamtrnguyen.github.io](https://adamtrnguyen.github.io/)**.
+Personal academic and AI systems site for Adam Nguyen, live at **[adamtrnguyen.github.io](https://adamtrnguyen.github.io/)**.
 
-Adam Nguyen. M.S. Computer Science at UMD from Fall 2026, B.S. Computer Science
-at Virginia Tech, 2026. Research at the [ReDS Lab](https://reds-lab.github.io/)
-on data-centric AI, LLM evaluation, and data selection.
+Built with lean Jekyll 4.4, Steph Ango's Flexoki ink-and-paper palette, modular vanilla ES-module canvas craft (`assets/js/m2/`), static machine-readable mirrors (`/llms.txt`, per-page `.md` alternates, `/feed.xml`), and zero client-side frameworks.
 
-The site holds my CV, publications, news, and project pages.
-
-## Run it locally
-
-```bash
-docker compose up          # serves on http://localhost:8080, reloads on save
-```
-
-Without Docker:
+## Local development
 
 ```bash
 bundle install
 bundle exec jekyll serve
 ```
 
-## Built on
+## Documentation & guardrails
 
-[al-folio](https://github.com/alshedivat/al-folio) by Maruan Al-Shedivat and
-contributors, under the MIT License.
+- Repo architecture & authority map: [`CLAUDE.md`](CLAUDE.md) (and [`AGENTS.md`](AGENTS.md))
+- Flexoki design contract & anti-slop floor: [`.impeccable.md`](.impeccable.md)
+- Detailed rules: `.claude/rules/`
+- Maintenance recipes: [`.agents/skills/site-maintenance/SKILL.md`](.agents/skills/site-maintenance/SKILL.md)

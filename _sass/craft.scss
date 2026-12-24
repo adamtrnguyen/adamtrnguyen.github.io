@@ -1,0 +1,488 @@
+/* Editorial Interactive Craft: C6 View Transitions, C7 Citations & Sidenotes, C8 Palette & Keysheet, C3 Swarm Inspector */
+
+/* C6: Desk-Lamp Circular Wash View Transition (<= 360ms driven by site.js; reduced-motion safe) */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* C7: Page-Grounded Hover Citation Popovers */
+
+a.cite-ref {
+  text-decoration-style: dotted;
+  text-underline-offset: 0.22em;
+}
+
+a.cite-ref:hover,
+a.cite-ref:focus-visible {
+  text-decoration-style: solid;
+}
+
+.cite-popover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-popover);
+  width: 21rem;
+  max-width: calc(100% - var(--space-6));
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-paper);
+  color: var(--color-ink-body);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-code);
+  box-shadow: var(--shadow-popover);
+  transform-origin: var(--pop-ox, 50%) var(--pop-oy, 100%);
+  transform: scale(0.96);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-popover) var(--ease-out), transform var(--dur-popover) var(--ease-out), visibility 0ms linear var(--dur-popover);
+}
+
+.cite-popover.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+  transition: opacity var(--dur-popover) var(--ease-out), transform var(--dur-popover) var(--ease-out), visibility 0ms linear 0ms;
+}
+
+.cite-popover-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.cite-popover-title {
+  font-family: var(--font-display);
+  font-size: 0.96875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.cite-popover-title:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+}
+
+.cite-popover-loc {
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  line-height: 1.4;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cite-popover-excerpt {
+  max-width: none;
+  margin: 0 0 var(--space-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-body);
+}
+
+.cite-popover-kind {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+/* C7: Unboxed Gutter Marginalia / Sidenotes */
+
+.sidenote-wrap {
+  display: inline;
+}
+
+.sidenote-toggle {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+
+.sidenote-toggle:hover {
+  color: var(--color-ink);
+}
+
+.sidenote-num {
+  font-size: 0.72em;
+  font-variant-numeric: tabular-nums;
+  padding-inline: 0.1em;
+}
+
+.sidenote {
+  display: none;
+}
+
+.sidenote.is-open {
+  display: block;
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--color-rule);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.sidenote-label {
+  font-style: normal;
+  color: var(--color-accent);
+  margin-right: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1200px) {
+  .sidenote,
+  .sidenote.is-open {
+    display: block;
+    float: right;
+    clear: right;
+    width: 12.5rem;
+    margin-top: 0;
+    margin-bottom: var(--space-4);
+    margin-right: calc(-12.5rem - var(--space-14));
+    padding-left: 0;
+    border-left: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.90625rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .sidenote.is-open {
+    color: var(--color-ink-body);
+  }
+}
+
+@media (min-width: 1360px) {
+  .sidenote,
+  .sidenote.is-open {
+    width: 14rem;
+    margin-right: calc(-14rem - var(--space-16));
+  }
+}
+
+/* C8: Zero-Animation (0ms) Command Palette & Keyboard Shortcuts Sheet */
+
+.cmdk-backdrop,
+.keysheet-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background-color: var(--color-scrim);
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-16) var(--space-4) var(--space-6);
+}
+
+.cmdk-backdrop.is-open,
+.keysheet-backdrop.is-open {
+  display: flex;
+}
+
+.cmdk-dialog,
+.keysheet-dialog {
+  width: 100%;
+  max-width: 34rem;
+  background-color: var(--color-paper);
+  color: var(--color-ink-body);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-img);
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+}
+
+.cmdk-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.cmdk-input {
+  width: 100%;
+  min-height: 36px;
+  padding: var(--space-1) 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.cmdk-input::placeholder {
+  color: var(--color-muted);
+}
+
+.cmdk-input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.cmdk-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2) 0;
+  max-height: min(60svh, 24rem);
+  overflow-y: auto;
+}
+
+.cmdk-group-head {
+  padding: var(--space-2) var(--space-4) var(--space-1);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.cmdk-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  background-color: transparent;
+  color: var(--color-ink-body);
+  font-family: var(--font-body);
+  font-size: 0.96875rem;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cmdk-item.is-active,
+.cmdk-item:hover {
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.cmdk-item-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+}
+
+.cmdk-item-title {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.cmdk-item-sub {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.cmdk-kbd,
+.keysheet-kbd {
+  flex: 0 0 auto;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-code);
+  background-color: var(--color-paper-2);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.cmdk-empty {
+  padding: var(--space-6) var(--space-4);
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+.cmdk-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-rule);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.keysheet-dialog {
+  max-width: 30rem;
+  padding: var(--space-5) var(--space-6);
+}
+
+.keysheet-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.keysheet-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.keysheet-close {
+  border: 0;
+  background-color: transparent;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.keysheet-close:hover {
+  color: var(--color-ink);
+}
+
+.keysheet-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.keysheet-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.keysheet-row dt {
+  margin: 0;
+}
+
+.keysheet-row dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-ink-body);
+}
+
+/* C3: Hidden '.' Unboxed Monospace M2 Swarm Inspector */
+
+.m2-swarm-inspector {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-inspector);
+  max-width: min(calc(100% - var(--space-8)), 37.5rem);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-code);
+  background-color: var(--color-paper);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.m2-swarm-inspector .m2-ins-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-2);
+  white-space: nowrap;
+}
+
+.m2-swarm-inspector button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.m2-swarm-inspector button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.m2-swarm-inspector button[data-active="true"] {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* Responsive Overlays & Reduced-Motion View Transitions */
+
+@media (max-width: 640px) {
+  .cmdk-backdrop,
+  .keysheet-backdrop {
+    padding-top: var(--space-8);
+  }
+
+  .keysheet-dialog {
+    padding: var(--space-4);
+  }
+
+  .keysheet-row {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .m2-swarm-inspector {
+    right: var(--space-3);
+    bottom: var(--space-3);
+    max-width: calc(100% - var(--space-6));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

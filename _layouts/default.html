@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}" data-theme="light" data-site-root="{{ '/' | relative_url }}">
+{% include head.html %}
+<body>
+  {% include header.html %}
+
+  <main class="page">
+    {{ content }}
+  </main>
+
+  {% include footer.html %}
+
+  {% assign sorted_notes = site.notes | sort: 'date' | reverse %}
+  <script type="application/json" id="site-search-index">
+[
+  {"group":"Rooms","title":"Home","sub":"Bio, publications, and news","url":{{ '/' | relative_url | jsonify }},"hint":"g h","keywords":"home index bio about publications news"},
+  {"group":"Rooms","title":"Projects","sub":"Systems, serving, and evaluation work","url":{{ '/projects/' | relative_url | jsonify }},"hint":"g p","keywords":"projects pageground hyperloom curation-bench nova slurp omni-rag systems serving"},
+  {"group":"Rooms","title":"Library","sub":"Desk references, papers, and antilibrary","url":{{ '/library/' | relative_url | jsonify }},"hint":"g l","keywords":"library books reading shelf antilibrary desk references"},
+  {"group":"Rooms","title":"Notes","sub":"Deep dives and lab TILs","url":{{ '/notes/' | relative_url | jsonify }},"hint":"g n","keywords":"notes writing essays til lab notebook"},
+  {"group":"Rooms","title":"CV","sub":"Curriculum vitae","url":{{ '/cv/' | relative_url | jsonify }},"hint":"g c","keywords":"cv resume curriculum vitae experience education awards skills"},
+  {"group":"Rooms","title":"Colophon","sub":"Now, typography, and shortcuts","url":{{ '/colophon/' | relative_url | jsonify }},"hint":"","keywords":"colophon now flexoki llms feed shortcuts"}
+  {%- for note in sorted_notes -%}
+  ,{"group":"Notes","title":{{ note.title | jsonify }},"sub":{{ note.summary | jsonify }},"url":{{ note.url | relative_url | jsonify }},"hint":"","keywords":{{ note.kind | append: ' ' | append: note.title | append: ' ' | append: note.summary | jsonify }}}
+  {%- endfor -%}
+  {%- for pub in site.data.publications -%}
+  ,{"group":"Publications","title":{{ pub.short_title | jsonify }},"sub":{{ pub.venue_short | jsonify }},"url":{{ '/#' | append: pub.id | relative_url | jsonify }},"hint":"","keywords":{{ pub.title | append: ' ' | append: pub.venue_short | append: ' ' | append: pub.year | jsonify }}}
+  {%- endfor -%}
+  {%- for proj in site.data.projects -%}
+  ,{"group":"Projects","title":{{ proj.title | jsonify }},"sub":{{ proj.meta | jsonify }},"url":{{ '/projects/#' | append: proj.id | relative_url | jsonify }},"hint":"","keywords":{{ proj.title | append: ' ' | append: proj.stack | append: ' ' | append: proj.category | jsonify }}}
+  {%- endfor -%}
+  {%- for shelf in site.data.library.shelves -%}
+    {%- for item in shelf.items -%}
+  ,{"group":"Library","title":{{ item.title | jsonify }},"sub":{{ item.by | append: ' ' | append: item.page_ref | jsonify }},"url":{{ '/library/#' | append: shelf.id | relative_url | jsonify }},"hint":"","keywords":{{ item.title | append: ' ' | append: item.by | append: ' ' | append: shelf.title | jsonify }}}
+    {%- endfor -%}
+  {%- endfor -%}
+]
+  </script>
+
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/palette.js' | relative_url }}" defer></script>
+  <script type="module" src="{{ '/assets/js/m2/index.js' | relative_url }}"></script>
+</body>
+</html>

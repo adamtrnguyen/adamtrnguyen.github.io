@@ -1,0 +1,95 @@
+---
+layout: default
+permalink: /
+md_url: /index.md
+last_modified_at: 2026-11-18
+description: "Adam Nguyen, M.S. Computer Science student at UMD and Incoming AI Agentic/ML System Co-op at AMD on Hyperloom. Agentic harnesses, LLM serving, post-training infrastructure, and verifiable evaluation."
+---
+
+<section class="intro" aria-labelledby="page-title">
+  <div class="intro-top">
+    <div>
+      <h1 class="page-title" id="page-title">{{ site.title }}</h1>
+      <p class="page-lede">
+        Incoming AI Agentic/ML System Co-op at AMD (Hyperloom, Jan to Aug 2027), M.S. CS at
+        <a href="https://www.cs.umd.edu/" target="_blank" rel="noopener noreferrer">UMD</a>, and B.S. CS from Virginia Tech.
+      </p>
+      <p>
+        I’m an M.S. Computer Science student at the
+        <a href="https://www.cs.umd.edu/" target="_blank" rel="noopener noreferrer">University of Maryland</a>
+        (expected May 2028) and an <strong>Incoming AI Agentic/ML System Co-op</strong> at
+        <strong>AMD</strong> on
+        <a href="https://github.com/AMD-AGI/Hyperloom" target="_blank" rel="noopener noreferrer">AMD Hyperloom</a>
+        (Jan to Aug 2027, San Jose, CA), after completing my B.S. in Computer Science at Virginia Tech.
+      </p>
+    </div>
+    <img class="portrait" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Adam Nguyen" width="172" height="172" fetchpriority="high">
+  </div>
+
+  <div class="bio-prose">
+    <p>
+      I build the systems and evaluation harnesses around frontier models: sandboxed coding-agent
+      environments, LLM serving and post-training/RL infrastructure (vLLM, PyTorch, FSDP, SFT/DPO,
+      Ray/Slurm, MCP), and verifiable benchmarks that separate real capability gains from measurement
+      bugs. In open source, I maintain
+      <a href="https://github.com/adamtrnguyen/pageground" target="_blank" rel="noopener noreferrer">PageGround</a>
+      and publish code and artifacts on
+      <a href="https://github.com/adamtrnguyen" target="_blank" rel="noopener noreferrer">GitHub</a> and
+      <a href="https://huggingface.co/adamtrnguyen" target="_blank" rel="noopener noreferrer">Hugging Face</a>.
+    </p>
+
+    <p>
+      Previously, I conducted research at Virginia Tech’s
+      <a href="https://reds-lab.github.io/" target="_blank" rel="noopener noreferrer">ReDS Lab</a>
+      with <a href="https://ruoxijia.net/" target="_blank" rel="noopener noreferrer">Prof. Ruoxi Jia</a>,
+      co-authoring
+      <a href="https://aclanthology.org/2026.emnlp-main.815/" target="_blank" rel="noopener noreferrer"><em>Curation-Bench</em></a>
+      (EMNLP 2026) and
+      <a href="https://aclanthology.org/2025.emnlp-main.1789/" target="_blank" rel="noopener noreferrer"><em>Retracing the Past</em></a>
+      (EMNLP 2025). On Virginia Tech’s HokieTokie team in the
+      <a href="https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation" target="_blank" rel="noopener noreferrer">Amazon Nova AI Challenge</a>,
+      I built AWS p5 and vLLM serving infrastructure and 8B SFT/DPO training pipelines for secure code
+      generation, published in the challenge proceedings.
+    </p>
+  </div>
+</section>
+
+<section class="page-section" aria-labelledby="publications-heading">
+  <h2 id="publications-heading">Publications</h2>
+
+  <ol class="pub-list">
+    {% for pub in site.data.publications %}
+      {% include publication.html pub=pub prefix="" full_venue=false filterable=false %}
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="page-section" aria-labelledby="news-heading">
+  <h2 id="news-heading">News</h2>
+
+  {% assign recent_news = site.data.news | where: "recent", true %}
+  {% assign earlier_news = site.data.news | where: "recent", false %}
+
+  <ul class="news-list">
+    {% for item in recent_news %}
+      <li class="news-item">
+        <span class="news-date">{{ item.date_display }}</span>
+        <div class="news-text">{{ item.html }}</div>
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if earlier_news.size > 0 %}
+    <details class="news-earlier">
+      <summary>Earlier updates (2025)</summary>
+      <ul class="news-list">
+        {% for item in earlier_news %}
+          <li class="news-item">
+            <span class="news-date">{{ item.date_display }}</span>
+            <div class="news-text">{{ item.html }}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+</section>
