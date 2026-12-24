@@ -239,13 +239,36 @@ def check_url_python(
     )
 
 
+def build_ssl_context() -> tuple[ssl.SSLContext, str]:
+    """Load a fresh CA bundle (Mozilla NSS via certifi/Homebrew/Linux) before macOS /etc/ssl/cert.pem."""
+    try:
+        import certifi  # type: ignore[import-not-found]
+
+        certifi_ca = certifi.where()
+        if certifi_ca and Path(certifi_ca).is_file():
+            return ssl.create_default_context(cafile=certifi_ca), f"certifi ({certifi_ca})"
+    except Exception:
+        pass
+
+    for candidate in (
+        "/opt/homebrew/etc/ca-certificates/cert.pem",
+        "/usr/local/etc/ca-certificates/cert.pem",
+        "/etc/ssl/certs/ca-certificates.crt",
+        "/etc/ssl/cert.pem",
+    ):
+        if Path(candidate).is_file():
+            return ssl.create_default_context(cafile=candidate), candidate
+
+    return ssl.create_default_context(), "system-default"
+
+
 def run_python_backend(
     url_sources: dict[str, set[str]],
     timeout: float,
     workers: int,
     retries: int,
-) -> list[LinkCheckResult]:
-    ssl_ctx = ssl.create_default_context()
+) -> tuple[list[LinkCheckResult], str]:
+    ssl_ctx, ca_source = build_ssl_context()
     results: list[LinkCheckResult] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         futures = {
@@ -254,7 +277,7 @@ def run_python_backend(
         }
         for fut in concurrent.futures.as_completed(futures):
             results.append(fut.result())
-    return sorted(results, key=lambda r: ({"FAIL": 0, "WARN": 1, "PASS": 2}[r.status], r.url))
+    return sorted(results, key=lambda r: ({"FAIL": 0, "WARN": 1, "PASS": 2}[r.status], r.url)), ca_source
 
 
 def run_lychee_backend(
@@ -386,7 +409,8 @@ def main(argv: list[str] | None = None) -> int:
             backend_used = "lychee"
 
     if results is None:
-        results = run_python_backend(url_sources, args.timeout, args.workers, args.retries)
+        results, ca_source = run_python_backend(url_sources, args.timeout, args.workers, args.retries)
+        backend_used = f"python-urllib (CA: {ca_source})"
 
     print(f"Checked {len(results)} unique external URL(s) via {backend_used}:\n")
     colors = {"PASS": "32", "WARN": "33", "FAIL": "31"}

@@ -414,9 +414,19 @@
 
   function closeCmdk(restoreFocus) {
     if (!cmdkBackdrop || !isCmdkOpen()) return;
+    if (document.activeElement instanceof HTMLElement && cmdkBackdrop.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
     cmdkBackdrop.classList.remove("is-open");
     cmdkBackdrop.setAttribute("aria-hidden", "true");
-    if (restoreFocus && cmdkReturnFocus && typeof cmdkReturnFocus.focus === "function") {
+    if (
+      restoreFocus &&
+      cmdkReturnFocus &&
+      cmdkReturnFocus !== document.body &&
+      cmdkReturnFocus !== document.documentElement &&
+      cmdkReturnFocus.isConnected &&
+      typeof cmdkReturnFocus.focus === "function"
+    ) {
       cmdkReturnFocus.focus();
     }
     cmdkReturnFocus = null;
@@ -513,9 +523,19 @@
 
   function closeKeysheet(restoreFocus) {
     if (!keysheetBackdrop || !isKeysheetOpen()) return;
+    if (document.activeElement instanceof HTMLElement && keysheetBackdrop.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
     keysheetBackdrop.classList.remove("is-open");
     keysheetBackdrop.setAttribute("aria-hidden", "true");
-    if (restoreFocus && keysheetReturnFocus && typeof keysheetReturnFocus.focus === "function") {
+    if (
+      restoreFocus &&
+      keysheetReturnFocus &&
+      keysheetReturnFocus !== document.body &&
+      keysheetReturnFocus !== document.documentElement &&
+      keysheetReturnFocus.isConnected &&
+      typeof keysheetReturnFocus.focus === "function"
+    ) {
       keysheetReturnFocus.focus();
     }
     keysheetReturnFocus = null;
