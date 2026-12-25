@@ -389,7 +389,7 @@ export function mountM2() {
       : agState.agents[(agState.lastP1SenderId + 1) % agState.agents.length];
     if (!sender) sender = agState.agents[0];
     agState.activeSpecial = null;
-    const ok = startP1Handoff(world, agState, sender, now);
+    const ok = startP1Handoff(agState, sender, now);
     if (!ok || !agState.activeSpecial) return null;
     updateInspectorText();
     if (paused) drawFrame(now);
@@ -777,7 +777,7 @@ export function mountM2() {
     if (
       ev.target &&
       ev.target.closest &&
-      ev.target.closest('summary, [data-drawer-toggle], [data-project-filter], [data-library-filter], [data-note-filter]')
+      ev.target.closest('summary, [data-drawer-toggle], [data-project-filter], [data-note-filter]')
     ) {
       scheduleDomScan();
     }
@@ -863,6 +863,10 @@ export function mountM2() {
   function onExternalToggleInspector() {
     lastExternalInspectorTs = performance.now();
     toggleInspector();
+  }
+
+  function onExternalSpawnSwarm() {
+    triggerControlSwarm();
   }
 
   function onThemeOrMotionChange() {
@@ -995,6 +999,7 @@ export function mountM2() {
   window.addEventListener('a5:content-event', onContentEvent);
   window.addEventListener('m2:toggle-pause', onExternalTogglePause);
   window.addEventListener('m2:toggle-inspector', onExternalToggleInspector);
+  window.addEventListener('m2:spawn-swarm', onExternalSpawnSwarm);
   document.addEventListener('visibilitychange', onVisibilityChange);
   document.addEventListener('click', onDocumentClickCapture, true);
   document.addEventListener('toggle', onDocumentToggleCapture, { capture: true, passive: true });
@@ -1071,6 +1076,7 @@ export function mountM2() {
     window.removeEventListener('a5:content-event', onContentEvent);
     window.removeEventListener('m2:toggle-pause', onExternalTogglePause);
     window.removeEventListener('m2:toggle-inspector', onExternalToggleInspector);
+    window.removeEventListener('m2:spawn-swarm', onExternalSpawnSwarm);
     document.removeEventListener('visibilitychange', onVisibilityChange);
     document.removeEventListener('click', onDocumentClickCapture, true);
     document.removeEventListener('toggle', onDocumentToggleCapture, true);

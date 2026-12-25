@@ -27,7 +27,7 @@ description: "Lab notebook by Adam Nguyen covering evaluation forensics, page-gr
 <section class="page-section" aria-label="Notes index">
   <ol class="note-list">
     {% for note in sorted_notes %}
-      <li class="note-row note-item" data-note-kind="{{ note.kind | default: 'deep-dive' }}">
+      <li class="note-row" data-note-kind="{{ note.kind | default: 'deep-dive' }}">
         <span class="note-date">{{ note.date | date: '%b %Y' }}</span>
         <div class="note-main">
           <h2 class="note-title">

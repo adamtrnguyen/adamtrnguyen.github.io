@@ -76,29 +76,10 @@
   padding-bottom: var(--space-2);
 }
 
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  margin-bottom: var(--space-6);
-}
-
-.section-head h2,
 .page-section > h2 {
   font-size: 1.5625rem;
   line-height: 1.22;
-}
-
-.page-section > h2 {
   margin-bottom: var(--space-6);
-}
-
-.section-link {
-  font-size: 0.96875rem;
-  color: var(--color-muted);
-  white-space: nowrap;
 }
 
 /* Shared Subpage Filter Bar & Entry Lists */
@@ -221,8 +202,7 @@
 }
 
 .pub-item.is-filtered-out,
-.project-item.is-filtered-out,
-.library-item.is-filtered-out {
+.project-item.is-filtered-out {
   display: none;
 }
 
@@ -508,7 +488,6 @@
   gap: var(--space-8);
 }
 
-.note-item,
 .note-row {
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
@@ -554,43 +533,6 @@
   line-height: 1.55;
   color: var(--color-muted);
   margin-bottom: var(--space-2);
-}
-
-.note-disclosure summary {
-  display: inline-block;
-  list-style: none;
-  font-size: 0.9375rem;
-  color: var(--color-muted);
-  text-decoration: underline;
-  text-decoration-color: var(--color-underline);
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out);
-}
-
-.note-disclosure summary::-webkit-details-marker {
-  display: none;
-}
-
-.note-disclosure summary:hover {
-  color: var(--color-accent);
-  text-decoration-color: var(--color-accent);
-}
-
-.note-disclosure .note-toggle-close,
-.note-disclosure[open] .note-toggle-open {
-  display: none;
-}
-
-.note-disclosure[open] .note-toggle-close {
-  display: inline;
-}
-
-.note-body {
-  margin-top: var(--space-4);
-  font-size: 1.03125rem;
-  line-height: 1.65;
-  color: var(--color-ink-body);
 }
 
 .note-back {
@@ -747,16 +689,9 @@
 }
 
 .data-table th.num,
-.data-table td.num,
-.data-table th[data-num],
-.data-table td[data-num] {
+.data-table td.num {
   text-align: right;
   font-variant-numeric: tabular-nums;
-}
-
-.data-table th.text,
-.data-table td.text {
-  text-align: left;
 }
 
 article figure {
@@ -895,7 +830,6 @@ figure.inline-figure {
   }
 
   .news-item,
-  .note-item,
   .note-row,
   .meta-row,
   .cv-entry {

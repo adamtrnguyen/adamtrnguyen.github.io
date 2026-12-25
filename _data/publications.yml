@@ -25,7 +25,6 @@
   arxiv: "2606.04261"
   code: https://github.com/feiyang-k/curation-bench
   website: https://feiyang-k.github.io/curation-bench/
-  selected: true
   cite_title: "Can Generalist Agents Automate Data Curation? (Curation-Bench)"
   cite_loc: "EMNLP 2026, Main"
   cite_kind: "Paper, ACL Anthology"
@@ -65,7 +64,6 @@
   url_label: ACL Anthology
   pdf: https://aclanthology.org/2025.emnlp-main.1789.pdf
   arxiv: "2511.05518"
-  selected: true
   cite_title: "Retracing the Past: LLMs Emit Training Data When They Get Lost"
   cite_loc: "EMNLP 2025, Main"
   cite_kind: "Paper, ACL Anthology"
@@ -103,7 +101,6 @@
   venue_md: "*1st Proceedings of the Amazon Nova AI Challenge (Trusted AI)*, 2025"
   url: https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation
   url_label: Amazon Science
-  selected: true
   cite_title: "Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation"
   cite_loc: "Amazon Nova AI Challenge, 2025"
   cite_kind: "Proceedings, Amazon Science"

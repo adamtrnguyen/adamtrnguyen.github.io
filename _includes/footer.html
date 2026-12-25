@@ -2,8 +2,6 @@
   {% assign footer_md_url = page.md_url %}
 {% elsif page.collection == 'notes' %}
   {% assign footer_md_url = '/notes/' | append: page.slug | append: '.md' %}
-{% elsif page.url == '/' %}
-  {% assign footer_md_url = '/index.md' %}
 {% else %}
   {% assign footer_md_url = '/index.md' %}
 {% endif %}

@@ -246,11 +246,12 @@ module MarkdownMirrors
         lines << ""
       end
 
-      if sections["Publications"]
+      pubs = site.data["publications"] || []
+      unless pubs.empty?
         lines << "## Publications"
         lines << ""
-        sections["Publications"].each do |pub|
-          lines << "- *#{pub['title']}*, #{pub['publisher']}: #{pub['url']}"
+        pubs.each do |pub|
+          lines << "- *#{pub['title']}*, #{pub['venue_short']}: #{pub['url']}"
         end
         lines << ""
       end
@@ -325,10 +326,9 @@ module MarkdownMirrors
       rows = []
       html.scan(%r{<tr\b[^>]*>(.*?)</tr>}im) do |tr_match|
         cells = []
-        tr_match.first.scan(%r{<(t[hd])\b[^>]*>(.*?)</\1>}im) do |tag, cell|
-          text = cell.gsub(%r{<code>(.*?)</code>}im, '`\1`').gsub(/<[^>]+>/, "").gsub(/\s+/, " ").strip
-          is_num = tr_match.first.include?('class="num"') && cell.match?(/\A[\d,.\-%+x]+\z/i)
-          cells << [tag.downcase, text, is_num]
+        tr_match.first.scan(%r{<t[hd]\b[^>]*>(.*?)</t[hd]>}im) do |cell_match|
+          text = cell_match.first.gsub(%r{<code>(.*?)</code>}im, '`\1`').gsub(/<[^>]+>/, "").gsub(/\s+/, " ").strip
+          cells << text
         end
         rows << cells unless cells.empty?
       end
@@ -336,14 +336,14 @@ module MarkdownMirrors
 
       header = rows.first
       md = []
-      md << "| #{header.map { |c| c[1] }.join(' | ')} |"
-      sep = header.each_with_index.map do |_c, idx|
-        col_is_num = rows[1..].any? && rows[1..].all? { |r| r[idx] && r[idx][1].match?(/\A[\d,.\-%+x]+\z/i) }
+      md << "| #{header.join(' | ')} |"
+      sep = header.each_index.map do |idx|
+        col_is_num = rows[1..].any? && rows[1..].all? { |r| r[idx] && r[idx].match?(/\A[\d,.\-%+x]+\z/i) }
         col_is_num ? "---:" : "---"
       end
       md << "|#{sep.join('|')}|"
       rows[1..].each do |row|
-        md << "| #{row.map { |c| c[1] }.join(' | ')} |"
+        md << "| #{row.join(' | ')} |"
       end
       md.join("\n")
     end

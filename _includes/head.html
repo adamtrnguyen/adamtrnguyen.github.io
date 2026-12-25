@@ -11,8 +11,6 @@
   {% assign page_md_url = page.md_url %}
 {% elsif page.collection == 'notes' %}
   {% assign page_md_url = '/notes/' | append: page.slug | append: '.md' %}
-{% elsif page.url == '/' %}
-  {% assign page_md_url = '/index.md' %}
 {% else %}
   {% assign page_md_url = '/index.md' %}
 {% endif %}

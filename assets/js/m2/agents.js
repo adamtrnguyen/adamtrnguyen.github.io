@@ -275,7 +275,7 @@ export function saveState(world, agState, paused, broadcastChannel, nowPerf, for
 
 // --- Universal Zero-Glitch Re-Router & Step Primitives ---
 
-export function beginNextStep(world, agent, now) {
+function beginNextStep(agent, now) {
   if (!agent.path.length) return false;
   const next = agent.path.shift();
   agent.fromCol = agent.col;
@@ -339,7 +339,7 @@ export function routeAgentSmoothly(world, agState, agent, toCol, toRow, opts, no
   if (typeof o.summoned === 'boolean') agent.summoned = o.summoned;
   if (typeof o.contextVerb === 'string') agent.pendingContextVerb = o.contextVerb;
   agent.path = path;
-  beginNextStep(world, agent, now);
+  beginNextStep(agent, now);
   return true;
 }
 
@@ -388,7 +388,7 @@ function seedInitialTrace(world, agent, now) {
   }
 }
 
-export function pulseEvalNeighbors(world, agent, progress) {
+function pulseEvalNeighbors(world, agent, progress) {
   const offsets = [
     [1, 0], [-1, 0], [0, 1], [0, -1],
     [1, 1], [-1, -1], [1, -1], [-1, 1],
@@ -415,7 +415,7 @@ export function pulseEvalNeighbors(world, agent, progress) {
   }
 }
 
-export function triggerArrivalPulse(world, agent, now, checkDur) {
+function triggerArrivalPulse(world, agent, now, checkDur) {
   agent.arrivalPulseStart = now;
   agent.arrivalCheckUntil = now + (typeof checkDur === 'number' ? checkDur : 1500);
   pulseEvalNeighbors(world, agent, 0.95);
@@ -423,7 +423,7 @@ export function triggerArrivalPulse(world, agent, now, checkDur) {
 
 // --- R1–R4 Target Selection (with I1 Room Personality) ---
 
-export function pickPocketTarget(world, agState, agent, now) {
+function pickPocketTarget(world, agState, agent, now) {
   const tNow = typeof now === 'number' ? now : performance.now();
   const profile = getRoomProfile();
 
@@ -686,7 +686,7 @@ function advanceAwaySteps(world, agState, agent, now, reducedMotion) {
   agent.verb = pickNextVerb(agent);
   if (steps < fullPath.length && !reducedMotion) {
     agent.path = fullPath.slice(steps);
-    beginNextStep(world, agent, now);
+    beginNextStep(agent, now);
   } else {
     agent.state = 'dwell';
     agent.dwellStart = now - 500;
@@ -838,7 +838,7 @@ export function applySavedState(world, agState, saved, now, isLiveSync, reducedM
           (ag.x > world.gutter.clearRight && cellCenterX(world, tgtCell.col) < world.gutter.clearLeft);
         ag.crossing = crosses;
         ag.path = planManhattanPath(world, ag.col, ag.row, tgtCell.col, tgtCell.row, agState.agents, ag, crosses, false, now);
-        if (ag.path.length) beginNextStep(world, ag, now);
+        if (ag.path.length) beginNextStep(ag, now);
       }
     } else {
       advanceAwaySteps(world, agState, ag, now, reducedMotion);
@@ -1331,7 +1331,7 @@ export function updateSwarms(world, agState, now, reducedMotion, saveFn) {
 
 // --- Restrained Signature Behaviors (P1–P4, T1, C4 — Max 1 Active Special) ---
 
-export function startP1Handoff(world, agState, sender, now) {
+export function startP1Handoff(agState, sender, now) {
   if (!sender || agState.agents.length < 2) return false;
   const oppPeers = [];
   const allPeers = [];
@@ -1487,7 +1487,7 @@ function startP3BracketScan(world, agState, agent, now) {
   return true;
 }
 
-function startP4MemoryPin(world, agState, agent, now, saveFn) {
+function startP4MemoryPin(agState, agent, now, saveFn) {
   if (!agent) return false;
   const targetSpecialistId = pickSpecialistForDrop(agState, agent.id);
   dropTypedMemoryPin(agState, agent.col, agent.row, targetSpecialistId);
@@ -1566,7 +1566,7 @@ function startT1SectionInspect(world, agState, now) {
   if (path.length) {
     agent.path = path;
     agent.pendingContextVerb = verb;
-    beginNextStep(world, agent, now);
+    beginNextStep(agent, now);
   } else {
     agent.state = 'dwell';
     agent.verb = verb;
@@ -1642,7 +1642,7 @@ function startC4PeerReview(world, agState, now) {
   if (lPath.length) {
     leftAg.path = lPath;
     leftAg.pendingContextVerb = verbL;
-    beginNextStep(world, leftAg, now);
+    beginNextStep(leftAg, now);
   } else {
     leftAg.state = 'dwell';
     leftAg.verb = verbL;
@@ -1652,7 +1652,7 @@ function startC4PeerReview(world, agState, now) {
   if (rPath.length) {
     rightAg.path = rPath;
     rightAg.pendingContextVerb = verbR;
-    beginNextStep(world, rightAg, now);
+    beginNextStep(rightAg, now);
   } else {
     rightAg.state = 'dwell';
     rightAg.verb = verbR;
@@ -1795,7 +1795,7 @@ export function updateSpecialScheduler(world, agState, now, saveFn) {
         const win = sp.branches[sp.winIdx];
         if (win && win.steps.length && ag4.state === 'dwell') {
           ag4.path = win.steps.slice();
-          beginNextStep(world, ag4, now);
+          beginNextStep(ag4, now);
         }
       }
     } else if (sp.type === 'P3') {
@@ -1891,10 +1891,10 @@ export function updateSpecialScheduler(world, agState, now, saveFn) {
   const pick = weightedPick(pool);
 
   let ok = false;
-  if (pick.type === 'P1') ok = startP1Handoff(world, agState, pick.ag, now);
+  if (pick.type === 'P1') ok = startP1Handoff(agState, pick.ag, now);
   else if (pick.type === 'P2') ok = startP2Rollout(world, agState, pick.ag, now);
   else if (pick.type === 'P3') ok = startP3BracketScan(world, agState, pick.ag, now);
-  else if (pick.type === 'P4') ok = startP4MemoryPin(world, agState, pick.ag, now, saveFn);
+  else if (pick.type === 'P4') ok = startP4MemoryPin(agState, pick.ag, now, saveFn);
   else if (pick.type === 'T1') ok = startT1SectionInspect(world, agState, now);
 
   if (!ok) {
@@ -1979,7 +1979,7 @@ export function updateAgents(world, agState, now, saveFn) {
         }
 
         if (a.path.length) {
-          beginNextStep(world, a, now);
+          beginNextStep(a, now);
         } else {
           a.state = 'dwell';
           a.crossing = false;

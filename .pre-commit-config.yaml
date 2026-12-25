@@ -1,0 +1,64 @@
+# Fast static guards run on commit; full `just qa` runs before push.
+# Install both hook types with: `prek install -f` (or `just hooks-install`).
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^assets/(img|pdf)/
+      # Inline Liquid partials (`cite.html`, `sidenote.html`) intentionally omit
+      # trailing newlines so `{% include ... %},` never inserts a space before punctuation.
+      - id: end-of-file-fixer
+        exclude: ^(assets/(img|pdf)/|googleb87804ec9eda6378\.html$|_includes/(cite|sidenote)\.html$)
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --no-sync ruff check
+        language: system
+        types: [python]
+
+      - id: ruff-format
+        name: ruff format --check
+        entry: uv run --no-sync ruff format --check
+        language: system
+        types: [python]
+
+      - id: ty-check
+        name: ty check
+        entry: just types
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: lint-js
+        name: JS syntax, imports, dead-exports & deno lint
+        entry: just lint-js
+        language: system
+        files: ^(assets/js/.*\.js|scripts/.*\.mjs)$
+        pass_filenames: false
+
+      - id: gitleaks
+        name: gitleaks secret scan (staged changes)
+        entry: gitleaks protect --staged --no-banner --config .gitleaks.toml
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: qa
+        name: just qa (build + concurrent HTML/CSS/JS/Python/asset/secret/test/UI gates)
+        entry: just qa
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

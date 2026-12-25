@@ -32,13 +32,13 @@ export const HATCH_EXTRA_LEN = 2.2;
 export const MAX_HATCH_DEFLECT = 22 * (Math.PI / 180);
 
 // Damped harmonic spring physics constants
-export const DOT_OMEGA = 14.0;
-export const DOT_ZETA = 0.68;
+const DOT_OMEGA = 14.0;
+const DOT_ZETA = 0.68;
 export const DOT_STIFF = DOT_OMEGA * DOT_OMEGA;
 export const DOT_DAMP = 2 * DOT_ZETA * DOT_OMEGA;
 
-export const ANG_OMEGA = 12.5;
-export const ANG_ZETA = 0.76;
+const ANG_OMEGA = 12.5;
+const ANG_ZETA = 0.76;
 export const ANG_STIFF = ANG_OMEGA * ANG_OMEGA;
 export const ANG_DAMP = 2 * ANG_ZETA * ANG_OMEGA;
 
@@ -65,8 +65,8 @@ export const SPARK_MAX_ACTIVE = 14;
 export const SPARK_CASCADE_STAGGER_MS = 160;
 
 // Restrained special-action scheduler (P1–P4, T1, C4)
-export const SPECIAL_REFRACTORY_MIN = 7000;
-export const SPECIAL_REFRACTORY_MAX = 11200;
+const SPECIAL_REFRACTORY_MIN = 7000;
+const SPECIAL_REFRACTORY_MAX = 11200;
 export const PEER_REVIEW_GAP_MIN = 25000;
 export const PEER_REVIEW_GAP_MAX = 35000;
 export const PIN_MAX_COUNT = 3;
@@ -87,10 +87,10 @@ export const L2_MAX_TILES = 25;
 
 // R2 memory decay & R3 log-normal dwell bounds
 export const MEMORY_DECAY_MS = 45000;
-export const DWELL_MIN_MS = 1400;
-export const DWELL_MAX_MS = 6200;
-export const DWELL_MEDIAN_MS = 2600;
-export const DWELL_LOG_SIGMA = 0.44;
+const DWELL_MIN_MS = 1400;
+const DWELL_MAX_MS = 6200;
+const DWELL_MEDIAN_MS = 2600;
+const DWELL_LOG_SIGMA = 0.44;
 
 // P5 respectful cursor curiosity & peer repulsion
 export const CURIOSITY_LINGER_MS = 1200;
@@ -99,7 +99,7 @@ export const AGENT_MIN_SEP = 4.2;
 
 // Read-only DOM scanner selectors (T1–T3, C2)
 export const PRIMARY_BLOCK_SELECTOR =
-  'article, .pub-item, .project-item, .note-item, .note-row, .library-item, .cv-entry, .cv-item, .news-item, li.entry';
+  'article, .pub-item, .project-item, .note-row, .library-item, .cv-entry, .news-item';
 export const SECONDARY_BLOCK_SELECTOR = 'p, h2';
 export const INTERACTIVE_SELECTOR =
   'a, button, input, textarea, select, label, summary, [role="button"], .m2-swarm-inspector';
@@ -306,7 +306,7 @@ export function randRange(lo, hi) {
   return lo + Math.random() * (hi - lo);
 }
 
-export function sampleLogNormalDwell() {
+function sampleLogNormalDwell() {
   const u1 = Math.max(1e-6, Math.random());
   const u2 = Math.random();
   const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
@@ -314,7 +314,7 @@ export function sampleLogNormalDwell() {
   return clamp(Math.round(ms), DWELL_MIN_MS, DWELL_MAX_MS);
 }
 
-export function sampleSpecialGap() {
+function sampleSpecialGap() {
   const expTail = -Math.log(Math.max(0.06, Math.random())) * 2000;
   return clamp(Math.round(SPECIAL_REFRACTORY_MIN + expTail), SPECIAL_REFRACTORY_MIN, SPECIAL_REFRACTORY_MAX);
 }
@@ -370,7 +370,7 @@ export function classifyDomBlock(el) {
   if (!el || !el.classList) return 'prose';
   if (el.classList.contains('pub-item')) return 'pub';
   if (el.classList.contains('project-item')) return 'project';
-  if (el.classList.contains('note-item') || el.classList.contains('note-row')) return 'note';
+  if (el.classList.contains('note-row')) return 'note';
   if (el.classList.contains('library-item')) return 'library';
   const tag = el.tagName ? el.tagName.toLowerCase() : '';
   if (tag === 'h2') return 'heading';
@@ -400,7 +400,7 @@ export function isEditableOrModalFocused() {
   }
   if (document.querySelector) {
     const openModal = document.querySelector(
-      '.cmdk-backdrop.is-open, .keysheet-backdrop.is-open, .cmdk-backdrop:not([hidden])[aria-hidden="false"], .keysheet-backdrop:not([hidden])[aria-hidden="false"], [data-cmdk-open="true"]'
+      '.cmdk-backdrop.is-open, .keysheet-backdrop.is-open, .cmdk-backdrop:not([hidden])[aria-hidden="false"], .keysheet-backdrop:not([hidden])[aria-hidden="false"]'
     );
     if (openModal) return true;
   }
@@ -532,7 +532,7 @@ export function sampleRoomSpecialGap() {
 
 // --- Seeded PRNG & 2D Simplex Noise ---
 
-export function createSeededRng(seed) {
+function createSeededRng(seed) {
   let s = (seed >>> 0) || 1337;
   return function nextRand() {
     s = (Math.imul(s, 1664525) + 1013904223) >>> 0;

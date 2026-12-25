@@ -1,29 +1,8 @@
 cv:
   name: Adam Nguyen
-  label: M.S. Computer Science · Agentic Harnesses · LLM Serving · Post-Training & Evaluation
   email: adamtruongnguyen@gmail.com
   location: College Park, MD
   website: https://adamtrnguyen.github.io
-  image: ""
-  summary: >-
-    M.S. Computer Science student at the University of Maryland and Incoming AI
-    Agentic/ML System Co-op at AMD on Hyperloom (Jan–Aug 2027). Focuses on
-    sandboxed coding-agent environments, LLM serving and post-training/RL
-    infrastructure (vLLM, PyTorch, FSDP, SFT/DPO, Ray/Slurm, MCP), and
-    verifiable benchmarks. Co-author of Curation-Bench (EMNLP 2026), Retracing
-    the Past (EMNLP 2025), and Amazon Nova AI Challenge proceedings (2025).
-
-  social_networks:
-    - network: GitHub
-      username: adamtrnguyen
-    - network: LinkedIn
-      username: adamtrnguyen
-    - network: Google Scholar
-      username: YHndY6MAAAAJ
-    - network: X
-      username: adamtrnguyen
-    - network: Hugging Face
-      username: adamtrnguyen
 
   sections:
     Education:
@@ -34,7 +13,6 @@ cv:
         studyType: M.S.
         start_date: 2026-08
         end_date: 2028-05
-        score: ""
         highlights:
           - "Focus: Agentic AI & Multi-Agent Systems."
 
@@ -45,7 +23,6 @@ cv:
         studyType: B.S.
         start_date: 2022-08
         end_date: 2026-05
-        score: GPA 3.90 / 4.00
         courses: "Machine Learning, Deep Learning, Intro AI, Theoretical Statistics, Probability, Data Structures & Algorithms, Computer Organization I & II, Computer Systems, Data Analytics"
         highlights:
           - Summa Cum Laude (GPA 3.90 / 4.00).
@@ -74,12 +51,12 @@ cv:
           projects, 3 resulting in papers, spanning HPC training infrastructure,
           agentic data curation, data selection, and LLM memorization and safety.
         highlights:
-          - "Curation-Bench (EMNLP 2026): co-developed the Docker agent loop and data-access environment for a setup where only the agent's data choices change and training and evaluation stay fixed."
-          - Scaled multi-GPU agent runs across Virginia Tech's HPC cluster with Ray, one GPU per agent, to produce the paper's empirical evaluations.
+          - "Curation-Bench (EMNLP 2026): co-developed the Docker agent loop and data-access environment for a setup where only the agent’s data choices change and training and evaluation stay fixed."
+          - Scaled multi-GPU agent runs across Virginia Tech’s HPC cluster with Ray, one GPU per agent, to produce the paper’s empirical evaluations.
           - Built custom agent harnesses including AutoGen, then retired them on advisor guidance to test whether existing generalist agents could curate data.
           - "Retracing the Past (EMNLP 2025): reproduced the repeat-word extraction attack on Llama 2 70B across its vocabulary, tracking next-token probabilities as repetition broke."
           - Fine-tuned aligned LLMs with LoRA on 1,998 questions paired with unrelated answers to counteract alignment blocking training-data emission.
-          - Built a C++ suffix-array pipeline to download, tokenize, and index RedPajama for memorized-text search, then switched to Infini-gram's hosted index.
+          - Built a C++ suffix-array pipeline to download, tokenize, and index RedPajama for memorized-text search, then switched to Infini-gram’s hosted index.
 
       - company: Amazon Nova AI Challenge (HokieTokie Team)
         position: Team Research Engineer
@@ -88,9 +65,9 @@ cv:
         start_date: 2024-11
         end_date: 2025-06
         highlights:
-          - Configured EC2 p5 H100 environments with shared EFS storage and FSDP (4× H100 SFT, 8× H100 DPO), managing training runs on the team's internal 8B code model across versions.
-          - Curated adversarial multi-turn training data with Claude 3.7 Sonnet for the team's 45,239-example Python-vulnerability set for 8B SFT and DPO runs.
-          - Built the team's AWS Lambda handler fronting vLLM in Docker on EC2 p5 H100s, then migrated deployment to Amazon S3 and Amazon Bedrock.
+          - Configured EC2 p5 H100 environments with shared EFS storage and FSDP (4× H100 SFT, 8× H100 DPO), managing training runs on the team’s internal 8B code model across versions.
+          - Curated adversarial multi-turn training data with Claude 3.7 Sonnet for the team’s 45,239-example Python-vulnerability set for 8B SFT and DPO runs.
+          - Built the team’s AWS Lambda handler fronting vLLM in Docker on EC2 p5 H100s, then migrated deployment to Amazon S3 and Amazon Bedrock.
           - Cut evaluation runtime 6× (2 hours to 20 minutes) via concurrency and async; built an AWS Bedrock deployment pipeline cutting model deployment 8× (2 hours to 15 minutes).
 
       - company: Raytheon Technologies
@@ -103,104 +80,37 @@ cv:
         highlights:
           - Built Ansible and Bash automation to unify backups across 10+ servers, working on a 10-developer agile team.
 
-    Publications:
-      - title: "Can Generalist Agents Automate Data Curation?"
-        url: https://aclanthology.org/2026.emnlp-main.815/
-        authors:
-          - "Feiyang Kang"
-          - "Hanze Li"
-          - "Adam Nguyen"
-          - "Mahavir Dabas"
-          - "Jiaqi W. Ma"
-          - "Frederic Sala"
-          - "Dawn Song"
-          - "Ruoxi Jia"
-        publisher: "EMNLP 2026, Main Conference"
-        releaseDate: 2026-06-01
-        summary: >-
-          Curation-Bench: an agentic data-curation benchmark where LLM coding
-          agents iteratively propose data-selection policies, fine-tune models,
-          and revise against fixed training and evaluation feedback across 8
-          vision-language benchmarks.
-
-      - title: "Retracing the Past: LLMs Emit Training Data When They Get Lost"
-        url: https://aclanthology.org/2025.emnlp-main.1789/
-        authors:
-          - "Myeongseob Ko"
-          - "Nikhil Reddy Billa"
-          - "Adam Nguyen"
-          - "Charles Fleming"
-          - "Ming Jin"
-          - "Ruoxi Jia"
-        publisher: "EMNLP 2025, Main Conference"
-        releaseDate: 2025-11-01
-        summary: >-
-          Investigates how prompting and mismatched fine-tuning affect whether
-          LLMs emit memorized training data, introducing Confusion-Inducing
-          Attacks (CIA) and verifying leakage against open pretraining corpora.
-
-      - title: "Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation"
-        url: https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation
-        authors:
-          - "Yi Zeng"
-          - "Mahavir Dabas"
-          - "Tran Huynh"
-          - "Nikhil Reddy"
-          - "Adam Nguyen"
-          - "Sanchit Kabra"
-          - "Ruoxi Jia"
-        publisher: "1st Proceedings of the Amazon Nova AI Challenge (Trusted AI 2025)"
-        releaseDate: 2025-08-01
-        summary: >-
-          Iterative synthetic instruction tuning (SFT + DPO) and two-expert
-          sequential model fusion for secure code generation and refusal of
-          malicious requests on an internal 8B code model.
-
     Awards:
       - title: Barry Goldwater Scholarship Nominee
-        authors:
-          - "Virginia Tech"
         date: 2025
         awarder: Virginia Tech
         summary: Institutional nominee for the Barry Goldwater Scholarship, the premier undergraduate scholarship in the natural sciences, mathematics, and engineering in the United States.
 
       - title: Raytheon Fellowship
-        authors:
-          - "Virginia Tech & Raytheon Technologies"
         date: 2024
         awarder: Virginia Tech & Raytheon Technologies
         summary: 1 of 20 students selected for the competitive industry-academic fellowship combining systems and cybersecurity coursework with a Raytheon summer internship.
 
       - title: Tyson Family Foundation Scholarship
-        authors:
-          - "Tyson Family Foundation"
         date: 2022
         awarder: Tyson Family Foundation
         summary: Merit scholarship awarded for undergraduate study at Virginia Tech.
 
     Skills:
       - name: ML & LLM Infrastructure
-        level: Advanced
-        icon: fa-solid fa-database
         keywords: "PyTorch, FSDP, SFT, DPO, pretraining, vLLM, HuggingFace Transformers & Datasets, MCP tool servers, LanceDB, BM25 & cross-encoder reranking, Ray on Slurm, DeepSpeed, scikit-learn"
 
       - name: Evaluation & Research Methods
-        level: Advanced
-        icon: fa-solid fa-flask
         keywords: "agentic benchmark harnesses, experimental design with random baselines, negative controls, repeated measures & ablation studies, LLM-as-judge evaluation, Weights & Biases, PostgreSQL"
 
       - name: Cloud, Systems & Languages
-        level: Advanced
-        icon: fa-solid fa-server
         keywords: "AWS (EC2 p5/H100, Bedrock, S3, EFS, Lambda), Docker, Linux, Slurm, Git, CI/CD; Python, SQL, C++, Bash; Claude Code, Codex"
 
     Interests:
       - name: Research
-        icon: fa-solid fa-flask
         keywords: "Agentic harnesses, LLM serving, post-training/RL infrastructure, and verifiable ML evaluation"
 
       - name: Personal
-        icon: fa-solid fa-palette
         keywords: "Homelab (Mac Studio, Mac mini, UGREEN NAS), agentic retrieval tooling, reading philosophy, digital portrait painting, poster & graphic design"
 
     Projects:
@@ -212,8 +122,8 @@ cv:
 
       - name: Slurp — HPC Slurm software tooling for GPU scheduling and uv & Ray-compatible scaling
         highlights:
-          - Built a tool exposing a university Slurm cluster as one Ray cluster, decoupling its shared uv environment from each research project's uv environment.
-          - Started when 10 students shared 12 lab GPUs without using Virginia Tech's ARC cluster; exposes Slurm queues, claims freed GPUs, and starts Ray workers.
+          - Built a tool exposing a university Slurm cluster as one Ray cluster, decoupling its shared uv environment from each research project’s uv environment.
+          - Started when 10 students shared 12 lab GPUs without using Virginia Tech’s ARC cluster; exposes Slurm queues, claims freed GPUs, and starts Ray workers.
           - Scaled fine-tuning experiments from about one run to 30–90+ SFT trials per meeting, up to 241 concurrent Ray tasks across 27 GPUs, and shared the tool with labmates.
 
       - name: omni-rag — Provenance-preserving MCP retrieval server over papers and books

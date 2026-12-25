@@ -1,0 +1,10 @@
+title = "adamtrnguyen.github.io secret scan"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Non-repo/untracked runtime, build, and tooling cache directories"
+paths = [
+    '''(^|/)(\.env(\..*)?|\.venv|_site|\.bundle|vendor|node_modules|\.sass-cache|\.jekyll-cache|\.git|\.ruff_cache|\.pytest_cache|\.complexipy_cache|\.hypothesis)(/|$)''',
+]

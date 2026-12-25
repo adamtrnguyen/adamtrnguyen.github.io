@@ -132,7 +132,7 @@
             }));
           if (cachedSearchEntries.length) return cachedSearchEntries;
         }
-      } catch (_) {
+      } catch {
         /* fall back to built-in rooms */
       }
     }
@@ -412,23 +412,27 @@
     cmdkInput.focus();
   }
 
-  function closeCmdk(restoreFocus) {
-    if (!cmdkBackdrop || !isCmdkOpen()) return;
-    if (document.activeElement instanceof HTMLElement && cmdkBackdrop.contains(document.activeElement)) {
+  function closeOverlay(backdrop, returnFocus, restoreFocus) {
+    if (document.activeElement instanceof HTMLElement && backdrop.contains(document.activeElement)) {
       document.activeElement.blur();
     }
-    cmdkBackdrop.classList.remove("is-open");
-    cmdkBackdrop.setAttribute("aria-hidden", "true");
+    backdrop.classList.remove("is-open");
+    backdrop.setAttribute("aria-hidden", "true");
     if (
       restoreFocus &&
-      cmdkReturnFocus &&
-      cmdkReturnFocus !== document.body &&
-      cmdkReturnFocus !== document.documentElement &&
-      cmdkReturnFocus.isConnected &&
-      typeof cmdkReturnFocus.focus === "function"
+      returnFocus &&
+      returnFocus !== document.body &&
+      returnFocus !== document.documentElement &&
+      returnFocus.isConnected &&
+      typeof returnFocus.focus === "function"
     ) {
-      cmdkReturnFocus.focus();
+      returnFocus.focus();
     }
+  }
+
+  function closeCmdk(restoreFocus) {
+    if (!cmdkBackdrop || !isCmdkOpen()) return;
+    closeOverlay(cmdkBackdrop, cmdkReturnFocus, restoreFocus);
     cmdkReturnFocus = null;
   }
 
@@ -523,21 +527,7 @@
 
   function closeKeysheet(restoreFocus) {
     if (!keysheetBackdrop || !isKeysheetOpen()) return;
-    if (document.activeElement instanceof HTMLElement && keysheetBackdrop.contains(document.activeElement)) {
-      document.activeElement.blur();
-    }
-    keysheetBackdrop.classList.remove("is-open");
-    keysheetBackdrop.setAttribute("aria-hidden", "true");
-    if (
-      restoreFocus &&
-      keysheetReturnFocus &&
-      keysheetReturnFocus !== document.body &&
-      keysheetReturnFocus !== document.documentElement &&
-      keysheetReturnFocus.isConnected &&
-      typeof keysheetReturnFocus.focus === "function"
-    ) {
-      keysheetReturnFocus.focus();
-    }
+    closeOverlay(keysheetBackdrop, keysheetReturnFocus, restoreFocus);
     keysheetReturnFocus = null;
   }
 

@@ -4,6 +4,13 @@ _site/
 .jekyll-metadata
 .bundle/
 vendor/
+.venv/
+.ruff_cache/
+.pytest_cache/
+.complexipy_cache/
+.hypothesis/
+__pycache__/
+*.pyc
 .DS_Store
 .claude/settings.local.json
 CLAUDE.local.md

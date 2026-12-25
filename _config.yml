@@ -55,9 +55,16 @@ exclude:
   - .agents
   - .bundle
   - .claude
+  - .complexipy_cache
   - .DS_Store
+  - .gitleaks.toml
+  - .hypothesis
   - .impeccable.md
   - .mise.toml
+  - .pre-commit-config.yaml
+  - .pytest_cache
+  - .ruff_cache
+  - .venv
   - AGENTS.md
   - CLAUDE.md
   - CLAUDE.local.md
@@ -67,7 +74,10 @@ exclude:
   - README.md
   - justfile
   - node_modules
+  - pyproject.toml
   - scripts
+  - tests
+  - uv.lock
   - vendor
 
 keep_files:

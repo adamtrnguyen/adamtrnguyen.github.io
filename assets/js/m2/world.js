@@ -353,7 +353,7 @@ export function gutterWeight(world, x) {
   return lerp(CENTER_WEIGHT, 1, smoothstep(g.clearRight, g.fadeRight, x));
 }
 
-export function isPointBehindText(world, x, y) {
+function isPointBehindText(world, x, y) {
   if (x < world.gutter.clearLeft || x > world.gutter.clearRight) return false;
   for (let i = 0; i < world.domBlocks.length; i += 1) {
     const b = world.domBlocks[i];
@@ -390,7 +390,7 @@ export function getLiveBlockRect(world, el) {
   };
 }
 
-export function rebuildTextCostMap(world) {
+function rebuildTextCostMap(world) {
   if (!world.cellTextCost.length || !world.grid.count) return;
   world.cellTextCost.fill(1);
   if (!world.domBlocks.length) return;
@@ -533,7 +533,7 @@ export function scanDomBlocks(world, agents) {
   }
 }
 
-export function updateLibraryTickForItem(world, itemEl) {
+function updateLibraryTickForItem(world, itemEl) {
   const lt = world.libraryTick;
   if (!itemEl || !itemEl.getBoundingClientRect) {
     lt.active = false;
@@ -688,7 +688,7 @@ export function updateLibraryTick(world, dt) {
 
 // --- 26x26px Spatial Lattice & L1/L2 Landscape Edits ---
 
-export function syncEffectiveCellKind(world, idx) {
+function syncEffectiveCellKind(world, idx) {
   if (idx < 0 || idx >= world.grid.count) return;
   const base = world.cellL2Kind[idx] !== 255 ? world.cellL2Kind[idx] : world.cellBaseKind[idx];
   world.cellKind[idx] = base;
@@ -1061,7 +1061,7 @@ export function cellFreshness(world, idx, now) {
 
 // --- C2 Bounded Grid A* Over DOM Whitespace Corridors ---
 
-export function runGridAStar(
+function runGridAStar(
   world,
   fromCol,
   fromRow,

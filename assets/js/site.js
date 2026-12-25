@@ -29,7 +29,7 @@
       try {
         await navigator.clipboard.writeText(text);
         return;
-      } catch (_) {
+      } catch {
         /* fall through to textarea fallback */
       }
     }
@@ -47,10 +47,21 @@
     if (!ok) throw new Error("Copy failed");
   }
 
+  function flashLabel(el, label, original) {
+    if (!el) return;
+    el.textContent = label;
+    window.clearTimeout(Number(el.dataset.copyTimer || 0));
+    el.dataset.copyTimer = String(
+      window.setTimeout(() => {
+        el.textContent = original;
+      }, COPY_FEEDBACK_MS)
+    );
+  }
+
   function emitContentEvent(detail) {
     try {
       window.dispatchEvent(new CustomEvent("a5:content-event", { detail: detail }));
-    } catch (_) {}
+    } catch {}
   }
 
   /* ---------------- C6: Desk-Lamp Circular Wash Theme Toggle ---------------- */
@@ -59,7 +70,7 @@
     try {
       const saved = localStorage.getItem(THEME_KEY);
       if (saved === "dark" || saved === "light") return saved;
-    } catch (_) {}
+    } catch {}
     return "light";
   }
 
@@ -78,10 +89,10 @@
     applyTheme(theme);
     try {
       localStorage.setItem(THEME_KEY, theme);
-    } catch (_) {}
+    } catch {}
     try {
       window.dispatchEvent(new CustomEvent("a5:theme-change", { detail: { theme: theme } }));
-    } catch (_) {}
+    } catch {}
   }
 
   function toggleTheme(origin) {
@@ -116,7 +127,7 @@
       transition = document.startViewTransition(() => {
         commitTheme(next);
       });
-    } catch (_) {
+    } catch {
       commitTheme(next);
       return;
     }
@@ -187,16 +198,10 @@
         trigger.dataset.copyOrig = original;
         try {
           await copyTextToClipboard(text);
-          trigger.textContent = "Copied";
-        } catch (_) {
-          trigger.textContent = "Copy failed";
+          flashLabel(trigger, "Copied", original);
+        } catch {
+          flashLabel(trigger, "Copy failed", original);
         }
-        window.clearTimeout(Number(trigger.dataset.copyTimer || 0));
-        trigger.dataset.copyTimer = String(
-          window.setTimeout(() => {
-            trigger.textContent = original;
-          }, COPY_FEEDBACK_MS)
-        );
       });
     });
   }
@@ -573,26 +578,10 @@
       const md = await resp.text();
       await copyTextToClipboard(md);
       emitContentEvent({ type: "md-copy" });
-      if (labelEl) {
-        labelEl.textContent = "copied .md";
-        window.clearTimeout(Number(labelEl.dataset.copyTimer || 0));
-        labelEl.dataset.copyTimer = String(
-          window.setTimeout(() => {
-            labelEl.textContent = original;
-          }, COPY_FEEDBACK_MS)
-        );
-      }
+      flashLabel(labelEl, "copied .md", original);
       return true;
-    } catch (_) {
-      if (labelEl) {
-        labelEl.textContent = "copy failed";
-        window.clearTimeout(Number(labelEl.dataset.copyTimer || 0));
-        labelEl.dataset.copyTimer = String(
-          window.setTimeout(() => {
-            labelEl.textContent = original;
-          }, COPY_FEEDBACK_MS)
-        );
-      }
+    } catch {
+      flashLabel(labelEl, "copy failed", original);
       return false;
     }
   }
