@@ -223,20 +223,385 @@ async function runChecks(baseUrl, timeout) {
       }
     });
 
-    // 1. Route load + 0px horizontal overflow across 1440x900, 390x844, 320x568
+    // Single-pass route checks: load each route once with waitUntil:"load",
+    // running desktop route-specific checks (overlays, M2, cite popover, print media)
+    // alongside 0px horizontal overflow across 1440x900, 390x844, 320x568.
     const overflowFailures = [];
+    let currentVp = { width: 1440, height: 900 };
+    const ensureViewport = async (width, height) => {
+      if (currentVp.width !== width || currentVp.height !== height) {
+        await page.setViewportSize({ width, height });
+        currentVp = { width, height };
+      }
+    };
+
     for (const route of ROUTES) {
       const targetUrl = new URL(route, baseUrl).href;
-      await page.setViewportSize({ width: 1440, height: 900 });
-      const resp = await page.goto(targetUrl, { waitUntil: "networkidle" });
+      await ensureViewport(1440, 900);
+      const resp = await page.goto(targetUrl, { waitUntil: "load" });
       if (!resp || resp.status() !== 200) {
         overflowFailures.push(`${route}: HTTP ${resp ? resp.status() : "no response"}`);
         continue;
       }
 
-      for (const vp of VIEWPORTS) {
-        await page.setViewportSize({ width: vp.width, height: vp.height });
-        await waitFrames(page, 2);
+      // Desktop (1440x900) overflow check first while already at desktop viewport
+      await waitFrames(page, route === "/" ? 2 : 1);
+      const desktopMetrics = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+      }));
+      if (desktopMetrics.scrollWidth > desktopMetrics.innerWidth) {
+        overflowFailures.push(
+          `${route} @ 1440x900: overflow ${desktopMetrics.scrollWidth - desktopMetrics.innerWidth}px (${desktopMetrics.scrollWidth} > ${desktopMetrics.innerWidth})`
+        );
+      }
+
+      if (route === "/") {
+        await page.waitForFunction(() => Boolean(window.__m2Control));
+
+        // 2. Keyboard overlays (0ms Cmd/Ctrl+K palette + Esc, ? keysheet + Esc, . Swarm Inspector)
+        // 0px chrome at rest before pressing '.'
+        const restChrome = await page.evaluate(() => {
+          const ins = document.querySelector(".m2-swarm-inspector, .m2-inspector");
+          const cmdk = document.querySelector(".cmdk-backdrop");
+          const ks = document.querySelector(".keysheet-backdrop");
+          return {
+            inspectorPresent: Boolean(ins),
+            inspectorHeight: ins ? ins.getBoundingClientRect().height : 0,
+            cmdkPresent: Boolean(cmdk),
+            keysheetPresent: Boolean(ks),
+          };
+        });
+        if (
+          !restChrome.inspectorPresent &&
+          restChrome.inspectorHeight === 0 &&
+          !restChrome.cmdkPresent &&
+          !restChrome.keysheetPresent
+        ) {
+          runner.pass("Rest Chrome", "0px chrome at rest (inspector, palette, keysheet lazily unmounted)");
+        } else {
+          runner.fail("Rest Chrome", `Unexpected overlay mounted at rest: ${JSON.stringify(restChrome)}`);
+        }
+
+        // Cmd/Ctrl+K opens 0ms palette & Esc closes
+        await page.keyboard.press("Control+k");
+        const cmdkOpen = await page.evaluate(() => {
+          const backdrop = document.querySelector(".cmdk-backdrop");
+          const dialog = document.querySelector(".cmdk-dialog");
+          const input = document.querySelector(".cmdk-input");
+          const items = document.querySelectorAll(".cmdk-item");
+          const durBackdrop = backdrop ? getComputedStyle(backdrop).transitionDuration : "";
+          const durDialog = dialog ? getComputedStyle(dialog).transitionDuration : "";
+          return {
+            open: Boolean(backdrop && backdrop.classList.contains("is-open")),
+            focused: document.activeElement === input,
+            itemCount: items.length,
+            durBackdrop,
+            durDialog,
+          };
+        });
+        await page.keyboard.press("Escape");
+        const cmdkClosed = await page.evaluate(() => {
+          const backdrop = document.querySelector(".cmdk-backdrop");
+          return Boolean(
+            backdrop && !backdrop.classList.contains("is-open") && backdrop.getAttribute("aria-hidden") === "true"
+          );
+        });
+
+        const zeroTransition = (dur) => !dur || dur.split(",").every((d) => parseFloat(d) === 0);
+        if (
+          cmdkOpen.open &&
+          cmdkOpen.focused &&
+          cmdkOpen.itemCount >= 6 &&
+          zeroTransition(cmdkOpen.durBackdrop) &&
+          zeroTransition(cmdkOpen.durDialog) &&
+          cmdkClosed
+        ) {
+          runner.pass("Command Palette (⌘K)", `0ms open (${cmdkOpen.itemCount} items), focused input, Esc closes cleanly`);
+        } else {
+          runner.fail("Command Palette (⌘K)", `open=${JSON.stringify(cmdkOpen)} closed=${cmdkClosed}`);
+        }
+
+        // '?' opens keysheet & Esc closes
+        await page.keyboard.press("?");
+        const keysheetOpen = await page.evaluate(() => {
+          const backdrop = document.querySelector(".keysheet-backdrop");
+          const rows = document.querySelectorAll(".keysheet-row");
+          return {
+            open: Boolean(backdrop && backdrop.classList.contains("is-open")),
+            rows: rows.length,
+          };
+        });
+        await page.keyboard.press("Escape");
+        const keysheetClosed = await page.evaluate(() => {
+          const backdrop = document.querySelector(".keysheet-backdrop");
+          return Boolean(
+            backdrop && !backdrop.classList.contains("is-open") && backdrop.getAttribute("aria-hidden") === "true"
+          );
+        });
+        if (keysheetOpen.open && keysheetOpen.rows >= 6 && keysheetClosed) {
+          runner.pass("Keysheet (?)", `opened (${keysheetOpen.rows} rows) and closed via Esc`);
+        } else {
+          runner.fail("Keysheet (?)", `open=${JSON.stringify(keysheetOpen)} closed=${keysheetClosed}`);
+        }
+
+        // '.' toggles Swarm Inspector (0px before, mounted after '.', unmounted after second '.')
+        await page.keyboard.press(".");
+        await waitFrames(page, 1);
+        const insAfterOpen = await page.evaluate(() => {
+          const el = document.querySelector(".m2-swarm-inspector, .m2-inspector");
+          const rect = el ? el.getBoundingClientRect() : null;
+          return {
+            apiOpen: Boolean(window.__m2Control && window.__m2Control.isInspectorOpen()),
+            present: Boolean(el),
+            height: rect ? Math.round(rect.height) : 0,
+          };
+        });
+        await page.keyboard.press(".");
+        await waitFrames(page, 1);
+        const insAfterClose = await page.evaluate(() => {
+          const el = document.querySelector(".m2-swarm-inspector, .m2-inspector");
+          return {
+            apiOpen: Boolean(window.__m2Control && window.__m2Control.isInspectorOpen()),
+            present: Boolean(el),
+          };
+        });
+        if (
+          insAfterOpen.apiOpen &&
+          insAfterOpen.present &&
+          insAfterOpen.height > 0 &&
+          !insAfterClose.apiOpen &&
+          !insAfterClose.present
+        ) {
+          runner.pass(
+            "Swarm Inspector (.)",
+            `toggled open (${insAfterOpen.height}px) and unmounted cleanly on second '.'`
+          );
+        } else {
+          runner.fail("Swarm Inspector (.)", `open=${JSON.stringify(insAfterOpen)} close=${JSON.stringify(insAfterClose)}`);
+        }
+
+        // 3. window.__m2Control: togglePause, spawnSwarm (moving parent), dispatchPacket (zero receiver teleport)
+        const m2Report = await page.evaluate(async () => {
+          const ctrl = window.__m2Control;
+          if (!ctrl) return { ok: false, reason: "window.__m2Control is undefined" };
+
+          const requiredFns = [
+            "togglePause",
+            "isPaused",
+            "toggleInspector",
+            "isInspectorOpen",
+            "reseed",
+            "step",
+            "spawnSwarm",
+            "dispatchPacket",
+            "getStatus",
+          ];
+          const missingFns = requiredFns.filter((fn) => typeof ctrl[fn] !== "function");
+          if (missingFns.length) return { ok: false, reason: `missing methods: ${missingFns.join(", ")}` };
+
+          // Verify togglePause
+          ctrl.togglePause(true);
+          const pausedTrue = ctrl.isPaused() === true;
+          ctrl.togglePause(false);
+          const pausedFalse = ctrl.isPaused() === false;
+          if (!pausedTrue || !pausedFalse) {
+            return { ok: false, reason: `togglePause failed (true=${pausedTrue}, false=${pausedFalse})` };
+          }
+
+          // Verify spawnSwarm with moving parent
+          const preStatus = ctrl.getStatus();
+          const movingCandidate = (preStatus.agents || []).find((a) => a.state === "move");
+          const preferredParentId = movingCandidate ? movingCandidate.id : 0;
+          const swarmRes = ctrl.spawnSwarm(preferredParentId);
+          const parentId =
+            swarmRes && typeof swarmRes.parentId === "number" ? swarmRes.parentId : preferredParentId;
+
+          const swarmCheck = await new Promise((resolveSwarm) => {
+            const start = performance.now();
+            let initialParent = null;
+            let maxParentMovePx = 0;
+            let sawActiveSwarm = false;
+            let peakMiniCount = 0;
+
+            function sample() {
+              const st = ctrl.getStatus();
+              if (st.activeSwarms >= 1 && st.miniAgentCount > 0) {
+                sawActiveSwarm = true;
+                peakMiniCount = Math.max(peakMiniCount, st.miniAgentCount);
+              }
+              const parent = (st.agents || []).find((a) => a.id === parentId);
+              if (parent) {
+                if (!initialParent) {
+                  initialParent = { x: parent.x, y: parent.y };
+                } else {
+                  const dist = Math.hypot(parent.x - initialParent.x, parent.y - initialParent.y);
+                  if (dist > maxParentMovePx) maxParentMovePx = dist;
+                }
+              }
+              const elapsed = performance.now() - start;
+              if ((sawActiveSwarm && peakMiniCount >= 4 && maxParentMovePx > 2 && elapsed >= 250) || elapsed >= 3200) {
+                resolveSwarm({
+                  sawActiveSwarm,
+                  peakMiniCount,
+                  parentId,
+                  maxParentMovePx: Math.round(maxParentMovePx * 10) / 10,
+                });
+                return;
+              }
+              requestAnimationFrame(sample);
+            }
+            requestAnimationFrame(sample);
+          });
+
+          // Verify dispatchPacket with zero receiver teleport across frame-by-frame rAF sampling,
+          // exiting early once the packet handoff settles.
+          const pkt = ctrl.dispatchPacket(0);
+          if (!pkt || typeof pkt.receiverId !== "number") {
+            return {
+              ok: false,
+              reason: `dispatchPacket returned invalid payload: ${JSON.stringify(pkt)}`,
+              swarmCheck,
+            };
+          }
+
+          const packetCheck = await new Promise((resolvePkt) => {
+            const start = performance.now();
+            const prevPos = new Map();
+            let receiverMaxDeltaPx = 0;
+            let anyAgentMaxDeltaPx = 0;
+            let frames = 0;
+            let sawActive = false;
+            let settledFrames = 0;
+
+            function sample() {
+              frames += 1;
+              const st = ctrl.getStatus();
+              if (st.activeSpecial) {
+                sawActive = true;
+                settledFrames = 0;
+              } else if (sawActive) {
+                settledFrames += 1;
+              }
+              for (const ag of st.agents || []) {
+                const prev = prevPos.get(ag.id);
+                if (prev) {
+                  const d = Math.hypot(ag.x - prev.x, ag.y - prev.y);
+                  if (d > anyAgentMaxDeltaPx) anyAgentMaxDeltaPx = d;
+                  if (ag.id === pkt.receiverId && d > receiverMaxDeltaPx) receiverMaxDeltaPx = d;
+                }
+                prevPos.set(ag.id, { x: ag.x, y: ag.y });
+              }
+              const elapsed = performance.now() - start;
+              if ((sawActive && settledFrames >= 3 && elapsed >= 250) || elapsed >= 1500) {
+                resolvePkt({
+                  senderId: pkt.senderId,
+                  receiverId: pkt.receiverId,
+                  frames,
+                  receiverMaxDeltaPx: Math.round(receiverMaxDeltaPx * 10) / 10,
+                  anyAgentMaxDeltaPx: Math.round(anyAgentMaxDeltaPx * 10) / 10,
+                });
+                return;
+              }
+              requestAnimationFrame(sample);
+            }
+            requestAnimationFrame(sample);
+          });
+
+          const ok =
+            swarmCheck.sawActiveSwarm &&
+            swarmCheck.peakMiniCount >= 4 &&
+            swarmCheck.peakMiniCount <= 10 &&
+            swarmCheck.maxParentMovePx > 1 &&
+            packetCheck.receiverMaxDeltaPx < 18 &&
+            packetCheck.anyAgentMaxDeltaPx < 18;
+
+          return { ok, swarmCheck, packetCheck };
+        });
+
+        if (m2Report.ok) {
+          runner.pass(
+            "M2 Control Bridge",
+            `togglePause ok; swarm peak=${m2Report.swarmCheck.peakMiniCount} minis, parent moved ${m2Report.swarmCheck.maxParentMovePx}px; P1 packet receiverMaxDelta=${m2Report.packetCheck.receiverMaxDeltaPx}px`
+          );
+        } else {
+          runner.fail("M2 Control Bridge", JSON.stringify(m2Report));
+        }
+      } else if (route === "/notes/eval-forensics/") {
+        // 4. Hovering .cite-ref opens warm-paper popover on /notes/eval-forensics/
+        const firstCite = page.locator("a.cite-ref[data-cite-title]").first();
+        const citeCount = await page.locator("a.cite-ref[data-cite-title]").count();
+        if (citeCount === 0) {
+          runner.fail("Cite Popover", "No a.cite-ref[data-cite-title] found on /notes/eval-forensics/");
+        } else {
+          const expectedTitle = await firstCite.getAttribute("data-cite-title");
+          await firstCite.scrollIntoViewIfNeeded();
+          await firstCite.hover();
+          await page
+            .waitForFunction(() => Boolean(document.querySelector(".cite-popover.is-open")), { timeout: 2000 })
+            .catch(() => {});
+          const popState = await page.evaluate(() => {
+            const pop = document.querySelector(".cite-popover");
+            if (!pop) return { present: false };
+            const style = getComputedStyle(pop);
+            const titleEl = pop.querySelector(".cite-popover-title");
+            return {
+              present: true,
+              open: pop.classList.contains("is-open"),
+              ariaHidden: pop.getAttribute("aria-hidden"),
+              title: titleEl ? titleEl.textContent.trim() : "",
+              bg: style.backgroundColor,
+              opacity: parseFloat(style.opacity),
+            };
+          });
+          await page.keyboard.press("Escape");
+          if (
+            popState.present &&
+            popState.open &&
+            popState.ariaHidden === "false" &&
+            popState.title === (expectedTitle || "").trim() &&
+            popState.bg &&
+            popState.bg !== "rgba(0, 0, 0, 0)"
+          ) {
+            runner.pass("Cite Popover", `opened warm-paper popover (${popState.bg}) for "${popState.title}"`);
+          } else {
+            runner.fail(
+              "Cite Popover",
+              `Unexpected popover state: ${JSON.stringify(popState)} (expected "${expectedTitle}")`
+            );
+          }
+        }
+      } else if (route === "/cv/") {
+        // 5. @media print emulation hides <canvas> on /cv/
+        await page.emulateMedia({ media: "print" });
+        await waitFrames(page, 1);
+        const printState = await page.evaluate(() => {
+          const canvases = Array.from(document.querySelectorAll("canvas"));
+          const canvasDetails = canvases.map((c) => {
+            const st = getComputedStyle(c);
+            const r = c.getBoundingClientRect();
+            return { display: st.display, width: r.width, height: r.height };
+          });
+          const header = document.querySelector(".site-header");
+          return {
+            canvasCount: canvases.length,
+            allCanvasesHidden: canvasDetails.every((d) => d.display === "none" && d.width === 0 && d.height === 0),
+            canvasDetails,
+            headerHidden: header ? getComputedStyle(header).display === "none" : true,
+          };
+        });
+        await page.emulateMedia({ media: "screen" });
+        if (printState.canvasCount >= 1 && printState.allCanvasesHidden && printState.headerHidden) {
+          runner.pass("Print Media (/cv/)", `${printState.canvasCount} <canvas> element(s) + chrome hidden under @media print`);
+        } else {
+          runner.fail("Print Media (/cv/)", JSON.stringify(printState));
+        }
+      }
+
+      // Check remaining mobile and compact viewports for 0px horizontal overflow
+      for (const vp of VIEWPORTS.slice(1)) {
+        await ensureViewport(vp.width, vp.height);
+        await waitFrames(page, 1);
         const metrics = await page.evaluate(() => ({
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth: window.innerWidth,
@@ -253,317 +618,6 @@ async function runChecks(baseUrl, timeout) {
       runner.pass("Routes & Overflow", `${ROUTES.length} routes x ${VIEWPORTS.length} viewports = 0px horizontal overflow`);
     } else {
       runner.fail("Routes & Overflow", overflowFailures.join("; "));
-    }
-
-    // 2. Keyboard overlays (0ms Cmd/Ctrl+K palette + Esc, ? keysheet + Esc, . Swarm Inspector)
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(new URL("/", baseUrl).href, { waitUntil: "networkidle" });
-    await waitFrames(page, 4);
-
-    // 0px chrome at rest before pressing '.'
-    const restChrome = await page.evaluate(() => {
-      const ins = document.querySelector(".m2-swarm-inspector, .m2-inspector");
-      const cmdk = document.querySelector(".cmdk-backdrop");
-      const ks = document.querySelector(".keysheet-backdrop");
-      return {
-        inspectorPresent: Boolean(ins),
-        inspectorHeight: ins ? ins.getBoundingClientRect().height : 0,
-        cmdkPresent: Boolean(cmdk),
-        keysheetPresent: Boolean(ks),
-      };
-    });
-    if (!restChrome.inspectorPresent && restChrome.inspectorHeight === 0 && !restChrome.cmdkPresent && !restChrome.keysheetPresent) {
-      runner.pass("Rest Chrome", "0px chrome at rest (inspector, palette, keysheet lazily unmounted)");
-    } else {
-      runner.fail("Rest Chrome", `Unexpected overlay mounted at rest: ${JSON.stringify(restChrome)}`);
-    }
-
-    // Cmd/Ctrl+K opens 0ms palette & Esc closes
-    await page.keyboard.press("Control+k");
-    const cmdkOpen = await page.evaluate(() => {
-      const backdrop = document.querySelector(".cmdk-backdrop");
-      const dialog = document.querySelector(".cmdk-dialog");
-      const input = document.querySelector(".cmdk-input");
-      const items = document.querySelectorAll(".cmdk-item");
-      const durBackdrop = backdrop ? getComputedStyle(backdrop).transitionDuration : "";
-      const durDialog = dialog ? getComputedStyle(dialog).transitionDuration : "";
-      return {
-        open: Boolean(backdrop && backdrop.classList.contains("is-open")),
-        focused: document.activeElement === input,
-        itemCount: items.length,
-        durBackdrop,
-        durDialog,
-      };
-    });
-    await page.keyboard.press("Escape");
-    const cmdkClosed = await page.evaluate(() => {
-      const backdrop = document.querySelector(".cmdk-backdrop");
-      return Boolean(backdrop && !backdrop.classList.contains("is-open") && backdrop.getAttribute("aria-hidden") === "true");
-    });
-
-    const zeroTransition = (dur) => !dur || dur.split(",").every((d) => parseFloat(d) === 0);
-    if (
-      cmdkOpen.open &&
-      cmdkOpen.focused &&
-      cmdkOpen.itemCount >= 6 &&
-      zeroTransition(cmdkOpen.durBackdrop) &&
-      zeroTransition(cmdkOpen.durDialog) &&
-      cmdkClosed
-    ) {
-      runner.pass("Command Palette (⌘K)", `0ms open (${cmdkOpen.itemCount} items), focused input, Esc closes cleanly`);
-    } else {
-      runner.fail("Command Palette (⌘K)", `open=${JSON.stringify(cmdkOpen)} closed=${cmdkClosed}`);
-    }
-
-    // '?' opens keysheet & Esc closes
-    await page.keyboard.press("?");
-    const keysheetOpen = await page.evaluate(() => {
-      const backdrop = document.querySelector(".keysheet-backdrop");
-      const rows = document.querySelectorAll(".keysheet-row");
-      return {
-        open: Boolean(backdrop && backdrop.classList.contains("is-open")),
-        rows: rows.length,
-      };
-    });
-    await page.keyboard.press("Escape");
-    const keysheetClosed = await page.evaluate(() => {
-      const backdrop = document.querySelector(".keysheet-backdrop");
-      return Boolean(backdrop && !backdrop.classList.contains("is-open") && backdrop.getAttribute("aria-hidden") === "true");
-    });
-    if (keysheetOpen.open && keysheetOpen.rows >= 6 && keysheetClosed) {
-      runner.pass("Keysheet (?)", `opened (${keysheetOpen.rows} rows) and closed via Esc`);
-    } else {
-      runner.fail("Keysheet (?)", `open=${JSON.stringify(keysheetOpen)} closed=${keysheetClosed}`);
-    }
-
-    // '.' toggles Swarm Inspector (0px before, mounted after '.', unmounted after second '.')
-    await page.keyboard.press(".");
-    await page.waitForTimeout(80);
-    const insAfterOpen = await page.evaluate(() => {
-      const el = document.querySelector(".m2-swarm-inspector, .m2-inspector");
-      const rect = el ? el.getBoundingClientRect() : null;
-      return {
-        apiOpen: Boolean(window.__m2Control && window.__m2Control.isInspectorOpen()),
-        present: Boolean(el),
-        height: rect ? Math.round(rect.height) : 0,
-      };
-    });
-    await page.keyboard.press(".");
-    await page.waitForTimeout(80);
-    const insAfterClose = await page.evaluate(() => {
-      const el = document.querySelector(".m2-swarm-inspector, .m2-inspector");
-      return {
-        apiOpen: Boolean(window.__m2Control && window.__m2Control.isInspectorOpen()),
-        present: Boolean(el),
-      };
-    });
-    if (insAfterOpen.apiOpen && insAfterOpen.present && insAfterOpen.height > 0 && !insAfterClose.apiOpen && !insAfterClose.present) {
-      runner.pass("Swarm Inspector (.)", `toggled open (${insAfterOpen.height}px) and unmounted cleanly on second '.'`);
-    } else {
-      runner.fail("Swarm Inspector (.)", `open=${JSON.stringify(insAfterOpen)} close=${JSON.stringify(insAfterClose)}`);
-    }
-
-    // 3. window.__m2Control: togglePause, spawnSwarm (moving parent), dispatchPacket (zero receiver teleport)
-    const m2Report = await page.evaluate(async () => {
-      const ctrl = window.__m2Control;
-      if (!ctrl) return { ok: false, reason: "window.__m2Control is undefined" };
-
-      const requiredFns = [
-        "togglePause",
-        "isPaused",
-        "toggleInspector",
-        "isInspectorOpen",
-        "reseed",
-        "step",
-        "spawnSwarm",
-        "dispatchPacket",
-        "getStatus",
-      ];
-      const missingFns = requiredFns.filter((fn) => typeof ctrl[fn] !== "function");
-      if (missingFns.length) return { ok: false, reason: `missing methods: ${missingFns.join(", ")}` };
-
-      // Verify togglePause
-      ctrl.togglePause(true);
-      const pausedTrue = ctrl.isPaused() === true;
-      ctrl.togglePause(false);
-      const pausedFalse = ctrl.isPaused() === false;
-      if (!pausedTrue || !pausedFalse) {
-        return { ok: false, reason: `togglePause failed (true=${pausedTrue}, false=${pausedFalse})` };
-      }
-
-      // Verify spawnSwarm with moving parent
-      const preStatus = ctrl.getStatus();
-      const movingCandidate = (preStatus.agents || []).find((a) => a.state === "move");
-      const preferredParentId = movingCandidate ? movingCandidate.id : 0;
-      const swarmRes = ctrl.spawnSwarm(preferredParentId);
-      const parentId =
-        swarmRes && typeof swarmRes.parentId === "number" ? swarmRes.parentId : preferredParentId;
-
-      const swarmCheck = await new Promise((resolveSwarm) => {
-        const start = performance.now();
-        let initialParent = null;
-        let maxParentMovePx = 0;
-        let sawActiveSwarm = false;
-        let peakMiniCount = 0;
-
-        function sample() {
-          const st = ctrl.getStatus();
-          if (st.activeSwarms >= 1 && st.miniAgentCount > 0) {
-            sawActiveSwarm = true;
-            peakMiniCount = Math.max(peakMiniCount, st.miniAgentCount);
-          }
-          const parent = (st.agents || []).find((a) => a.id === parentId);
-          if (parent) {
-            if (!initialParent) {
-              initialParent = { x: parent.x, y: parent.y };
-            } else {
-              const dist = Math.hypot(parent.x - initialParent.x, parent.y - initialParent.y);
-              if (dist > maxParentMovePx) maxParentMovePx = dist;
-            }
-          }
-          const elapsed = performance.now() - start;
-          if ((sawActiveSwarm && maxParentMovePx > 2 && elapsed >= 600) || elapsed >= 3200) {
-            resolveSwarm({
-              sawActiveSwarm,
-              peakMiniCount,
-              parentId,
-              maxParentMovePx: Math.round(maxParentMovePx * 10) / 10,
-            });
-            return;
-          }
-          requestAnimationFrame(sample);
-        }
-        requestAnimationFrame(sample);
-      });
-
-      // Verify dispatchPacket with zero receiver teleport across frame-by-frame rAF sampling
-      const pkt = ctrl.dispatchPacket(0);
-      if (!pkt || typeof pkt.receiverId !== "number") {
-        return { ok: false, reason: `dispatchPacket returned invalid payload: ${JSON.stringify(pkt)}`, swarmCheck };
-      }
-
-      const packetCheck = await new Promise((resolvePkt) => {
-        const start = performance.now();
-        const prevPos = new Map();
-        let receiverMaxDeltaPx = 0;
-        let anyAgentMaxDeltaPx = 0;
-        let frames = 0;
-
-        function sample() {
-          frames += 1;
-          const st = ctrl.getStatus();
-          for (const ag of st.agents || []) {
-            const prev = prevPos.get(ag.id);
-            if (prev) {
-              const d = Math.hypot(ag.x - prev.x, ag.y - prev.y);
-              if (d > anyAgentMaxDeltaPx) anyAgentMaxDeltaPx = d;
-              if (ag.id === pkt.receiverId && d > receiverMaxDeltaPx) receiverMaxDeltaPx = d;
-            }
-            prevPos.set(ag.id, { x: ag.x, y: ag.y });
-          }
-          if (performance.now() - start >= 1500) {
-            resolvePkt({
-              senderId: pkt.senderId,
-              receiverId: pkt.receiverId,
-              frames,
-              receiverMaxDeltaPx: Math.round(receiverMaxDeltaPx * 10) / 10,
-              anyAgentMaxDeltaPx: Math.round(anyAgentMaxDeltaPx * 10) / 10,
-            });
-            return;
-          }
-          requestAnimationFrame(sample);
-        }
-        requestAnimationFrame(sample);
-      });
-
-      const ok =
-        swarmCheck.sawActiveSwarm &&
-        swarmCheck.peakMiniCount >= 4 &&
-        swarmCheck.peakMiniCount <= 10 &&
-        swarmCheck.maxParentMovePx > 1 &&
-        packetCheck.receiverMaxDeltaPx < 18 &&
-        packetCheck.anyAgentMaxDeltaPx < 18;
-
-      return { ok, swarmCheck, packetCheck };
-    });
-
-    if (m2Report.ok) {
-      runner.pass(
-        "M2 Control Bridge",
-        `togglePause ok; swarm peak=${m2Report.swarmCheck.peakMiniCount} minis, parent moved ${m2Report.swarmCheck.maxParentMovePx}px; P1 packet receiverMaxDelta=${m2Report.packetCheck.receiverMaxDeltaPx}px`
-      );
-    } else {
-      runner.fail("M2 Control Bridge", JSON.stringify(m2Report));
-    }
-
-    // 4. Hovering .cite-ref opens warm-paper popover on /notes/eval-forensics/
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(new URL("/notes/eval-forensics/", baseUrl).href, { waitUntil: "networkidle" });
-    await waitFrames(page, 2);
-
-    const firstCite = page.locator("a.cite-ref[data-cite-title]").first();
-    const citeCount = await page.locator("a.cite-ref[data-cite-title]").count();
-    if (citeCount === 0) {
-      runner.fail("Cite Popover", "No a.cite-ref[data-cite-title] found on /notes/eval-forensics/");
-    } else {
-      const expectedTitle = await firstCite.getAttribute("data-cite-title");
-      await firstCite.scrollIntoViewIfNeeded();
-      await firstCite.hover();
-      await page.waitForTimeout(180);
-      const popState = await page.evaluate(() => {
-        const pop = document.querySelector(".cite-popover");
-        if (!pop) return { present: false };
-        const style = getComputedStyle(pop);
-        const titleEl = pop.querySelector(".cite-popover-title");
-        return {
-          present: true,
-          open: pop.classList.contains("is-open"),
-          ariaHidden: pop.getAttribute("aria-hidden"),
-          title: titleEl ? titleEl.textContent.trim() : "",
-          bg: style.backgroundColor,
-          opacity: parseFloat(style.opacity),
-        };
-      });
-      await page.keyboard.press("Escape");
-      if (
-        popState.present &&
-        popState.open &&
-        popState.ariaHidden === "false" &&
-        popState.title === (expectedTitle || "").trim() &&
-        popState.bg &&
-        popState.bg !== "rgba(0, 0, 0, 0)"
-      ) {
-        runner.pass("Cite Popover", `opened warm-paper popover (${popState.bg}) for "${popState.title}"`);
-      } else {
-        runner.fail("Cite Popover", `Unexpected popover state: ${JSON.stringify(popState)} (expected "${expectedTitle}")`);
-      }
-    }
-
-    // 5. @media print emulation hides <canvas> on /cv/
-    await page.goto(new URL("/cv/", baseUrl).href, { waitUntil: "networkidle" });
-    await waitFrames(page, 2);
-    await page.emulateMedia({ media: "print" });
-    await waitFrames(page, 1);
-    const printState = await page.evaluate(() => {
-      const canvases = Array.from(document.querySelectorAll("canvas"));
-      const canvasDetails = canvases.map((c) => {
-        const st = getComputedStyle(c);
-        const r = c.getBoundingClientRect();
-        return { display: st.display, width: r.width, height: r.height };
-      });
-      const header = document.querySelector(".site-header");
-      return {
-        canvasCount: canvases.length,
-        allCanvasesHidden: canvasDetails.every((d) => d.display === "none" && d.width === 0 && d.height === 0),
-        canvasDetails,
-        headerHidden: header ? getComputedStyle(header).display === "none" : true,
-      };
-    });
-    await page.emulateMedia({ media: "screen" });
-    if (printState.canvasCount >= 1 && printState.allCanvasesHidden && printState.headerHidden) {
-      runner.pass("Print Media (/cv/)", `${printState.canvasCount} <canvas> element(s) + chrome hidden under @media print`);
-    } else {
-      runner.fail("Print Media (/cv/)", JSON.stringify(printState));
     }
 
     // 6. Console errors, page errors & local HTTP errors
