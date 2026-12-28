@@ -1,0 +1,40 @@
+# Adam Nguyen
+
+> M.S. Computer Science student at the University of Maryland (expected May 2028) and Incoming AI Agentic/ML System Co-op at AMD on AMD Hyperloom (Jan to Aug 2027, San Jose, CA), after completing a B.S. in Computer Science at Virginia Tech (Summa Cum Laude).
+
+Focus areas: sandboxed coding-agent environments, LLM serving and post-training/RL infrastructure (vLLM, PyTorch, FSDP, SFT/DPO, Ray/Slurm, MCP), and verifiable ML evaluation. Co-author of Curation-Bench (EMNLP 2026), Retracing the Past (EMNLP 2025), and Amazon Nova AI Challenge proceedings (Trusted AI 2025); open-source maintainer of PageGround.
+
+## Core Pages
+
+- [Home / About & Publications](https://adamtrnguyen.github.io/index.md): Bio, 3 peer-reviewed publications with canonical links and BibTeX, and recent news.
+- [Projects](https://adamtrnguyen.github.io/projects.md): PageGround, Curation-Bench (EMNLP 2026), Amazon Nova AI Challenge: Inference and Post-Training Infrastructure (2025), Slurp, omni-rag.
+- [Library](https://adamtrnguyen.github.io/library.md): Desk References, Papers That Changed How I Debug, Antilibrary and Active Queue with exact chapter and page coordinates.
+- [Notes](https://adamtrnguyen.github.io/notes.md): Lab notebook index covering Deep Dives and Lab TILs.
+- [Curriculum Vitae](https://adamtrnguyen.github.io/cv.md): Full education, experience, publications, projects, awards, and skills (redacted PDF at https://adamtrnguyen.github.io/assets/pdf/Adam_Nguyen_Resume.pdf).
+
+## Notes
+
+- [Why Benchmark Deltas Lie: Scorer Bugs vs. Model Gains](https://adamtrnguyen.github.io/notes/eval-forensics.md): Deep Dive on locking down frozen harnesses, deterministic verifiers, and corpus leakage checks across Curation-Bench, Retracing the Past, and PageGround.
+- [Page-Grounded Retrieval Over Technical Textbooks](https://adamtrnguyen.github.io/notes/pageground-citations.md): Deep Dive on keeping physical PDF page coordinates intact across hybrid retrieval, cross-encoder reranking, and tiered write-through RL in PageGround.
+- [Keeping uv Environments Clean Across Ray-over-Slurm Workers](https://adamtrnguyen.github.io/notes/ray-over-slurm-uv-til.md): Lab TIL on separating a shared cluster worker uv environment from per-project research lockfiles when scaling multi-GPU agent sweeps on ARC.
+- [Sanity-Checking vLLM Batching and Seed Drift on H100 Evals](https://adamtrnguyen.github.io/notes/vllm-eval-determinism-til.md): Lab TIL on separating batch-size variance from real checkpoint gains across AWS p5 H100 vLLM serving and FSDP SFT/DPO pipelines.
+
+## Publications
+
+- [Can Generalist Agents Automate Data Curation?](https://aclanthology.org/2026.emnlp-main.815/): EMNLP 2026 (arXiv: https://arxiv.org/abs/2606.04261, Code: https://github.com/feiyang-k/curation-bench).
+- [Retracing the Past: LLMs Emit Training Data When They Get Lost](https://aclanthology.org/2025.emnlp-main.1789/): EMNLP 2025 (arXiv: https://arxiv.org/abs/2511.05518).
+- [Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation](https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation): Trusted AI Proceedings 2025.
+
+## Optional
+
+- [Full Single-File Site Context (llms-full.txt)](https://adamtrnguyen.github.io/llms-full.txt): Combined bio, publications, projects, CV, library, and notes in one text file.
+- [Now & Colophon](https://adamtrnguyen.github.io/colophon.md): Current focus in College Park, Flexoki palette notes, and keyboard shortcuts.
+- [Atom Feed](https://adamtrnguyen.github.io/feed.xml): Machine-readable Atom 1.0 feed for Notes.
+- [PageGround (Apache-2.0)](https://github.com/adamtrnguyen/pageground): Open-source page-grounded agentic RAG benchmarks and tiered write-through OpenEnv RL.
+- [GitHub](https://github.com/adamtrnguyen): Public code and open-source artifacts.
+- [Google Scholar](https://scholar.google.com/citations?user=YHndY6MAAAAJ): Publication and citation profile.
+- [Hugging Face](https://huggingface.co/adamtrnguyen): Open models and datasets.
+- [X](https://x.com/adamtrnguyen): Research and engineering updates.
+- [LinkedIn](https://www.linkedin.com/in/adamtrnguyen): Background and career timeline.
+- [UMD CS Directory](https://www.cs.umd.edu/people/adamnguy): Official University of Maryland Department of Computer Science profile.
+- Email: mailto:adamtruongnguyen@gmail.com

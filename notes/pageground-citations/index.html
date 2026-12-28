@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-site-root="/">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page-Grounded Retrieval Over Technical Textbooks | Adam Nguyen</title>
+  <meta name="author" content="Adam Nguyen">
+  <meta name="description" content="Deep Dive on keeping physical PDF page coordinates intact across hybrid retrieval, cross-encoder reranking, and tiered write-through RL in PageGround.">
+  <link rel="canonical" href="https://adamtrnguyen.github.io/notes/pageground-citations/">
+  
+
+  <meta property="og:site_name" content="Adam Nguyen">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Page-Grounded Retrieval Over Technical Textbooks | Adam Nguyen">
+  <meta property="og:url" content="https://adamtrnguyen.github.io/notes/pageground-citations/">
+  <meta property="og:description" content="Deep Dive on keeping physical PDF page coordinates intact across hybrid retrieval, cross-encoder reranking, and tiered write-through RL in PageGround.">
+  <meta property="og:image" content="https://adamtrnguyen.github.io/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Adam Nguyen — M.S. CS at UMD and Incoming AI Agentic/ML System Co-op at AMD on Hyperloom">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Page-Grounded Retrieval Over Technical Textbooks | Adam Nguyen">
+  <meta name="twitter:description" content="Deep Dive on keeping physical PDF page coordinates intact across hybrid retrieval, cross-encoder reranking, and tiered write-through RL in PageGround.">
+  <meta name="twitter:image" content="https://adamtrnguyen.github.io/assets/img/og-card.png">
+  <meta name="twitter:image:alt" content="Adam Nguyen — M.S. CS at UMD and Incoming AI Agentic/ML System Co-op at AMD on Hyperloom">
+  
+  <meta name="twitter:site" content="@adamtrnguyen">
+  <meta name="twitter:creator" content="@adamtrnguyen">
+  
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B6A63'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23FFFCF0'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("a5-flexoki-theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="alternate" type="text/markdown" href="/notes/pageground-citations.md">
+  <link rel="alternate" type="application/atom+xml" title="Adam Nguyen — Notes" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <script type="application/ld+json">
+  
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Page-Grounded Retrieval Over Technical Textbooks",
+    "description": "Deep Dive on keeping physical PDF page coordinates intact across hybrid retrieval, cross-encoder reranking, and tiered write-through RL in PageGround.",
+    "image": "https://adamtrnguyen.github.io/assets/img/og-card.png",
+    "datePublished": "2026-10-15T00:00:00+00:00",
+    "dateModified": "2026-10-15T00:00:00+00:00",
+    "url": "https://adamtrnguyen.github.io/notes/pageground-citations/",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://adamtrnguyen.github.io/notes/pageground-citations/"
+    },
+    "author": {
+      "@type": "Person",
+      "@id": "https://adamtrnguyen.github.io/#person",
+      "name": "Adam Nguyen",
+      "url": "https://adamtrnguyen.github.io/",
+      "sameAs": ["https://github.com/adamtrnguyen","https://scholar.google.com/citations?user=YHndY6MAAAAJ","https://huggingface.co/adamtrnguyen","https://x.com/adamtrnguyen","https://www.linkedin.com/in/adamtrnguyen","https://www.cs.umd.edu/people/adamnguy"]
+    }
+  }
+  
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+  <a class="site-name" href="/">Adam Nguyen</a>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/library/">Library</a></li>
+      <li><a href="/notes/">Notes</a></li>
+      <li><a href="/cv/">CV</a></li>
+    </ul>
+    <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark lamp theme" title="Switch to dark lamp theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+    <button type="button" class="icon-btn nav-mobile-btn" id="nav-mobile-btn" aria-controls="nav-links" aria-expanded="false" aria-label="Toggle navigation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+  </nav>
+</header>
+
+
+  <main class="page">
+    <article class="note-article">
+  <header class="page-intro">
+    <p class="note-back"><a href="/notes/">← Notes</a></p>
+    <h1 class="page-title" id="page-title">Page-Grounded Retrieval Over Technical Textbooks</h1>
+    
+      <p class="repro-stamp"><time datetime="2026-10-15">2026-10-15</time>; Starter note; kind: Deep Dive; harness: Inspect AI + OpenEnv; verifier: quote-shingle; status: draft template</p>
+    
+  </header>
+
+  <div class="page-section note-content">
+    <h2 id="keep-the-physical-page-coordinate-attached">Keep the physical page coordinate attached</h2>
+
+<p>Standard RAG pipelines split PDFs into fixed token windows and throw away physical page numbers along the way. Once a chunk loses its page coordinate, neither a reader nor an automated verifier can open the source page to check whether a model paraphrased faithfully or hallucinated a bound.<span class="sidenote-wrap"><button type="button" class="sidenote-toggle" aria-expanded="false" aria-controls="sn-1" aria-label="Toggle sidenote 1"><sup class="sidenote-num">1</sup></button><span class="sidenote" id="sn-1" role="note" data-sidenote-num="1"><span class="sidenote-label">1.</span> This same provenance habit drives the chapter and page coordinates listed on the Library shelf.</span></span> In <a class="cite-ref" href="https://github.com/adamtrnguyen/pageground" target="_blank" rel="noopener noreferrer" data-cite-title="PageGround Workspace (pageground-core, pageground-bench, pageground-env)" data-cite-loc="Apache-2.0, GitHub" data-cite-excerpt="Five Inspect AI suites over SPDX-allowlisted long documents with deterministic (document_id, pdf_page) quote-shingle checks." data-cite-kind="Open-source repo, GitHub">PageGround</a>, every task (<code class="language-plaintext highlighter-rouge">abstention</code>, <code class="language-plaintext highlighter-rouge">coverage</code>, <code class="language-plaintext highlighter-rouge">factcheck</code>, <code class="language-plaintext highlighter-rouge">section</code>, and <code class="language-plaintext highlighter-rouge">syntopical</code>) requires answers backed by verifiable <code class="language-plaintext highlighter-rouge">(document_id, pdf_page)</code> spans guarded by a fail-closed SPDX license allowlist.</p>
+
+<p>Earlier work on <a class="cite-ref" href="/projects/#omni-rag" data-cite-title="omni-rag Local FastMCP Retrieval Server" data-cite-loc="Projects, 1,600+ personal texts" data-cite-excerpt="Fuses BAAI/bge-m3 LanceDB dense vectors with BM25 via reciprocal-rank fusion and BAAI/bge-reranker-v2-m3 reranking." data-cite-kind="System note, Projects">omni-rag</a> over 1,600+ textbooks, papers, notes, and lecture captions confirmed that hybrid recall matters most on dense technical notation: dense embeddings recover conceptual paraphrases while BM25 catches exact symbols, theorem names, and flag strings before a cross-encoder reranks the fused shortlist.</p>
+
+<h2 id="tiered-write-through-search-as-an-rl-environment">Tiered write-through search as an RL environment</h2>
+
+<p>In <code class="language-plaintext highlighter-rouge">pageground-env</code>, retrieval is modeled as a containerized OpenEnv FastAPI environment with write-through search tiers and decoupled GDPO reward channels for <code class="language-plaintext highlighter-rouge">verl</code> and <code class="language-plaintext highlighter-rouge">TRL</code>, paired with <a class="cite-ref" href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener noreferrer" data-cite-title="Your AI Product Needs Evals (Evals FAQ)" data-cite-loc="Error analysis, 2024" data-cite-excerpt="Inspect raw failures and prefer deterministic domain checks before layering learned judges." data-cite-kind="Guide, Hamel Husain">deterministic verification checks</a> and serving-adjusted Pareto frontier tracking.<span class="sidenote-wrap"><button type="button" class="sidenote-toggle" aria-expanded="false" aria-controls="sn-2" aria-label="Toggle sidenote 2"><sup class="sidenote-num">2</sup></button><span class="sidenote" id="sn-2" role="note" data-sidenote-num="2"><span class="sidenote-label">2.</span> Separating local T0 lookups from shared T1 cache hits and T2/T3 web fetches lets policies learn latency-cost trade-offs explicitly.</span></span></p>
+
+<figure>
+  <svg class="inline-figure" viewBox="0 0 620 132" role="img" aria-label="PageGround tiered write-through retrieval pipeline: T0 local index to T1 shared cache to T2 and T3 web tiers feeding quote-shingle verifier">
+    <title>PageGround tiered write-through retrieval pipeline</title>
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <rect x="8" y="28" width="122" height="58" rx="4"></rect>
+      <rect x="166" y="28" width="122" height="58" rx="4"></rect>
+      <rect x="324" y="28" width="122" height="58" rx="4"></rect>
+      <rect x="482" y="28" width="130" height="58" rx="4"></rect>
+      <line x1="130" y1="57" x2="166" y2="57"></line>
+      <line x1="288" y1="57" x2="324" y2="57"></line>
+      <line x1="446" y1="57" x2="482" y2="57"></line>
+      <polyline points="159,53 166,57 159,61"></polyline>
+      <polyline points="317,53 324,57 317,61"></polyline>
+      <polyline points="475,53 482,57 475,61"></polyline>
+    </g>
+    <g fill="currentColor" font-family="var(--font-mono)" font-size="11" text-anchor="middle">
+      <text x="69" y="53">T0 Local Index</text>
+      <text x="69" y="70">BM25 + dense</text>
+      <text x="227" y="53">T1 Web Cache</text>
+      <text x="227" y="70">write-through</text>
+      <text x="385" y="53">T2 / T3 Web</text>
+      <text x="385" y="70">fallback tiers</text>
+      <text x="547" y="53">Verifier</text>
+      <text x="547" y="70">(doc_id, page)</text>
+    </g>
+  </svg>
+  <figcaption>Write-through search tiers in <code>pageground-env</code> flowing into deterministic quote-shingle provenance checks.</figcaption>
+</figure>
+
+<h2 id="what-failed-first">What failed first</h2>
+
+<p>Two early habits broke down immediately on long textbooks. First, relying on dense vectors alone routinely surfaced topically related prose while missing the exact page defining a symbol or lemma. Second, eyeballing retrieved snippets during development created confirmation bias: every new index looked better on cherry-picked queries until I added a blind passage-grading harness in omni-rag and deterministic quote-shingle checks in PageGround to score retrieval configurations without seeing which retriever produced each passage.</p>
+
+  </div>
+</article>
+
+  </main>
+
+  
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-social" aria-label="Social and academic links">
+    
+      <a href="https://github.com/adamtrnguyen" target="_blank" rel="noopener noreferrer">GitHub</a>
+    
+    
+      <a href="https://scholar.google.com/citations?user=YHndY6MAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+    
+    
+      <a href="https://huggingface.co/adamtrnguyen" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+    
+    
+      <a href="https://x.com/adamtrnguyen" target="_blank" rel="noopener noreferrer">X</a>
+    
+    
+      <a href="https://www.linkedin.com/in/adamtrnguyen" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    
+    
+      <a href="mailto:adamtruongnguyen@gmail.com">Email</a>
+    
+    <a href="/colophon/">Colophon</a>
+  </div>
+  <div class="footer-meta">
+    <span>&copy; 2026 Adam Nguyen</span>
+    <div class="footer-colophon-links">
+      <a href="/assets/pdf/Adam_Nguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/notes/pageground-citations.md" data-copy-md>.md</a>
+      
+        <a href="/colophon/#now">Now</a>
+      
+    </div>
+  </div>
+</footer>
+
+
+  
+  <script type="application/json" id="site-search-index">
+[
+  {"group":"Rooms","title":"Home","sub":"Bio, publications, and news","url":"/","hint":"g h","keywords":"home index bio about publications news"},
+  {"group":"Rooms","title":"Projects","sub":"Systems, serving, and evaluation work","url":"/projects/","hint":"g p","keywords":"projects pageground hyperloom curation-bench nova slurp omni-rag systems serving"},
+  {"group":"Rooms","title":"Library","sub":"Desk references, papers, and antilibrary","url":"/library/","hint":"g l","keywords":"library books reading shelf antilibrary desk references"},
+  {"group":"Rooms","title":"Notes","sub":"Deep dives and lab TILs","url":"/notes/","hint":"g n","keywords":"notes writing essays til lab notebook"},
+  {"group":"Rooms","title":"CV","sub":"Curriculum vitae","url":"/cv/","hint":"g c","keywords":"cv resume curriculum vitae experience education awards skills"},
+  {"group":"Rooms","title":"Colophon","sub":"Now, typography, and shortcuts","url":"/colophon/","hint":"","keywords":"colophon now flexoki llms feed shortcuts"},{"group":"Notes","title":"Why Benchmark Deltas Lie: Scorer Bugs vs. Model Gains","sub":"Deep Dive on locking down frozen harnesses, deterministic verifiers, and corpus leakage checks across Curation-Bench, Retracing the Past, and PageGround.","url":"/notes/eval-forensics/","hint":"","keywords":"deep-dive Why Benchmark Deltas Lie: Scorer Bugs vs. Model Gains Deep Dive on locking down frozen harnesses, deterministic verifiers, and corpus leakage checks across Curation-Bench, Retracing the Past, and PageGround."},{"group":"Notes","title":"Page-Grounded Retrieval Over Technical Textbooks","sub":"Deep Dive on keeping physical PDF page coordinates intact across hybrid retrieval, cross-encoder reranking, and tiered write-through RL in PageGround.","url":"/notes/pageground-citations/","hint":"","keywords":"deep-dive Page-Grounded Retrieval Over Technical Textbooks Deep Dive on keeping physical PDF page coordinates intact across hybrid retrieval, cross-encoder reranking, and tiered write-through RL in PageGround."},{"group":"Notes","title":"Keeping uv Environments Clean Across Ray-over-Slurm Workers","sub":"Lab TIL on separating a shared cluster worker uv environment from per-project research lockfiles when scaling multi-GPU agent sweeps on ARC.","url":"/notes/ray-over-slurm-uv-til/","hint":"","keywords":"til Keeping uv Environments Clean Across Ray-over-Slurm Workers Lab TIL on separating a shared cluster worker uv environment from per-project research lockfiles when scaling multi-GPU agent sweeps on ARC."},{"group":"Notes","title":"Sanity-Checking vLLM Batching and Seed Drift on H100 Evals","sub":"Lab TIL on separating batch-size variance from real checkpoint gains across AWS p5 H100 vLLM serving and FSDP SFT/DPO pipelines.","url":"/notes/vllm-eval-determinism-til/","hint":"","keywords":"til Sanity-Checking vLLM Batching and Seed Drift on H100 Evals Lab TIL on separating batch-size variance from real checkpoint gains across AWS p5 H100 vLLM serving and FSDP SFT/DPO pipelines."},{"group":"Publications","title":"Curation-Bench","sub":"EMNLP 2026","url":"/#kang2026curation","hint":"","keywords":"Can Generalist Agents Automate Data Curation? EMNLP 2026 2026"},{"group":"Publications","title":"Retracing the Past","sub":"EMNLP 2025","url":"/#ko2025retracing","hint":"","keywords":"Retracing the Past: LLMs Emit Training Data When They Get Lost EMNLP 2025 2025"},{"group":"Publications","title":"Amazon Nova AI Challenge","sub":"Trusted AI Proceedings 2025","url":"/#zeng2025data","hint":"","keywords":"Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation Trusted AI Proceedings 2025 2025"},{"group":"Projects","title":"PageGround","sub":"Open source (Apache-2.0): page-grounded agentic RAG benchmarks and tiered write-through OpenEnv RL","url":"/projects/#pageground","hint":"","keywords":"PageGround Python, Inspect AI, OpenEnv, FastAPI, Docker benchmarks"},{"group":"Projects","title":"Curation-Bench (EMNLP 2026)","sub":"Published at EMNLP 2026: agentic data curation benchmark","url":"/projects/#curation-bench","hint":"","keywords":"Curation-Bench (EMNLP 2026) Docker, Ray, Python, AutoGen benchmarks"},{"group":"Projects","title":"Amazon Nova AI Challenge: Inference and Post-Training Infrastructure (2025)","sub":"Proceedings of Trusted AI 2025: AWS p5 and vLLM serving plus iterative SFT/DPO pipeline","url":"/projects/#nova-challenge","hint":"","keywords":"Amazon Nova AI Challenge: Inference and Post-Training Infrastructure (2025) vLLM, AWS p5/H100, FSDP, EFS, Bedrock serving"},{"group":"Projects","title":"Slurp","sub":"Internal lab tooling: distributed cluster visibility and Ray-over-Slurm execution layer","url":"/projects/#slurp","hint":"","keywords":"Slurp Python, Textual, Ray, Slurm, uv systems"},{"group":"Projects","title":"omni-rag","sub":"Personal local MCP server: provenance-preserving retrieval server for coding agents","url":"/projects/#omni-rag","hint":"","keywords":"omni-rag Python, LanceDB, BM25, BGE-M3, Cross-Encoder, FastMCP systems"},{"group":"Library","title":"Designing Data-Intensive Applications","sub":"Martin Kleppmann (2017) (ch. 9, pp. 342-348)","url":"/library/#shelf-desk","hint":"","keywords":"Designing Data-Intensive Applications Martin Kleppmann (2017) Desk References"},{"group":"Library","title":"Reinforcement Learning: An Introduction","sub":"Richard S. Sutton and Andrew G. Barto (2nd ed.) (ch. 13, pp. 321-334)","url":"/library/#shelf-desk","hint":"","keywords":"Reinforcement Learning: An Introduction Richard S. Sutton and Andrew G. Barto (2nd ed.) Desk References"},{"group":"Library","title":"The Visual Display of Quantitative Information","sub":"Edward R. Tufte (2nd ed.) (ch. 4, pp. 91-105)","url":"/library/#shelf-desk","hint":"","keywords":"The Visual Display of Quantitative Information Edward R. Tufte (2nd ed.) Desk References"},{"group":"Library","title":"Modal GPU Glossary","sub":"Modal (device hardware, memory hierarchy)","url":"/library/#shelf-desk","hint":"","keywords":"Modal GPU Glossary Modal Desk References"},{"group":"Library","title":"Operating Systems: Three Easy Pieces","sub":"Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau (ch. 18-22, paging)","url":"/library/#shelf-desk","hint":"","keywords":"Operating Systems: Three Easy Pieces Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau Desk References"},{"group":"Library","title":"Efficient Memory Management for LLM Serving with PagedAttention","sub":"Kwon et al. (SOSP 2023) (§4.2, p. 6)","url":"/library/#shelf-debug","hint":"","keywords":"Efficient Memory Management for LLM Serving with PagedAttention Kwon et al. (SOSP 2023) Papers That Changed How I Debug"},{"group":"Library","title":"A Recipe for Training Neural Networks","sub":"Andrej Karpathy (2019) (steps 1-3, data and baselines)","url":"/library/#shelf-debug","hint":"","keywords":"A Recipe for Training Neural Networks Andrej Karpathy (2019) Papers That Changed How I Debug"},{"group":"Library","title":"Defeating Nondeterminism in LLM Inference","sub":"Horace He, Thinking Machines (2025) (batch invariance, reduction order)","url":"/library/#shelf-debug","hint":"","keywords":"Defeating Nondeterminism in LLM Inference Horace He, Thinking Machines (2025) Papers That Changed How I Debug"},{"group":"Library","title":"Demystifying Evals for AI Agents and Quantifying Infrastructure Noise","sub":"Anthropic Engineering (2025) (pass@k vs pass^k, infra variance)","url":"/library/#shelf-debug","hint":"","keywords":"Demystifying Evals for AI Agents and Quantifying Infrastructure Noise Anthropic Engineering (2025) Papers That Changed How I Debug"},{"group":"Library","title":"Your AI Product Needs Evals (Evals FAQ)","sub":"Hamel Husain (2024) (error analysis before judges)","url":"/library/#shelf-debug","hint":"","keywords":"Your AI Product Needs Evals (Evals FAQ) Hamel Husain (2024) Papers That Changed How I Debug"},{"group":"Library","title":"The Structure of Scientific Revolutions","sub":"Thomas S. Kuhn (1962) (ch. 6, pp. 52-65)","url":"/library/#shelf-antilibrary","hint":"","keywords":"The Structure of Scientific Revolutions Thomas S. Kuhn (1962) Antilibrary and Active Queue"},{"group":"Library","title":"Direct Preference Optimization: Your LM is Secretly a Reward Model","sub":"Rafailov et al. (NeurIPS 2023) (§4, eq. 7, p. 5)","url":"/library/#shelf-antilibrary","hint":"","keywords":"Direct Preference Optimization: Your LM is Secretly a Reward Model Rafailov et al. (NeurIPS 2023) Antilibrary and Active Queue"},{"group":"Library","title":"DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL","sub":"DeepSeek-AI (2025) (§2.2, p. 5)","url":"/library/#shelf-antilibrary","hint":"","keywords":"DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL DeepSeek-AI (2025) Antilibrary and Active Queue"},{"group":"Library","title":"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?","sub":"Jimenez et al. (ICLR 2024) (§3, pp. 4-6)","url":"/library/#shelf-antilibrary","hint":"","keywords":"SWE-bench: Can Language Models Resolve Real-World GitHub Issues? Jimenez et al. (ICLR 2024) Antilibrary and Active Queue"}]
+  </script>
+
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/palette.js" defer></script>
+  <script type="module" src="/assets/js/m2/index.js"></script>
+</body>
+</html>

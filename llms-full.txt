@@ -1,0 +1,289 @@
+# Adam Nguyen — Full Site Context
+
+> M.S. Computer Science student at the University of Maryland (expected May 2028) and Incoming AI Agentic/ML System Co-op at AMD on AMD Hyperloom (Jan to Aug 2027, San Jose, CA), after completing a B.S. in Computer Science at Virginia Tech (Summa Cum Laude).
+
+Canonical URL: https://adamtrnguyen.github.io/
+Index: https://adamtrnguyen.github.io/llms.txt
+Atom feed: https://adamtrnguyen.github.io/feed.xml
+Redacted Resume PDF: https://adamtrnguyen.github.io/assets/pdf/Adam_Nguyen_Resume.pdf
+Email: adamtruongnguyen@gmail.com
+Profiles: https://github.com/adamtrnguyen | https://scholar.google.com/citations?user=YHndY6MAAAAJ | https://huggingface.co/adamtrnguyen | https://x.com/adamtrnguyen | https://www.linkedin.com/in/adamtrnguyen
+
+## Bio
+
+I am an M.S. Computer Science student at the University of Maryland (expected May 2028) and an Incoming AI Agentic/ML System Co-op at AMD on AMD Hyperloom (https://github.com/AMD-AGI/Hyperloom, Jan to Aug 2027, San Jose, CA), after completing my B.S. in Computer Science at Virginia Tech.
+
+I build the systems and evaluation harnesses around frontier models: sandboxed coding-agent environments, LLM serving and post-training/RL infrastructure (vLLM, PyTorch, FSDP, SFT/DPO, Ray/Slurm, MCP), and verifiable benchmarks that separate real capability gains from measurement bugs. In open source, I maintain PageGround (https://github.com/adamtrnguyen/pageground) and publish code and artifacts on GitHub and Hugging Face.
+
+Previously, I conducted research at Virginia Tech's ReDS Lab (https://reds-lab.github.io/) with Prof. Ruoxi Jia (https://ruoxijia.net/), co-authoring Curation-Bench (EMNLP 2026) and Retracing the Past (EMNLP 2025). On Virginia Tech's HokieTokie team in the Amazon Nova AI Challenge, I built AWS p5 and vLLM serving infrastructure and 8B SFT/DPO training pipelines for secure code generation, published in the challenge proceedings.
+
+## Publications
+
+### Can Generalist Agents Automate Data Curation?
+- Venue: EMNLP 2026
+- Authors: Feiyang Kang, Hanze Li, Adam Nguyen, Mahavir Dabas, Jiaqi W. Ma, Frederic Sala, Dawn Song, Ruoxi Jia
+- URL: https://aclanthology.org/2026.emnlp-main.815/
+- PDF: https://aclanthology.org/2026.emnlp-main.815.pdf
+- arXiv: https://arxiv.org/abs/2606.04261
+- Code: https://github.com/feiyang-k/curation-bench
+- Website: https://feiyang-k.github.io/curation-bench/
+- Abstract: Curation-Bench: an agentic data-curation benchmark where LLM coding agents iteratively propose data-selection policies, fine-tune models, and revise against fixed training and evaluation feedback across 8 vision-language benchmarks.
+
+### Retracing the Past: LLMs Emit Training Data When They Get Lost
+- Venue: EMNLP 2025
+- Authors: Myeongseob Ko, Nikhil Reddy Billa, Adam Nguyen, Charles Fleming, Ming Jin, Ruoxi Jia
+- URL: https://aclanthology.org/2025.emnlp-main.1789/
+- PDF: https://aclanthology.org/2025.emnlp-main.1789.pdf
+- arXiv: https://arxiv.org/abs/2511.05518
+- Abstract: Investigates how prompting and mismatched fine-tuning affect whether LLMs emit memorized training data, introducing Confusion-Inducing Attacks (CIA) and verifying leakage against open pretraining corpora.
+
+### Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation
+- Venue: Trusted AI Proceedings 2025
+- Authors: Yi Zeng, Mahavir Dabas, Tran Huynh, Nikhil Reddy, Adam Nguyen, Sanchit Kabra, Ruoxi Jia
+- URL: https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation
+- Abstract: Iterative synthetic instruction tuning (SFT + DPO) and two-expert sequential model fusion for secure code generation and refusal of malicious requests on an internal 8B code model.
+
+
+## Projects
+
+### PageGround
+- Type: Open source (Apache-2.0): page-grounded agentic RAG benchmarks and tiered write-through OpenEnv RL
+- Summary: Open-source workspace (`pageground-core`, `pageground-bench`, `pageground-env`) implementing five native Inspect AI `@task` suites (`abstention`, `coverage`, `factcheck`, `section`, `syntopical`) over SPDX-allowlisted long documents with deterministic `(document_id, pdf_page)` quote-shingle verification, a containerized OpenEnv FastAPI environment modeling tiered write-through search (`T0` local index, `T1` shared web cache, `T2`/`T3` web tiers) with decoupled GDPO reward channels for `verl` and `TRL`, and reliability and calibration statistics (Wilson CIs, Clopper-Pearson `U95`, `pass@1` vs. `pass^k`, exact McNemar, paired bootstrap deltas, `AUROC`, `ECE`, `Brier`, and 2D serving-adjusted Pareto frontier extraction).
+- Stack: Python, Inspect AI, OpenEnv, FastAPI, Docker
+- GitHub: https://github.com/adamtrnguyen/pageground
+
+### Curation-Bench (EMNLP 2026)
+- Type: Published at EMNLP 2026: agentic data curation benchmark
+- Summary: Evaluates whether generalist coding agents can iteratively curate training data under fixed training and evaluation harnesses across 8 vision-language benchmarks. Co-developed the Docker agent loop and data-access environment, scaled multi-GPU agent runs across Virginia Tech's HPC cluster with Ray (one GPU per agent), and built and analyzed custom agent harness baselines (including AutoGen) via transcript failure reviews before retiring them on advisor guidance.
+- Stack: Docker, Ray, Python, AutoGen
+- ACL Anthology: https://aclanthology.org/2026.emnlp-main.815/
+- Project page: https://feiyang-k.github.io/curation-bench/
+- Code: https://github.com/feiyang-k/curation-bench
+
+### Amazon Nova AI Challenge: Inference and Post-Training Infrastructure (2025)
+- Type: Proceedings of Trusted AI 2025: AWS p5 and vLLM serving plus iterative SFT/DPO pipeline
+- Summary: Evaluated the supplied Trainium setup and recommended moving to AWS p5 (H100) nodes with an Amazon EFS shared home for the HokieTokie team's internal 8B code model. Configured FSDP across 4x H100s for SFT and 8x H100s for DPO, curated adversarial multi-turn Python-vulnerability training data with Claude 3.7 Sonnet, served vLLM inference in Docker behind AWS Lambda (later migrated to S3 and Bedrock), cut model deployment 8x (2 hours to 15 minutes) via AWS Bedrock, and cut evaluation runtime 6x (2 hours to 20 minutes) via concurrency and async.
+- Stack: vLLM, AWS p5/H100, FSDP, EFS, Bedrock
+- Proceedings: https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation
+
+### Slurp
+- Type: Internal lab tooling: distributed cluster visibility and Ray-over-Slurm execution layer
+- Summary: Built a Slurm queue TUI and Ray-over-Slurm unified execution layer when 10 students shared 12 local lab GPUs while the lab was not using Virginia Tech's ARC cluster. Exposes Slurm queue state and node demand, claims freed GPUs and launches Ray workers in a shared `uv` environment decoupled from per-project environments, scaled fine-tuning experiments from about one run to 30 to 90+ SFT trials per meeting (up to 241 concurrent Ray tasks across 27 GPUs), and shared the tool with labmates.
+- Stack: Python, Textual, Ray, Slurm, uv
+
+### omni-rag
+- Type: Personal local MCP server: provenance-preserving retrieval server for coding agents
+- Summary: Built a local FastMCP retrieval server over 1,600+ personal textbooks, papers, notes, and lecture captions so coding agents can search and read passages with exact book/page or section/timestamp coordinates. Fuses `BAAI/bge-m3` dense vector search in LanceDB with BM25 lexical search via reciprocal-rank fusion and `BAAI/bge-reranker-v2-m3` cross-encoder reranking, alongside a blind passage-grading evaluation harness.
+- Stack: Python, LanceDB, BM25, BGE-M3, Cross-Encoder, FastMCP
+
+
+## News
+
+- Nov 13, 2026: Joining AMD as an Incoming AI Agentic/ML System Co-op on [AMD Hyperloom](https://github.com/AMD-AGI/Hyperloom) (Jan to Aug 2027, San Jose, CA).
+- Aug 26, 2026: Paper [*Can Generalist Agents Automate Data Curation?*](https://aclanthology.org/2026.emnlp-main.815/) (Curation-Bench) accepted at EMNLP 2026 Main Conference.
+- Jun 1, 2026: Preprint *Can Generalist Agents Automate Data Curation?* (Curation-Bench) released on [arXiv](https://arxiv.org/abs/2606.04261).
+- May 15, 2026: Graduated from Virginia Tech with a B.S. in Computer Science (Summa Cum Laude).
+- Apr 15, 2026: Heading to the [University of Maryland](https://www.cs.umd.edu/) for an M.S. in Computer Science (Fall 2026), focusing on agentic AI and multi-agent systems.
+- Sep 1, 2025: Paper [*Retracing the Past: LLMs Emit Training Data When They Get Lost*](https://aclanthology.org/2025.emnlp-main.1789/) accepted at EMNLP 2025 Main Conference.
+- Aug 1, 2025: *Data is All You Need (Almost): Iterative Synthetic Instruction Tuning for Secure Code Generation* published in the [1st Proceedings of the Amazon Nova AI Challenge](https://www.amazon.science/nova-ai-challenge/proceedings/data-is-all-you-need-almost-iterative-synthetic-instruction-tuning-for-secure-code-generation) (Trusted AI 2025).
+- Jun 1, 2025: Wrapped up the Amazon Nova AI Challenge with Virginia Tech's HokieTokie team, after 8 months collaborating with Amazon AGI Science.
+
+
+## Experience & Education (CV)
+
+### Incoming AI Agentic/ML System Co-op — Advanced Micro Devices (AMD) (Jan 2027 to Aug 2027, San Jose, CA)
+- Research engineering multi-agent systems for AMD Hyperloom.
+
+### Research Assistant — Responsible Data Science Lab, Virginia Tech (2023-10 to 2026-06, Blacksburg, VA)
+Advisor: Prof. Ruoxi Jia. Contributed across 6 ML and LLM research projects, 3 resulting in papers, spanning HPC training infrastructure, agentic data curation, data selection, and LLM memorization and safety.
+- Curation-Bench (EMNLP 2026): co-developed the Docker agent loop and data-access environment for a setup where only the agent’s data choices change and training and evaluation stay fixed.
+- Scaled multi-GPU agent runs across Virginia Tech’s HPC cluster with Ray, one GPU per agent, to produce the paper’s empirical evaluations.
+- Built custom agent harnesses including AutoGen, then retired them on advisor guidance to test whether existing generalist agents could curate data.
+- Retracing the Past (EMNLP 2025): reproduced the repeat-word extraction attack on Llama 2 70B across its vocabulary, tracking next-token probabilities as repetition broke.
+- Fine-tuned aligned LLMs with LoRA on 1,998 questions paired with unrelated answers to counteract alignment blocking training-data emission.
+- Built a C++ suffix-array pipeline to download, tokenize, and index RedPajama for memorized-text search, then switched to Infini-gram’s hosted index.
+
+### Team Research Engineer — Amazon Nova AI Challenge (HokieTokie Team) (2024-11 to 2025-06, Seattle, WA — collaboration with Amazon AGI; Prof. Ruoxi Jia, VT PI)
+- Configured EC2 p5 H100 environments with shared EFS storage and FSDP (4× H100 SFT, 8× H100 DPO), managing training runs on the team’s internal 8B code model across versions.
+- Curated adversarial multi-turn training data with Claude 3.7 Sonnet for the team’s 45,239-example Python-vulnerability set for 8B SFT and DPO runs.
+- Built the team’s AWS Lambda handler fronting vLLM in Docker on EC2 p5 H100s, then migrated deployment to Amazon S3 and Amazon Bedrock.
+- Cut evaluation runtime 6× (2 hours to 20 minutes) via concurrency and async; built an AWS Bedrock deployment pipeline cutting model deployment 8× (2 hours to 15 minutes).
+
+### Software Engineering Intern — Raytheon Technologies (2024-05 to 2024-08, Richardson, TX)
+VT & Raytheon Fellowship (1 of 20 selected).
+- Built Ansible and Bash automation to unify backups across 10+ servers, working on a 10-developer agile team.
+
+
+- M.S. in Computer Science, University of Maryland, College Park (2026-08 to 2028-05): Focus: Agentic AI & Multi-Agent Systems.
+- B.S. in Computer Science, Virginia Tech (2022-08 to 2026-05): Summa Cum Laude (GPA 3.90 / 4.00).; Barry Goldwater Scholarship Nominee (2025).; Raytheon Fellowship (1 of 20 selected).; Tyson Family Foundation Scholarship.
+
+
+### Awards
+- Barry Goldwater Scholarship Nominee (2025, Virginia Tech): Institutional nominee for the Barry Goldwater Scholarship, the premier undergraduate scholarship in the natural sciences, mathematics, and engineering in the United States.
+- Raytheon Fellowship (2024, Virginia Tech & Raytheon Technologies): 1 of 20 students selected for the competitive industry-academic fellowship combining systems and cybersecurity coursework with a Raytheon summer internship.
+- Tyson Family Foundation Scholarship (2022, Tyson Family Foundation): Merit scholarship awarded for undergraduate study at Virginia Tech.
+
+
+### Skills
+- ML & LLM Infrastructure: PyTorch, FSDP, SFT, DPO, pretraining, vLLM, HuggingFace Transformers & Datasets, MCP tool servers, LanceDB, BM25 & cross-encoder reranking, Ray on Slurm, DeepSpeed, scikit-learn
+- Evaluation & Research Methods: agentic benchmark harnesses, experimental design with random baselines, negative controls, repeated measures & ablation studies, LLM-as-judge evaluation, Weights & Biases, PostgreSQL
+- Cloud, Systems & Languages: AWS (EC2 p5/H100, Bedrock, S3, EFS, Lambda), Docker, Linux, Slurm, Git, CI/CD; Python, SQL, C++, Bash; Claude Code, Codex
+
+
+## Library
+
+### Desk References
+- Designing Data-Intensive Applications — Martin Kleppmann (2017) (ch. 9, pp. 342-348): Storage engines, replication invariants, and cache consistency trade-offs behind cluster tooling and write-through caches.
+- Reinforcement Learning: An Introduction — Richard S. Sutton and Andrew G. Barto (2nd ed.) (ch. 13, pp. 321-334): First-principles grounding for policy gradients, baseline variance reduction, and reward design in verifiable RL environments.
+- The Visual Display of Quantitative Information — Edward R. Tufte (2nd ed.) (ch. 4, pp. 91-105): Data-ink restraint, tabular clarity, and Pareto graphics that reveal calibration failures summary tables hide.
+- Modal GPU Glossary — Modal (device hardware, memory hierarchy) (https://modal.com/gpu-glossary): Concise reference for streaming multiprocessors, HBM bandwidth, and occupancy ceilings when profiling H100 training and serving runs.
+- Operating Systems: Three Easy Pieces — Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau (ch. 18-22, paging): Virtual memory paging and scheduling mental models that transfer straight to KV-cache allocation and shared Slurm queues.
+
+### Papers That Changed How I Debug
+- Efficient Memory Management for LLM Serving with PagedAttention — Kwon et al. (SOSP 2023) (§4.2, p. 6): Taught me to inspect KV-cache block fragmentation first when tuning vLLM concurrency on AWS p5 H100s; applied in the Amazon Nova AI Challenge (`projects.md`) and `notes/vllm-eval-determinism-til.md`.
+- A Recipe for Training Neural Networks — Andrej Karpathy (2019) (steps 1-3, data and baselines) (https://karpathy.github.io/2019/04/25/recipe/): Made freezing baselines and reading raw failure transcripts mandatory before changing prompts or harnesses in Curation-Bench (`projects.md`) and `notes/eval-forensics.md`.
+- Defeating Nondeterminism in LLM Inference — Horace He, Thinking Machines (2025) (batch invariance, reduction order) (https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/): Changed how I separate batch-size floating-point drift from real model regressions whenever async serving speeds up an eval sweep; see `notes/vllm-eval-determinism-til.md`.
+- Demystifying Evals for AI Agents and Quantifying Infrastructure Noise — Anthropic Engineering (2025) (pass@k vs pass^k, infra variance) (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents): Pushed PageGround (`projects.md`) and `notes/eval-forensics.md` to pair single-run accuracy with `pass@1` vs. `pass^k`, Wilson CIs, and paired bootstrap checks.
+- Your AI Product Needs Evals (Evals FAQ) — Hamel Husain (2024) (error analysis before judges) (https://hamel.dev/blog/posts/evals-faq/): Reinforced blind passage grading and deterministic quote-shingle verification over uncalibrated LLM judges in omni-rag and `notes/pageground-citations.md`.
+
+### Antilibrary and Active Queue
+- The Structure of Scientific Revolutions — Thomas S. Kuhn (1962) (ch. 6, pp. 52-65): How accumulated empirical anomalies force a field to revise what it accepts as a benchmark or experimental proof.
+- Direct Preference Optimization: Your LM is Secretly a Reward Model — Rafailov et al. (NeurIPS 2023) (§4, eq. 7, p. 5): Re-reading the implicit reward derivation alongside decoupled multi-channel GDPO objectives for retrieval RL.
+- DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL — DeepSeek-AI (2025) (§2.2, p. 5): Studying how group-relative outcome rewards behave when paired strictly with deterministic verifiers.
+- SWE-bench: Can Language Models Resolve Real-World GitHub Issues? — Jimenez et al. (ICLR 2024) (§3, pp. 4-6): Re-reading alongside execution-verified coding harness critiques and container isolation audits.
+
+
+## Notes
+
+### Why Benchmark Deltas Lie: Scorer Bugs vs. Model Gains (2026-11-18, deep-dive)
+Canonical: https://adamtrnguyen.github.io/notes/eval-forensics/
+Markdown: https://adamtrnguyen.github.io/notes/eval-forensics.md
+Repro stamp: Starter note; kind: Deep Dive; hardware: ARC H100 / local; precision: bf16; status: draft template
+
+Freeze everything except the hypothesis
+
+Most apparent jumps on agentic benchmarks dissolve once you audit the grader and the environment loop. When a run changes the prompt, the tool wrapper, and the scoring script at the same time, an upward score delta tells you almost nothing about model capability.11. Framed as a sample starter note grounded strictly in published methods and public repository invariants. Across Curation-Bench, Retracing the Past, and PageGround, the fastest path to trustworthy numbers has been locking down the evaluation surface before touching model weights or prompts.
+
+In Curation-Bench, training hyperparameters and evaluation suites stay frozen inside the Docker harness across all 8 vision-language benchmarks so only the coding agent’s data-selection policy varies. In Retracing the Past, candidate memorized emissions from Llama 2 70B and LoRA-tuned models are checked directly against open pretraining corpora rather than judged by intuition. And in PageGround, deterministic (document_id, pdf_page) quote-shingle verification replaces soft LLM-as-judge citation checks whenever physical provenance exists.
+
+Harness invariants across three evaluations
+
+Following Anthropic’s agent-eval framing, every evaluation needs a clear split between what the agent controls, what stays frozen, and how uncertainty gets reported.22. In PageGround, Wilson CIs, Clopper-Pearson U95, exact McNemar tests, and paired bootstrap deltas guard against declaring noise a win. The table below lists the fixed control surfaces used across these three projects.
+
+
+  Verified evaluation harnesses and their fixed control surfaces.
+  
+    
+      System
+      Suites / Scale
+      Fixed control surface
+      Verification signal
+    
+  
+  
+    
+      Curation-Bench
+      8
+      Docker loop, training recipe, VLM eval suites
+      Downstream benchmark delta
+    
+    
+      Retracing the Past
+      1,998
+      LoRA mismatch set, vocabulary probes
+      Exact pretraining corpus match
+    
+    
+      PageGround
+      5
+      SPDX allowlist, Inspect AI task specs
+      (doc_id, pdf_page) shingles + CIs
+    
+  
+
+
+What failed first
+
+Early in Curation-Bench, I built custom agent harnesses (including an AutoGen baseline) and spent weeks debugging harness-induced transcript failures. Those failures turned out to confound the scientific question: we were measuring quirks of our own wrapper instead of whether generalist coding agents could curate training data. Retiring the custom harness on advisor guidance and switching to existing generalist coding agents inside a clean Docker loop removed that confounder.
+
+A second dead end showed up in Retracing the Past: I initially built a C++ suffix-array pipeline to download, tokenize, and index RedPajama locally for memorized-text search. Maintaining a local pretraining index slowed iteration far more than it helped; switching to Infini-gram’s hosted index kept corpus verification exact while freeing time for the actual experiments.
+
+### Page-Grounded Retrieval Over Technical Textbooks (2026-10-15, deep-dive)
+Canonical: https://adamtrnguyen.github.io/notes/pageground-citations/
+Markdown: https://adamtrnguyen.github.io/notes/pageground-citations.md
+Repro stamp: Starter note; kind: Deep Dive; harness: Inspect AI + OpenEnv; verifier: quote-shingle; status: draft template
+
+Keep the physical page coordinate attached
+
+Standard RAG pipelines split PDFs into fixed token windows and throw away physical page numbers along the way. Once a chunk loses its page coordinate, neither a reader nor an automated verifier can open the source page to check whether a model paraphrased faithfully or hallucinated a bound.11. This same provenance habit drives the chapter and page coordinates listed on the Library shelf. In PageGround, every task (abstention, coverage, factcheck, section, and syntopical) requires answers backed by verifiable (document_id, pdf_page) spans guarded by a fail-closed SPDX license allowlist.
+
+Earlier work on omni-rag over 1,600+ textbooks, papers, notes, and lecture captions confirmed that hybrid recall matters most on dense technical notation: dense embeddings recover conceptual paraphrases while BM25 catches exact symbols, theorem names, and flag strings before a cross-encoder reranks the fused shortlist.
+
+Tiered write-through search as an RL environment
+
+In pageground-env, retrieval is modeled as a containerized OpenEnv FastAPI environment with write-through search tiers and decoupled GDPO reward channels for verl and TRL, paired with deterministic verification checks and serving-adjusted Pareto frontier tracking.22. Separating local T0 lookups from shared T1 cache hits and T2/T3 web fetches lets policies learn latency-cost trade-offs explicitly.
+
+
+  
+    PageGround tiered write-through retrieval pipeline
+    
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+    
+      T0 Local Index
+      BM25 + dense
+      T1 Web Cache
+      write-through
+      T2 / T3 Web
+      fallback tiers
+      Verifier
+      (doc_id, page)
+    
+  
+  Write-through search tiers in pageground-env flowing into deterministic quote-shingle provenance checks.
+
+
+What failed first
+
+Two early habits broke down immediately on long textbooks. First, relying on dense vectors alone routinely surfaced topically related prose while missing the exact page defining a symbol or lemma. Second, eyeballing retrieved snippets during development created confirmation bias: every new index looked better on cherry-picked queries until I added a blind passage-grading harness in omni-rag and deterministic quote-shingle checks in PageGround to score retrieval configurations without seeing which retriever produced each passage.
+
+### Keeping uv Environments Clean Across Ray-over-Slurm Workers (2026-09-12, til)
+Canonical: https://adamtrnguyen.github.io/notes/ray-over-slurm-uv-til/
+Markdown: https://adamtrnguyen.github.io/notes/ray-over-slurm-uv-til.md
+Repro stamp: Starter note; kind: Lab TIL; cluster: Virginia Tech ARC (Slurm + Ray); env: shared uv; status: draft template
+
+Separate the cluster plane from the project lockfile
+
+When 10 students share 12 local lab GPUs while Virginia Tech’s ARC cluster sits underused, throughput usually stalls on queue friction and broken Python environments rather than raw GPU count.11. Built into Slurp, our internal Slurm queue TUI and Ray-over-Slurm execution layer shared with labmates. While building Slurp and scaling multi-GPU agent sweeps for Curation-Bench, the highest-leverage invariant was keeping the Ray worker uv environment strictly separate from each research repository’s own uv lockfile.
+
+Ray’s head and worker daemons only need a minimal, stable runtime to join the cluster and track node heartbeats. Each submitted task then resolves its own project environment independently, while a lightweight Textual TUI exposes Slurm queue state and node demand so freed GPUs can be claimed opportunistically.22. Assigning one GPU per agent task inside Ray kept sweeps predictable up to 241 concurrent Ray tasks across 27 GPUs. That single separation helped scale fine-tuning experiments from roughly one manual run to 30 to 90+ SFT trials per lab meeting, grounded in the same isolation mindset described in Designing Data-Intensive Applications.
+
+What failed first
+
+Launching Ray workers directly from a research project’s active virtual environment broke the moment a labmate upgraded a PyTorch, Transformers, or protobuf pin on one branch: worker nodes either failed to join the head node with serialization mismatches or blocked unrelated runs waiting on the same shared filesystem. Pinning the Ray control plane to its own minimal uv environment eliminated those cross-branch worker crashes.
+
+### Sanity-Checking vLLM Batching and Seed Drift on H100 Evals (2026-08-18, til)
+Canonical: https://adamtrnguyen.github.io/notes/vllm-eval-determinism-til/
+Markdown: https://adamtrnguyen.github.io/notes/vllm-eval-determinism-til.md
+Repro stamp: Starter note; kind: Lab TIL; hardware: AWS EC2 p5 (4x/8x H100); stack: vLLM + FSDP; status: draft template
+
+Verify batch invariance before trusting a fast eval
+
+Speeding up an evaluation loop with async concurrency is essential when iterating on post-training checkpoints, yet dynamic continuous batching can shift greedy outputs even at temperature zero.11. Grounded in Virginia Tech’s HokieTokie infrastructure for the Amazon Nova AI Challenge (internal 8B code model, 4x H100 SFT and 8x H100 DPO with FSDP). During the Amazon Nova AI Challenge, moving serving onto Dockerized vLLM on AWS EC2 p5 H100 nodes with shared Amazon EFS storage and adding async concurrency cut evaluation runtime from 2 hours to 20 minutes, while an AWS Bedrock deployment pipeline cut model promotion from 2 hours to 15 minutes.
+
+As Horace He’s batch-invariance analysis explains, varying request arrival order changes batch geometry and floating-point reduction order under PagedAttention.22. Fixing prompt order, logging server version and tensor-parallel flags, and running a small canary slice sequentially before switching to async prevents false regressions. Before comparing two FSDP checkpoints (SFT vs. DPO), verify that the async client reproduces the sequential baseline within expected tie-breaking bounds on a fixed canary slice.
+
+What failed first
+
+Early in the challenge, we evaluated the supplied Trainium setup before recommending a move to AWS EC2 p5 (H100) nodes with a shared Amazon EFS home for our FSDP runs. Alongside that hardware switch, sequential single-request evaluation passes initially took 2 hours per checkpoint, creating a tight feedback bottleneck around our 45,239-example Python-vulnerability dataset until we rewrote the harness with async concurrency and verified deployment promotion through S3 and Amazon Bedrock.
+
+
