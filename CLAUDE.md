@@ -13,7 +13,7 @@ just build                                               # bundle exec jekyll bu
 just serve                                               # local preview at http://127.0.0.1:4000 (--livereload)
 just check                                               # scripts/verify_site.py (YAML, leaks, SEO, JSON-LD, .md, sloplint)
 just check-links                                         # scripts/check_links.py (external paper & citation URLs)
-just check-ui                                            # scripts/check_ui.mjs (Playwright CDP smoke + M2 + @media print)
+just check-ui                                            # scripts/check_ui.mjs (Patchright CDP smoke + M2 + @media print)
 just qa                                                  # full gate: just build && just check && just check-ui
 ```
 
@@ -22,7 +22,7 @@ just qa                                                  # full gate: just build
 | Layer | Paths | Role |
 |---|---|---|
 | **Core config & CI** | `_config.yml`, `Gemfile`, `Gemfile.lock`, `.mise.toml`, `justfile`, `.github/workflows/deploy.yml`, `robots.txt`, `googleb87804ec9eda6378.html` | Lean Jekyll 4.4 config, Ruby 3.3 parity, CI verify + deploy (`clean: true` to `gh-pages`), crawl & GSC verification |
-| **Verification scripts** | `scripts/verify_site.py`, `scripts/check_links.py`, `scripts/check_ui.mjs` | Build/source SEO, leak & JSON-LD gate (`V1`), external link checker (`V2`), Playwright CDP UI smoke (`V3`) |
+| **Verification scripts** | `scripts/verify_site.py`, `scripts/check_links.py`, `scripts/check_ui.mjs` | Build/source SEO, leak & JSON-LD gate (`V1`), external link checker (`V2`), Patchright CDP UI smoke (`V3`) |
 | **Structured data** | `_data/socials.yml`, `_data/publications.yml`, `_data/news.yml`, `_data/projects.yml`, `_data/library.yml`, `_data/cv.yml` | Single source of truth for rooms, popovers, JSON-LD, search index, `llms*.txt`, and `.md` mirrors |
 | **Lab notebook** | `_notes/*.md` | Jekyll collection (`permalink: /notes/:name/`) for Deep Dives and Lab TILs |
 | **Room pages** | `index.html`, `projects.html`, `library.html`, `notes.html`, `cv.html`, `colophon.html`, `publications.html`, `news.html`, `404.html` | Semantic HTML templates driven by `_data/*` and `site.notes` |

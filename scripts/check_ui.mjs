@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * V3 headless Playwright CDP smoke test for adamtrnguyen.github.io.
+ * V3 headless Patchright CDP smoke test for adamtrnguyen.github.io.
  *
  * Launches an ephemeral local HTTP server over --dir (default: _site) and its
  * own isolated headless Chromium instance (NEVER touches :9333 or :9334!).
@@ -51,7 +51,7 @@ const MIME_TYPES = {
   ".ico": "image/x-icon",
 };
 
-const CAREER_PLAYWRIGHT_FALLBACK = "/Users/adam/Research/career/node_modules/playwright";
+const CAREER_PATCHRIGHT_FALLBACK = "/Users/adam/Research/career/node_modules/patchright";
 
 function parseArgs(argv) {
   const opts = { dir: "_site", url: null, timeout: 15000 };
@@ -71,18 +71,18 @@ function parseArgs(argv) {
   return opts;
 }
 
-async function loadPlaywright() {
+async function loadPatchright() {
   const candidates = [];
-  if (process.env.PLAYWRIGHT_PATH) candidates.push(process.env.PLAYWRIGHT_PATH);
-  candidates.push("playwright");
-  candidates.push(CAREER_PLAYWRIGHT_FALLBACK);
+  if (process.env.PATCHRIGHT_PATH) candidates.push(process.env.PATCHRIGHT_PATH);
+  candidates.push("patchright");
+  candidates.push(CAREER_PATCHRIGHT_FALLBACK);
 
   const req = createRequire(import.meta.url);
 
   for (const candidate of candidates) {
     try {
-      if (candidate === "playwright") {
-        return await import("playwright");
+      if (candidate === "patchright") {
+        return await import("patchright");
       }
       const abs = resolve(candidate);
       if (!existsSync(abs)) continue;
@@ -101,7 +101,7 @@ async function loadPlaywright() {
   }
 
   throw new Error(
-    `Could not resolve Playwright. Set PLAYWRIGHT_PATH or install playwright (checked env, local node_modules, and ${CAREER_PLAYWRIGHT_FALLBACK}).`
+    `Could not resolve Patchright. Set PATCHRIGHT_PATH or install patchright (checked env, local node_modules, and ${CAREER_PATCHRIGHT_FALLBACK}).`
   );
 }
 
@@ -191,8 +191,12 @@ async function waitFrames(page, count = 2) {
   );
 }
 
+// Patchright runs page.evaluate in an isolated world by default; use main world
+// when inspecting page-owned window globals (e.g. window.__m2Control).
+const evaluateMainWorld = (page, fn, arg) => page.evaluate(fn, arg, undefined, false);
+
 async function runChecks(baseUrl, timeout) {
-  const { chromium } = await loadPlaywright();
+  const { chromium } = await loadPatchright();
   const runner = new CheckRunner();
 
   const browser = await chromium.launch({ headless: true });
@@ -348,7 +352,7 @@ async function runChecks(baseUrl, timeout) {
         // '.' toggles Swarm Inspector (0px before, mounted after '.', unmounted after second '.')
         await page.keyboard.press(".");
         await waitFrames(page, 1);
-        const insAfterOpen = await page.evaluate(() => {
+        const insAfterOpen = await evaluateMainWorld(page, () => {
           const el = document.querySelector(".m2-swarm-inspector, .m2-inspector");
           const rect = el ? el.getBoundingClientRect() : null;
           return {
@@ -359,7 +363,7 @@ async function runChecks(baseUrl, timeout) {
         });
         await page.keyboard.press(".");
         await waitFrames(page, 1);
-        const insAfterClose = await page.evaluate(() => {
+        const insAfterClose = await evaluateMainWorld(page, () => {
           const el = document.querySelector(".m2-swarm-inspector, .m2-inspector");
           return {
             apiOpen: Boolean(window.__m2Control && window.__m2Control.isInspectorOpen()),
@@ -382,7 +386,7 @@ async function runChecks(baseUrl, timeout) {
         }
 
         // 3. window.__m2Control: togglePause, spawnSwarm (moving parent), dispatchPacket (zero receiver teleport)
-        const m2Report = await page.evaluate(async () => {
+        const m2Report = await evaluateMainWorld(page, async () => {
           const ctrl = window.__m2Control;
           if (!ctrl) return { ok: false, reason: "window.__m2Control is undefined" };
 

@@ -63,7 +63,7 @@ qa:
     echo "QA passed: ${names[*]}."
 
 [group('quality assurance')]
-[doc("Fast inner-loop QA: Python/JS/CSS/asset static checks + secrets + offline pytest (skips build & Playwright)")]
+[doc("Fast inner-loop QA: Python/JS/CSS/asset static checks + secrets + offline pytest (skips build & Patchright)")]
 check-fast *args:
     #!/usr/bin/env bash
     set -uo pipefail
@@ -173,7 +173,7 @@ test *args:
     {{uv_run}} pytest {{args}}
 
 [group('quality assurance')]
-[doc("V3 headless Playwright CDP smoke test against _site/ (0px overflow, overlays, M2, print)")]
+[doc("V3 headless Patchright CDP smoke test against _site/ (0px overflow, overlays, M2, print)")]
 check-ui *args:
     @echo "== check_ui =="
     node scripts/check_ui.mjs --dir _site {{args}}
